@@ -1,0 +1,436 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2025-q34-singularities",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2025,
+		"number": 34,
+		"topic": "complex-analysis/isolated-singularities",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 25 January 2025, Part D, Section 1. Official paper: [comb25.pdf](https://www.imsc.res.in/~nbhm/qp/comb25.pdf) · Official key: [comb25key.pdf](https://www.imsc.res.in/~nbhm/qp/comb25key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "multi_select",
+		"part": "Part D",
+		"section": "Section 1",
+		"official_answer_md": "(c)",
+		"answer_variants": [
+			"(c)",
+			"c",
+			"only (c)"
+		]
+	},
+	"card": {
+		"title": "The Two Missing Values",
+		"blurb_md": "A holomorphic map that avoids two values cannot behave wildly at the puncture. Decide which statements survive.",
+		"icon": "∞"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "A missing pair of values is a strong restriction near a puncture.",
+			"prompt_md": "Which theorem says an essential singularity takes almost every complex value infinitely often?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the singularity picture",
+					"payload": {
+						"type": "visual",
+						"content_md": "Isolated singularities come in three kinds: removable, pole, and essential. Picard's great theorem says an essential singularity takes every complex value, with at most one exception, infinitely often in every punctured neighbourhood."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the multi-select",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the gentlest singularity.",
+			"prompt_md": "If $f$ is holomorphic on the punctured disc $D^*$ and bounded near $0$, then $0$ is a removable singularity.",
+			"clue_md": "Compare the three possible isolated singularities. A removable singularity is bounded near the puncture, a pole blows up, and an essential singularity behaves wildly. Ask which behaviour is compatible with a bound.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — boundedness near the puncture forces a removable singularity.",
+					"refinement": null,
+					"guiding_question": "What happens if you multiply by $z$ and apply Riemann's removable-singularity theorem?"
+				},
+				"incorrect": {
+					"error_class": "bounded-singularity",
+					"validation": "You are comparing bounded behaviour with the three possible singularity types.",
+					"refinement": "A pole grows without bound, and an essential singularity is much wilder than bounded.",
+					"guiding_question": "Which singularity type stays bounded near the puncture?"
+				}
+			},
+			"support_md": "Riemann's removable-singularity theorem: a holomorphic function on $D^*$ that is bounded near $0$ extends holomorphically across $0$.",
+			"concept_md": "Removable singularities",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the behaviour of a pole.",
+			"prompt_md": "If $f$ has a pole at $0$, what happens to $|f(z)|$ as $z\\to 0$?",
+			"clue_md": "Use the Laurent expansion at the pole. If the lowest negative power is $z^{-m}$ with $m\\ge 1$, look at the size of $|z|^{-m}$ as $z\\to0$.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "It tends to $0$.",
+					"feedback": {
+						"error_class": "pole-vs-zero",
+						"validation": "You are describing a zero, not a pole.",
+						"refinement": "A pole sends the modulus upward, not downward.",
+						"guiding_question": "What does $1/z$ do near $0$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "It tends to $\\infty$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — a pole is a point where the modulus blows up.",
+						"refinement": null,
+						"guiding_question": "What is the order of the pole of $1/z^2$?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "It oscillates without a limit.",
+					"feedback": {
+						"error_class": "pole-vs-essential",
+						"validation": "You are describing essential-singularity behaviour.",
+						"refinement": "A pole has a definite blow-up, not an oscillation.",
+						"guiding_question": "Which singularity type gives dense image near the puncture?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "It stays bounded.",
+					"feedback": {
+						"error_class": "pole-vs-removable",
+						"validation": "You are describing a removable singularity.",
+						"refinement": "A pole is the opposite of bounded near the puncture.",
+						"guiding_question": "Which singularity type grows without bound?"
+					}
+				}
+			],
+			"support_md": "A pole at $0$ means $f(z)=g(z)/z^m$ with $g$ holomorphic and $g(0)\\ne 0$, so $|f(z)|\\to\\infty$.",
+			"concept_md": "Poles",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Count the order of a pole from its Laurent form.",
+			"prompt_md": "What is the order of the pole of $f(z)=1/z^2$ at $z=0$?",
+			"clue_md": "Read the order off the lowest negative power in the Laurent expansion. For $1/z^2$, identify the exponent of $z$.",
+			"answer": {
+				"type": "number",
+				"value": 2
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the lowest negative power is $z^{-2}$, so the pole has order $2$.",
+					"refinement": null,
+					"guiding_question": "What would the order be for $1/z^5$?"
+				},
+				"incorrect": {
+					"error_class": "pole-order",
+					"validation": "You are reading the exponent in the denominator.",
+					"refinement": "The order is the size of the lowest negative exponent, ignoring its sign.",
+					"guiding_question": "Rewrite $1/z^2$ as a power of $z$."
+				}
+			},
+			"support_md": "The Laurent expansion is $z^{-2}$, so the pole has order $2$.",
+			"concept_md": "Order of a pole",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4"
+		},
+		{
+			"level": 4,
+			"kind": "short_answer",
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now decide which statements hold for every such map.",
+			"prompt_md": "Let $D^*=\\{z\\in\\mathbb{C}:|z|<1,\\ z\\ne 0\\}$. Let $f:D^*\\to\\mathbb{C}\\setminus\\{\\pm 10\\}$ be holomorphic. Which of the following is/are true? Select every true statement.",
+			"clue_md": "An essential singularity is governed by Picard: near it, $f$ takes every complex value with at most one exception, infinitely often. The target here omits two values, so ask whether that is compatible. Then check what boundedness would imply for a removable singularity, and what growth would imply for a pole.",
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"c"
+				]
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$f$ always has an essential singularity at $z=0$.",
+					"feedback": {
+						"error_class": "essential-always",
+						"validation": "You are testing the strongest possible behaviour at the puncture.",
+						"refinement": "The target misses two values, while an essential singularity can miss at most one.",
+						"guiding_question": "Can a constant map into $\\mathbb{C}\\setminus\\{\\pm 10\\}$ have an essential singularity?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$f$ either has an essential singularity or a pole at $z=0$.",
+					"feedback": {
+						"error_class": "essential-or-pole",
+						"validation": "You are excluding the removable case.",
+						"refinement": "A constant map is holomorphic across $0$, so neither essential nor pole is forced.",
+						"guiding_question": "What is the singularity type of a constant map?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$f$ can never have an essential singularity at $z=0$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — Picard's great theorem rules out an essential singularity because two values are missing.",
+						"refinement": null,
+						"guiding_question": "How many values may an essential singularity miss?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$f$ has neither an essential singularity nor a pole at $z=0$.",
+					"feedback": {
+						"error_class": "removable-always",
+						"validation": "You are forcing the removable case for every such map.",
+						"refinement": "A pole can stay outside the two missing values on a small punctured disc.",
+						"guiding_question": "Can you build a pole whose modulus is always larger than $10$ near $0$?"
+					}
+				}
+			],
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Exactly — only (c) is true. The missing values rule out an essential singularity.",
+					"refinement": null,
+					"guiding_question": "Which theorem did you use to eliminate the essential case?"
+				},
+				"incorrect": {
+					"error_class": "singularity-select-miss",
+					"validation": "At least one selected statement does not match the reference.",
+					"refinement": "An essential singularity can omit at most one value; this target omits two.",
+					"guiding_question": "Which singularity type is compatible with omitting both $10$ and $-10$?",
+					"angle_id": "picard-omission"
+				}
+			},
+			"support_md": "Picard's great theorem: near an essential singularity, a holomorphic function takes every complex value, with at most one exception, infinitely often. Since $\\mathbb{C}\\setminus\\{\\pm 10\\}$ omits two values, an essential singularity is impossible.",
+			"reveal_md": "Only (c) is true. If $f$ had an essential singularity at $0$, Picard's great theorem would force $f$ to take every complex value with at most one exception infinitely often near $0$. But the target omits both $10$ and $-10$, two values, so an essential singularity cannot occur. Removable singularities and poles remain possible.",
+			"portfolio_prompt_md": "Which hypothesis in Picard's theorem did the two missing values violate?"
+		}
+	],
+	"related_questions": [
+		{
+			"id": "singularity-bank-bounded",
+			"kind": "true_false",
+			"concept_md": "Removable singularities",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4",
+			"prompt_md": "A holomorphic function on $D^*$ that is bounded near $0$ has a removable singularity at $0$.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"explanation_md": "Riemann's removable-singularity theorem extends a bounded holomorphic function across the puncture."
+		},
+		{
+			"id": "singularity-bank-pole",
+			"kind": "true_false",
+			"concept_md": "Poles",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4",
+			"prompt_md": "If $f$ has a pole at $0$, then $|f(z)|\\to\\infty$ as $z\\to 0$.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"explanation_md": "A pole is a zero of the denominator, so the modulus grows without bound near the puncture."
+		},
+		{
+			"id": "singularity-bank-order",
+			"kind": "mcq",
+			"concept_md": "Order of a pole",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4",
+			"prompt_md": "What is the order of the pole of $1/z^3$ at $0$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$"
+				},
+				{
+					"id": "b",
+					"text_md": "$2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$3$"
+				},
+				{
+					"id": "d",
+					"text_md": "$4$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "c"
+			},
+			"explanation_md": "The lowest negative power in the Laurent expansion is $z^{-3}$, so the pole has order $3$."
+		},
+		{
+			"id": "singularity-bank-missing-values",
+			"kind": "short_answer",
+			"concept_md": "Picard's great theorem",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4",
+			"prompt_md": "How many complex values does $\\mathbb{C}\\setminus\\{\\pm 10\\}$ omit? Enter a number.",
+			"answer": {
+				"type": "number",
+				"value": 2
+			},
+			"explanation_md": "The target omits $10$ and $-10$, so it omits two values."
+		},
+		{
+			"id": "singularity-bank-picard-exception",
+			"kind": "true_false",
+			"concept_md": "Picard's great theorem",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4",
+			"prompt_md": "Near an essential singularity, a holomorphic function can omit at most one complex value.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"explanation_md": "Picard's great theorem allows at most one exceptional value near an essential singularity."
+		},
+		{
+			"id": "singularity-bank-constant-map",
+			"kind": "mcq",
+			"concept_md": "Maps that avoid two values",
+			"source_md": "Ahlfors, Complex Analysis, Ch. 4",
+			"prompt_md": "Which function maps $D^*$ into $\\mathbb{C}\\setminus\\{\\pm 10\\}$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$f(z)=10$"
+				},
+				{
+					"id": "b",
+					"text_md": "$f(z)=11$"
+				},
+				{
+					"id": "c",
+					"text_md": "$f(z)=1/z$"
+				},
+				{
+					"id": "d",
+					"text_md": "$f(z)=e^{1/z}$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "The constant map $11$ never takes $10$ or $-10$. The map $10$ takes a forbidden value, and the other two maps take almost every complex value near $0$."
+		}
+	],
+	"angles": [
+		{
+			"id": "singularity-types",
+			"label_md": "Classifying isolated singularities",
+			"why_md": "The missing values only matter after you know which singularity types are possible. The classification is the first angle.",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4",
+			"guidance": {
+				"nudge_md": "Sort the behaviour near $0$ into three cases: bounded, growing like a pole, or wild like an essential singularity.",
+				"structure_md": "Bounded near the puncture means removable. A pole has a finite order and $|f(z)|\\to\\infty$. Everything else is essential.",
+				"example_md": "The function $1/z^3$ has a pole of order $3$ at $0$. A constant map has a removable singularity there."
+			},
+			"finish": {
+				"prompt_md": "A function holomorphic on $D^*$ and bounded near $0$ has which singularity at $0$?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "A removable singularity"
+					},
+					{
+						"id": "b",
+						"text_md": "A pole"
+					},
+					{
+						"id": "c",
+						"text_md": "An essential singularity"
+					},
+					{
+						"id": "d",
+						"text_md": "A branch point"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Riemann’s removable singularity theorem turns a bounded punctured neighbourhood into a removable singularity."
+			},
+			"question_ids": [
+				"singularity-bank-bounded",
+				"singularity-bank-pole",
+				"singularity-bank-order"
+			]
+		},
+		{
+			"id": "picard-omission",
+			"label_md": "Picard’s omission bound",
+			"why_md": "An essential singularity can omit at most one value. This problem omits two, so the essential case is ruled out.",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4; Picard’s great theorem",
+			"guidance": {
+				"nudge_md": "Count the values missing from the target: both $10$ and $-10$ are omitted.",
+				"structure_md": "Picard’s great theorem says an essential singularity takes every complex value, with at most one exception, infinitely often.",
+				"example_md": "A map into $\\mathbb{C}\\setminus\\{\\pm 10\\}$ misses two values. That is already one too many for an essential singularity."
+			},
+			"finish": {
+				"prompt_md": "An essential singularity can omit at most how many complex values?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "Picard’s great theorem allows at most one omitted value near an essential singularity."
+			},
+			"question_ids": [
+				"singularity-bank-missing-values",
+				"singularity-bank-picard-exception",
+				"singularity-bank-constant-map"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "singularity-types"
+	}
+}

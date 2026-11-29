@@ -1,0 +1,401 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2026-q02-five-derangements",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2026,
+		"number": 2,
+		"topic": "combinatorics/derangements",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 24 January 2026, Part M, Section 1. Official paper: [comb26.pdf](https://www.imsc.res.in/~nbhm/qp/comb26.pdf) · Official key: [comb26key.pdf](https://www.imsc.res.in/~nbhm/qp/comb26key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "44"
+	},
+	"card": {
+		"title": "The Five Returned Papers",
+		"blurb_md": "A random return with no fixed student is a derangement of five objects.",
+		"icon": "!5"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Fix the forced digit or block, then count the remaining choices.",
+			"prompt_md": "When does a constraint collapse a large counting problem into a small case split?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Divisibility constraints often force the last digit. Consecutive-block constraints collapse each colour to one object. In both cases, the art is to choose the right forced feature first."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the limiting probability of a derangement.",
+			"prompt_md": "The probability that a uniformly random permutation of $n$ objects fixes no point tends to $1/e$.",
+			"clue_md": "Use inclusion–exclusion. The probability is the alternating sum $\\sum_{k=0}^n(-1)^k/k!$.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the derangement probability tends to $e^{-1}$.",
+					"refinement": null,
+					"guiding_question": "What is the first few-term approximation to $e^{-1}$?"
+				},
+				"incorrect": {
+					"error_class": "derangement-limit",
+					"validation": "You are comparing the derangement count with all permutations.",
+					"refinement": "Inclusion–exclusion gives the alternating exponential series.",
+					"guiding_question": "What is the probability that a random permutation fixes a specified point?"
+				}
+			},
+			"support_md": "The alternating sum tends to $e^{-1}$.",
+			"concept_md": "Derangements",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 2"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Count a divisibility constraint with a forced last digit.",
+			"prompt_md": "How many $4$-digit numbers divisible by $5$ can be formed from the digits $2,3,5,7$, with repetition allowed?",
+			"clue_md": "A number divisible by $5$ must end in $5$. The first three digits can be any of the four digits.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$64$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — $4^3=64$.",
+						"refinement": null,
+						"guiding_question": "What changes if the number must be divisible by $15$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$21$",
+					"feedback": {
+						"error_class": "divisibility-15",
+						"validation": "You are using the additional divisibility-by-$3$ condition.",
+						"refinement": "Divisibility by $5$ alone only forces the last digit.",
+						"guiding_question": "Which digit is forced by divisibility by $5$?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$256$",
+					"feedback": {
+						"error_class": "no-constraint",
+						"validation": "You are ignoring the divisibility condition.",
+						"refinement": "Only one of the four possible last digits is allowed.",
+						"guiding_question": "How many choices does the last digit have?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$16$",
+					"feedback": {
+						"error_class": "last-two-only",
+						"validation": "You are constraining fewer positions than the problem allows.",
+						"refinement": "The first three digits are still free.",
+						"guiding_question": "How many free digits remain after fixing the last one?"
+					}
+				}
+			],
+			"support_md": "$1$ choice for the last digit and $4^3$ choices for the first three.",
+			"concept_md": "Counting with a forced digit",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 1"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Choose occupied boxes instead of ordering balls.",
+			"prompt_md": "In how many ways can $3$ identical balls be placed in $5$ boxes so that each box contains at most one ball?",
+			"clue_md": "The balls are identical, so only the set of occupied boxes matters. Choose three boxes from five.",
+			"answer": {
+				"type": "number",
+				"value": 10,
+				"accept": [
+					"10",
+					"C(5,3)",
+					"binom(5,3)"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — choose three of the five boxes.",
+					"refinement": null,
+					"guiding_question": "What if the balls were distinct?"
+				},
+				"incorrect": {
+					"error_class": "identical-balls",
+					"validation": "You are treating the identical balls as if their order mattered.",
+					"refinement": "Only the occupied set of boxes matters.",
+					"guiding_question": "How many ways are there to choose three boxes from five?"
+				}
+			},
+			"support_md": "$\\binom{5}{3}=10$.",
+			"concept_md": "Choosing positions",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 1"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "A professor graded $5$ exam papers and returned them randomly to the $5$ students who wrote them. What is the number of ways in which no student receives their own exam paper?",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "The number of derangements of five objects is\n$$!5=5!\\left(1-\\frac1{1!}+\\frac1{2!}-\\frac1{3!}+\\frac1{4!}-\\frac1{5!}\\right)=44.$$",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 44,
+				"accept": [
+					"44",
+					"!5",
+					"D5"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2026-2",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "Odd four-digit strings",
+			"explanation_md": "The last digit must be $3$ or $7$, giving $2$ choices. The first three digits are free, giving $4^3=64$ choices, so the total is $128$.",
+			"source_md": "Practice bank drill",
+			"id": "comb-bank-odd-four-digit",
+			"prompt_md": "How many $4$-digit numbers using only the digits $2,3,5,7$, with repetition allowed, are odd?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 128,
+				"accept": [
+					"128"
+				]
+			}
+		},
+		{
+			"concept_md": "Three balls in five boxes",
+			"explanation_md": "Choose $3$ of the $5$ boxes: $\\binom{5}{3}=10$.",
+			"source_md": "Practice bank drill",
+			"id": "comb-bank-five-boxes-three-balls",
+			"prompt_md": "In how many ways can $3$ identical balls be placed in $5$ boxes so that each box contains at most one ball?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 10,
+				"accept": [
+					"10",
+					"C(5,3)",
+					"binom(5,3)"
+				]
+			}
+		},
+		{
+			"concept_md": "The 2026th Finite Difference",
+			"explanation_md": "This is the $n$-th finite difference of $x^n$ at $0$, with $n=2026$:\n$$\\sum_{k=0}^{n}(-1)^k\\binom{n}{k}(n-k)^n=n!.$$",
+			"source_md": "2026 written-test archive, Q27",
+			"id": "nbhm-2026-q27-finite-difference-factorial",
+			"prompt_md": "Evaluate\n$$\\sum_{k=0}^{2026}(-1)^k\\binom{2026}{k}(2026-k)^{2026}.$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "2026!",
+				"accept": [
+					"2026!",
+					"factorial(2026)"
+				]
+			}
+		},
+		{
+			"concept_md": "The Urn and the Die",
+			"explanation_md": "Let $p=n_1/(n_1+n_2)$ and $q=n_2/(n_1+n_2)$. Only even $N$ can give equal numbers. For $N=2,4,6$ the probabilities are $2pq$, $6p^2q^2$, and $20p^3q^3$. Averaging over the die gives\n$$\\frac13pq+p^2q^2+\\frac{10}{3}p^3q^3,$$\nwhich is option (b).",
+			"source_md": "2026 written-test archive, Q34",
+			"id": "nbhm-2026-q34-urn-die-probability",
+			"prompt_md": "An urn contains $n_1$ red and $n_2$ black balls, with $n_1,n_2>0$. A fair six-faced die is thrown, giving $N$. Then $N$ balls are drawn with replacement. What is the probability that an equal number of red and black balls are drawn?",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$\\frac16\\frac{n_1n_2}{(n_1+n_2)^2}+\\frac16\\frac{n_1^2n_2^2}{(n_1+n_2)^4}+\\frac16\\frac{n_1^3n_2^3}{(n_1+n_2)^6}$"
+				},
+				{
+					"id": "b",
+					"text_md": "$\\frac13\\frac{n_1n_2}{(n_1+n_2)^2}+\\frac{n_1^2n_2^2}{(n_1+n_2)^4}+\\frac{10}{3}\\frac{n_1^3n_2^3}{(n_1+n_2)^6}$"
+				},
+				{
+					"id": "c",
+					"text_md": "$\\frac16\\frac{n_1n_2}{(n_1+n_2)^2}+\\frac16\\frac{n_1^2n_2^2}{(n_1+n_2)^4}+\\frac16\\frac{n_1^3n_2^3}{(n_1+n_2)^6}$"
+				},
+				{
+					"id": "d",
+					"text_md": "$\\frac{n_1n_2}{(n_1+n_2)^2}+\\frac{n_1^2n_2^2}{(n_1+n_2)^4}+\\frac{10}{3}\\frac{n_1^3n_2^3}{(n_1+n_2)^6}$"
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"b"
+				]
+			}
+		},
+		{
+			"concept_md": "Derangements of three points",
+			"explanation_md": "There are $2$ derangements out of $6$ permutations, so the probability is $2/6=1/3$.",
+			"source_md": "Practice bank drill",
+			"id": "comb-bank-derangement-three",
+			"prompt_md": "For a uniformly random permutation of $\\{1,2,3\\}$, what is the probability that no point is fixed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "1/3",
+				"accept": [
+					"1/3",
+					"2/6",
+					"one third"
+				]
+			}
+		},
+		{
+			"concept_md": "Average of three powers",
+			"explanation_md": "The first average sequence is $(3,6)$, and its average is $9/2$.",
+			"source_md": "Practice bank drill",
+			"id": "comb-bank-average-three",
+			"prompt_md": "Starting with $(2,4,8)$, repeatedly average consecutive terms until one term remains. What is the final term?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "9/2",
+				"accept": [
+					"9/2",
+					"4.5",
+					"four and a half"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "constrained-counting",
+			"label_md": "Counting with constraints",
+			"why_md": "Most counting errors come from counting arrangements that the constraint already rules out. Fix the forced feature or the block structure first.",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 1",
+			"guidance": {
+				"nudge_md": "Ask which digit, box, or block is forced before counting the remaining choices.",
+				"structure_md": "A divisibility condition fixes the last digit; a capacity condition chooses occupied boxes; a consecutive-colour condition collapses each colour to one block.",
+				"example_md": "For a multiple of $5$, the last digit is $5$; for three balls in five boxes, choose the three occupied boxes."
+			},
+			"finish": {
+				"prompt_md": "How many $4$-digit multiples of $5$ use only the digits $2,3,5,7$, with repetition?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 64,
+					"accept": [
+						"64"
+					]
+				},
+				"explanation_md": "$1\\cdot4^3=64$."
+			},
+			"question_ids": [
+				"comb-bank-odd-four-digit",
+				"comb-bank-five-boxes-three-balls",
+				"nbhm-2026-q27-finite-difference-factorial"
+			]
+		},
+		{
+			"id": "probability-limits",
+			"label_md": "Permutations, averages, and probability",
+			"why_md": "Inclusion–exclusion turns a fixed-point avoidance condition into an alternating sum. The limit is an exponential.",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 2",
+			"guidance": {
+				"nudge_md": "Count permutations that avoid a specified set of fixed points.",
+				"structure_md": "Use inclusion–exclusion over the events that a given point is fixed. The sum becomes $\\sum(-1)^k/k!$.",
+				"example_md": "For $n=3$, the derangement probability is $2/6=1/3$."
+			},
+			"finish": {
+				"prompt_md": "What is $\\displaystyle \\lim_{n\\to\\infty}p_n$ for the derangement probability?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "$0$"
+					},
+					{
+						"id": "b",
+						"text_md": "$1$"
+					},
+					{
+						"id": "c",
+						"text_md": "$e^{-1}$"
+					},
+					{
+						"id": "d",
+						"text_md": "$1/2$"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The inclusion–exclusion sum tends to $e^{-1}$."
+			},
+			"question_ids": [
+				"nbhm-2026-q34-urn-die-probability",
+				"comb-bank-derangement-three",
+				"comb-bank-average-three"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "constrained-counting"
+	}
+}

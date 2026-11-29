@@ -1,0 +1,376 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2023-q26-positive-eigenvalues-ata",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2023,
+		"number": 26,
+		"topic": "linear-algebra/positive-semidefinite",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 29 April 2023, Part D, Section 1. Official paper: [comb23.pdf](https://www.imsc.res.in/~nbhm/qp/comb23.pdf) · Official key: [comb23key.pdf](https://www.imsc.res.in/~nbhm/qp/comb23key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part D",
+		"section": "Section 1",
+		"official_answer_md": "4"
+	},
+	"card": {
+		"title": "The Positive Eigenvalue Count",
+		"blurb_md": "$A^tA$ is positive semidefinite, and its rank is the number of positive eigenvalues counted with multiplicity.",
+		"icon": "AᵗA"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Trace the image and the kernel before computing a determinant.",
+			"prompt_md": "How much of a matrix is controlled by its rank and its minimal polynomial?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Rank measures the size of the image. The minimal polynomial records the smallest polynomial relation a matrix satisfies. Both are invariant under a change of basis and give shortcuts to large computations."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the rank-one kernel.",
+			"prompt_md": "A rank-$1$ $n\\times n$ matrix has determinant $0$ for $n\\ge2$.",
+			"clue_md": "A rank-one matrix has a kernel of dimension $n-1$. A nonzero kernel means a zero eigenvalue.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the large kernel forces a zero eigenvalue.",
+					"refinement": null,
+					"guiding_question": "What is the dimension of the kernel of a rank-one matrix?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-determinant",
+					"validation": "You are connecting rank with the kernel.",
+					"refinement": "A rank-one $n\\times n$ matrix has $n-1$ independent kernel directions.",
+					"guiding_question": "Can a matrix with a nonzero kernel have nonzero determinant?"
+				}
+			},
+			"support_md": "The determinant is the product of the eigenvalues, and at least one eigenvalue is $0$.",
+			"concept_md": "Rank and determinant",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Use the rank-one determinant formula on a small case.",
+			"prompt_md": "If $A$ is a $2\\times2$ rank-one matrix with $\\operatorname{tr}(A)=3$, what is $\\det(A+I)$?",
+			"clue_md": "For rank-one $A$, the eigenvalues are $0$ and $\\operatorname{tr}(A)$. Add $1$ to each eigenvalue.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$3$",
+					"feedback": {
+						"error_class": "trace-only",
+						"validation": "You are using the trace as the whole determinant.",
+						"refinement": "The zero eigenvalue becomes $1$ after adding the identity.",
+						"guiding_question": "What are the eigenvalues of $A+I$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$4$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — $1+\\operatorname{tr}(A)=4$.",
+						"refinement": null,
+						"guiding_question": "What happens for a $3\\times3$ rank-one matrix?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$1$",
+					"feedback": {
+						"error_class": "identity-only",
+						"validation": "You are treating the matrix as if it were zero.",
+						"refinement": "The nonzero eigenvalue contributes the trace to the shifted determinant.",
+						"guiding_question": "Which eigenvalue survives in the trace?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$0$",
+					"feedback": {
+						"error_class": "determinant-zero",
+						"validation": "You are using the determinant of $A$, not of $A+I$.",
+						"refinement": "Adding the identity removes the zero eigenvalue obstruction.",
+						"guiding_question": "Is $A+I$ singular?"
+					}
+				}
+			],
+			"support_md": "$\\det(A+I)=\\prod(\\lambda_i+1)=1\\cdot(1+\\operatorname{tr}A)$.",
+			"concept_md": "Determinant shift",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Move the same formula to dimension three.",
+			"prompt_md": "If $A$ is a $3\\times3$ rank-one matrix with $\\operatorname{tr}(A)=5$, what is $\\det(A+I)$?",
+			"clue_md": "The eigenvalues of $A$ are $0,0,5$. Add $1$ to each and multiply.",
+			"answer": {
+				"type": "number",
+				"value": 6,
+				"accept": [
+					"6",
+					"six"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the determinant is $1+\\operatorname{tr}(A)=6$.",
+					"refinement": null,
+					"guiding_question": "What is the formula for general $n$?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-dimension",
+					"validation": "You are counting the zero eigenvalues correctly but shifting them.",
+					"refinement": "Each zero eigenvalue contributes a factor of $1$ after adding the identity.",
+					"guiding_question": "What are the eigenvalues of $A+I$?"
+				}
+			},
+			"support_md": "The shifted eigenvalues are $1,1,6$, so the determinant is $6$.",
+			"concept_md": "Rank-one determinants",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $A$ be a real matrix of size $7\\times6$ and rank $4$. Let $n$ be the number of real strictly positive eigenvalues of $A^tA$, counted with multiplicity. Specify all possibilities for $n$.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "$A^tA$ is a $6\\times6$ positive semidefinite matrix, so all its eigenvalues are non-negative. Its rank is the same as the rank of $A$, namely $4$. Therefore it has exactly $4$ positive eigenvalues counted with multiplicity, and $n=4$.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 4,
+				"accept": [
+					"4",
+					"four"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2023-26",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Invariant Line and Plane",
+			"explanation_md": "The characteristic polynomial of $T$ is a real cubic, so it has a real root; an eigenvector gives an invariant line, proving (a). For (b), let $\\lambda$ be a real eigenvalue. If its generalized eigenspace has dimension at least $2$, it contains a $T$-invariant plane. If it is only a line, the other two eigenvalues are either real, in which case two eigenvectors span an invariant plane, or a complex-conjugate pair, whose real and imaginary parts span a real invariant plane. Thus (b) is also true.",
+			"source_md": "2023 written-test archive, Q25",
+			"id": "nbhm-2023-q25-invariant-subspaces-dim-three-b",
+			"prompt_md": "Let $V$ be a real $3$-dimensional vector space and let $T:V\\to V$ be linear. A subspace $W$ is invariant for $T$ if $T(w)\\in W$ for every $w\\in W$. Then:\n(a) Every such $T$ admits an invariant one-dimensional subspace.\n(b) Every such $T$ admits an invariant two-dimensional subspace.\n\nAssertion (b): Every $T$ admits an invariant two-dimensional subspace.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The LU Count",
+			"explanation_md": "Write $L=\\begin{pmatrix}l_{11}&0\\\\l_{21}&l_{22}\\end{pmatrix}$ and $U=\\begin{pmatrix}u_{11}&u_{12}\\\\0&u_{22}\\end{pmatrix}$ with $l_{11},l_{22},u_{11},u_{22}\\ne0$. Then the top-left entry of $LU$ is $l_{11}u_{11}\\ne0$. Conversely, if a matrix has non-zero top-left entry, Gaussian elimination without row swaps gives such an $LU$ decomposition. Thus $S$ is the set of invertible matrices with non-zero top-left entry. There are\n$$|GL_2(\\mathbb F_5)|=(25-1)(25-5)=480$$\ninvertible matrices, and $4\\cdot4\\cdot5=80$ of them have top-left entry $0$. Hence $|S|=480-80=400$.",
+			"source_md": "2023 written-test archive, Q33",
+			"id": "nbhm-2023-q33-lu-decomposition-count",
+			"prompt_md": "Let $G$ be the group of invertible $2\\times2$ matrices with entries in the field $\\mathbb Z/5\\mathbb Z$, under multiplication. Let $S$ be the subset of $G$ consisting of matrices that can be written as $LU$, where $L$ is an invertible lower triangular matrix and $U$ is an invertible upper triangular matrix. How many elements does $S$ have?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 400,
+				"accept": [
+					"400"
+				]
+			}
+		},
+		{
+			"concept_md": "The Rank Sandwich",
+			"explanation_md": "The Frobenius rank inequality states\n$$\\operatorname{rank}(AB)+\\operatorname{rank}(BC)\\le\\operatorname{rank}(B)+\\operatorname{rank}(ABC).$$\nSubstituting the given values gives\n$$\\operatorname{rank}(ABC)\\ge11+12-15=8.$$\nThe bound is sharp for suitably chosen maps with compatible kernels and images, so the minimum is $8$.",
+			"source_md": "2023 written-test archive, Q34",
+			"id": "nbhm-2023-q34-minimum-rank-product",
+			"prompt_md": "Let $A,B,C$ be real matrices of sizes $40\\times20$, $20\\times30$, and $30\\times40$ respectively. Suppose\n$$\\operatorname{rank}(AB)=11,\\qquad \\operatorname{rank}(BC)=12,\\qquad \\operatorname{rank}(B)=15.$$\nWhat is the minimum possible rank of $ABC$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 8,
+				"accept": [
+					"8",
+					"eight"
+				]
+			}
+		},
+		{
+			"concept_md": "The Feasible Corner",
+			"explanation_md": "The constraints are\n$$x+y\\le1,\\qquad -x+y\\le3,\\qquad x\\le0,\\qquad y\\ge0.$$\nThe feasible vertices are $(-3,0)$, $(0,0)$, $(0,1)$, and $(-1,2)$. Evaluating $f=-3x-4y$ gives $9,0,-4,-5$, so the minimum is $-5$ at $(-1,2)$.",
+			"source_md": "2023 written-test archive, Q17",
+			"id": "nbhm-2023-q17-linear-programming-min",
+			"prompt_md": "Let\n$$A=\\begin{pmatrix}1&1\\\\-1&1\\\\1&0\\\\0&-1\\end{pmatrix},\\qquad b=\\begin{pmatrix}1\\\\3\\\\0\\\\0\\end{pmatrix},\\qquad x=\\begin{pmatrix}x\\\\y\\end{pmatrix}.$$\nLet $C=\\{x\\in\\mathbb R^2:Ax\\le b\\}$ component-wise. Find the minimum value of $f(x,y)=-3x-4y$ on $C$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": -5,
+				"accept": [
+					"-5",
+					"−5"
+				]
+			}
+		},
+		{
+			"concept_md": "The CAC Kernel",
+			"explanation_md": "Write $C=UV^T$ with $U,V$ of size $n\\times r$ and full column rank. Then\n$$CAC=U(V^TAU)V^T,$$\nso $CAC=0$ exactly when $V^TAU=0$. The linear map $A\\mapsto V^TAU$ from $M_n(\\mathbb R)$ to $M_r(\\mathbb R)$ is surjective, and its target has dimension $r^2$. By rank-nullity, the kernel has dimension $n^2-r^2$.",
+			"source_md": "2023 written-test archive, Q20",
+			"id": "nbhm-2023-q20-cac-kernel-dimension",
+			"prompt_md": "Let $C$ be a real $n\\times n$ matrix of rank $r$, and consider the real vector space\n$$V_C=\\{A\\in M_n(\\mathbb R): CAC=0\\}.$$\nWhat is the dimension of $V_C$? If the dimension depends only on $n$ and $r$, determine it in terms of $n$ and $r$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "n^2-r^2",
+				"accept": [
+					"n^2 - r^2",
+					"n²-r²",
+					"n^2−r^2"
+				]
+			}
+		},
+		{
+			"concept_md": "The Two Independent Fours",
+			"explanation_md": "The dependence of $\\{v_1,v_2,v_4,v_5\\}$ and $\\{v_1,v_3,v_4,v_5\\}$, together with the independence of $\\{v_1,v_2,v_3,v_4\\}$, forces $v_5\\in\\operatorname{span}(v_1,v_4)$. The dependence of the four-subsets containing $v_6$ similarly forces $v_6\\in\\operatorname{span}(v_1)$, and then $\\{v_2,v_3,v_4,v_6\\}$ can only be dependent if $v_6=0$. Comparing the two independent sets then forces the $v_1$-component of $v_5$ to vanish, so $v_5$ is a non-zero multiple of $v_4$.",
+			"source_md": "2023 written-test archive, Q36",
+			"id": "nbhm-2023-q36-four-vector-independence-a",
+			"prompt_md": "Let $v_1,\\dots,v_6$ be six distinct vectors in a vector space. Of the $15$ subsets of size four, suppose only $\\{v_1,v_2,v_3,v_4\\}$ and $\\{v_1,v_2,v_3,v_5\\}$ are linearly independent, while the other $13$ are dependent. Then:\n(a) $v_6$ is the zero vector.\n(b) $v_4$ and $v_5$ are non-zero scalar multiples of each other.\n\nAssertion (a): $v_6$ is the zero vector.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "rank-and-determinant",
+			"label_md": "Eigenvalues, trace, and determinants",
+			"why_md": "Rank-one matrices have almost all eigenvalues zero. The trace supplies the only nonzero eigenvalue.",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5",
+			"guidance": {
+				"nudge_md": "Write the eigenvalues of a rank-one matrix and then shift them by $1$.",
+				"structure_md": "The determinant is the product of eigenvalues. For rank-one $A$, the eigenvalues are $0$ (with multiplicity $n-1$) and $\\operatorname{tr}(A)$.",
+				"example_md": "For $n=2$ and $\\operatorname{tr}(A)=3$, the shifted eigenvalues are $1,4$."
+			},
+			"finish": {
+				"prompt_md": "For a rank-one $n\\times n$ matrix $A$, what is $\\det(A+I)$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "text",
+					"value": "1+tr(A)",
+					"accept": [
+						"1+tr(A)",
+						"tr(A)+1",
+						"1 + trace(A)",
+						"trace(A)+1"
+					]
+				},
+				"explanation_md": "The eigenvalues of $A+I$ are $1$ with multiplicity $n-1$ and $1+\\operatorname{tr}(A)$."
+			},
+			"question_ids": [
+				"nbhm-2023-q25-invariant-subspaces-dim-three-b",
+				"nbhm-2023-q33-lu-decomposition-count",
+				"nbhm-2023-q34-minimum-rank-product"
+			]
+		},
+		{
+			"id": "minimal-polynomials",
+			"label_md": "Polynomial and abstract vector spaces",
+			"why_md": "An identity in the upper-right corner can lengthen the largest Jordan block for each eigenvalue by one.",
+			"source_md": "Horn & Johnson, *Matrix Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Compare the largest Jordan block for $A$ with the corresponding block in the $2\\times2$ block matrix.",
+				"structure_md": "The minimal polynomial records the largest Jordan block size for each eigenvalue. The upper-right identity connects two copies.",
+				"example_md": "If $A$ has minimal polynomial $(x-\\lambda)^n$, the block matrix has minimal polynomial $(x-\\lambda)^{n+1}$."
+			},
+			"finish": {
+				"prompt_md": "How does the exponent of $(x-\\lambda_i)$ change when passing to $\\begin{pmatrix}A&I\\0&A\\end{pmatrix}$?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "It stays the same."
+					},
+					{
+						"id": "b",
+						"text_md": "It is multiplied by $2$."
+					},
+					{
+						"id": "c",
+						"text_md": "It increases by $1$."
+					},
+					{
+						"id": "d",
+						"text_md": "It becomes $1$."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The upper-right identity increases the largest Jordan block size by one."
+			},
+			"question_ids": [
+				"nbhm-2023-q17-linear-programming-min",
+				"nbhm-2023-q20-cac-kernel-dimension",
+				"nbhm-2023-q36-four-vector-independence-a"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "minimal-polynomials"
+	}
+}

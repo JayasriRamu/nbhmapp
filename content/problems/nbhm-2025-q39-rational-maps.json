@@ -1,0 +1,436 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2025-q39-rational-maps",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2025,
+		"number": 39,
+		"topic": "complex-analysis/rational-maps",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 25 January 2025, Part D, Section 2. Official paper: [comb25.pdf](https://www.imsc.res.in/~nbhm/qp/comb25.pdf) · Official key: [comb25key.pdf](https://www.imsc.res.in/~nbhm/qp/comb25key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "true_false",
+		"part": "Part D",
+		"section": "Section 2",
+		"official_answer_md": "(a) False; (b) True",
+		"answer_variants": [
+			"False, True",
+			"F, T"
+		]
+	},
+	"card": {
+		"title": "The Rational Sector",
+		"blurb_md": "Rational maps are flexible on discs but constrained by their poles. A sector is conformally equivalent to a half-plane or strip, not to every disc intersection.",
+		"icon": "℘"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Look for the local model before counting the global objects.",
+			"prompt_md": "How do local singularities and global loop groups both constrain a space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Complex singularities are classified by local growth. Covering spaces are classified by subgroups of the fundamental group. In both cases, a small local picture controls a large collection of possibilities."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the strongest global theorem in complex analysis.",
+			"prompt_md": "Every bounded entire function is constant.",
+			"clue_md": "Use Liouville’s theorem. An entire function that is bounded on the whole plane cannot have a non-constant polynomial or exponential growth.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — bounded entire functions cannot vary.",
+					"refinement": null,
+					"guiding_question": "What happens to the maximum modulus on larger and larger discs?"
+				},
+				"incorrect": {
+					"error_class": "liouville-miss",
+					"validation": "You are testing a global boundedness hypothesis.",
+					"refinement": "A non-constant entire function such as $e^z$ is unbounded on the plane.",
+					"guiding_question": "Can you name a bounded non-constant entire function?"
+				}
+			},
+			"support_md": "Liouville’s theorem: a bounded entire function is constant.",
+			"concept_md": "Liouville’s theorem",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the objects that classify covering spaces.",
+			"prompt_md": "For a path-connected, locally path-connected, semi-locally simply connected space $X$, path-connected covering spaces correspond to which objects?",
+			"clue_md": "The classification theorem assigns to a cover the subgroup of loops in $X$ that lift to closed loops.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "Conjugacy classes of elements of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "conjugacy-classes",
+						"validation": "You are thinking of individual loops rather than the subgroup they generate.",
+						"refinement": "The correspondence is with subgroups, not with conjugacy classes of elements.",
+						"guiding_question": "What object records all sheets at once?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "Subgroups of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — the classification is a subgroup correspondence.",
+						"refinement": null,
+						"guiding_question": "Which subgroup gives the universal cover?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "Quotients of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "quotient-direction",
+						"validation": "You have the right group but the opposite direction.",
+						"refinement": "Covers correspond to subgroups, not quotients.",
+						"guiding_question": "Which subgroup corresponds to the one-sheeted cover?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "Homomorphisms $\\pi_1(X)\\to\\mathbb Z$.",
+					"feedback": {
+						"error_class": "single-homomorphism",
+						"validation": "A single homomorphism is too small to capture all covers.",
+						"refinement": "The theorem counts all subgroups of the fundamental group.",
+						"guiding_question": "Can every subgroup be seen as a kernel of a map?"
+					}
+				}
+			],
+			"support_md": "Path-connected covers of a nice space correspond to subgroups of $\\pi_1(X)$.",
+			"concept_md": "Classification of covering spaces",
+			"source_md": "Hatcher, *Algebraic Topology*, §1.3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small cyclic count prepares the cover count.",
+			"prompt_md": "How many subgroups does $\\mathbb Z/6\\mathbb Z$ have?",
+			"clue_md": "Subgroups of a cyclic group correspond to divisors of its order. List the positive divisors of $6$.",
+			"answer": {
+				"type": "number",
+				"value": 4,
+				"accept": [
+					"4",
+					"four"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — one subgroup for each divisor of $6$.",
+					"refinement": null,
+					"guiding_question": "Can you list the subgroup generated by $2$?"
+				},
+				"incorrect": {
+					"error_class": "cyclic-subgroup-count",
+					"validation": "You are counting subgroups of a cyclic group.",
+					"refinement": "Each positive divisor of the group order gives exactly one subgroup.",
+					"guiding_question": "What are the positive divisors of $6$?"
+				}
+			},
+			"support_md": "The divisors of $6$ are $1,2,3,6$, so there are four subgroups.",
+			"concept_md": "Subgroups of a cyclic group",
+			"source_md": "Dummit & Foote, *Abstract Algebra*, §2.3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "A rational map is a function $f=p/q$ with $p,q\\in\\mathbb C[z]$ sharing no zeros, defined away from the zeros of $q$. Decide each assertion.\n(a) If $D$ is the intersection of two distinct intersecting open discs, then no rational function maps $D$ conformally and injectively onto a sector\n$$S_a=\\{re^{i\\theta}:r>0,\\ -a<\\theta<a\\}$$\nfor some $a\\in(0,\\pi)$.\n(b) For any fixed open disc in $\\mathbb C$, there is a rational map $p/q$ with non-constant $q$ whose image is bounded.",
+			"clue_md": "Use a Möbius map sending the two corner points of the lens to $0$ and $\\infty$. For (b), put a pole outside the disc.",
+			"support_md": "Use a Möbius map sending the two corner points of the lens to $0$ and $\\infty$. For (b), put a pole outside the disc.",
+			"reveal_md": "A lens is bounded by two circular arcs meeting at two corner points. A M\\u00F6bius map can send those two corners to $0$ and $\\infty$ and the two arcs to straight rays, producing a sector; hence a rational map exists and (a) is false. For (b), the rational map $1/(z-c)$ with $c$ outside the disc has a non-constant denominator and is bounded on the disc.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "true_false_pair",
+			"assertions": [
+				{
+					"id": "a",
+					"text_md": "No rational function maps such a lens $D$ conformally onto a sector $S_a$."
+				},
+				{
+					"id": "b",
+					"text_md": "Every open disc admits a rational map with non-constant denominator and bounded image."
+				}
+			],
+			"answer": {
+				"type": "boolean_pair",
+				"value": [
+					false,
+					true
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "The official key agrees with your pair of truth values.",
+					"refinement": null,
+					"guiding_question": "Which assertion depended on a different hypothesis from the other?"
+				},
+				"incorrect": {
+					"error_class": "archive-pair-39",
+					"validation": "At least one truth value does not match the official key.",
+					"refinement": "Use a Möbius map sending the two corner points of the lens to $0$ and $\\infty$. For (b), put a pole outside the disc.",
+					"guiding_question": "Which assertion is local, and which is global?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Minimum Modulus",
+			"explanation_md": "If $f(a)\\ne0$, then $1/f$ is holomorphic near $a$ and attains a maximum modulus at $a$. The maximum modulus principle forces $1/f$, hence $f$, to be constant on the connected component. If $f(a)=0$, the minimum is simply the zero value, and no further conclusion follows.",
+			"source_md": "2025 written-test archive, Q30",
+			"id": "nbhm-2025-q30-minimum-modulus",
+			"prompt_md": "Let $f$ be holomorphic on a domain $D$, let $a\\in D$, and suppose there is $r>0$ with $D(a,r)\\subset D$ and $|f(a)|\\le|f(z)|$ for every $z\\in D(a,r)$. What is the most specific conclusion possible from this information?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "Either f(a)=0 or f is constant",
+				"accept": [
+					"Either f(a)=0 or f is constant",
+					"f(a)=0 or f is constant",
+					"either f(a)=0 or f constant",
+					"f is constant or f(a)=0"
+				]
+			}
+		},
+		{
+			"concept_md": "The Two Missing Values",
+			"explanation_md": "Picard's great theorem says an essential singularity takes every complex value with at most one exception. The target omits two values, so an essential singularity is impossible. A pole can stay outside the two omitted values near the puncture, so the other statements are not forced.",
+			"source_md": "2025 written-test archive, Q34",
+			"id": "nbhm-2025-q34-singularities",
+			"prompt_md": "Let $D^*=\\{z\\in\\mathbb C:|z|<1,\\ z\\ne0\\}$. Let $f:D^*\\to\\mathbb C\\setminus\\{\\pm10\\}$ be holomorphic. Which statements are true?\n(a) $f$ always has an essential singularity at $z=0$.\n(b) $f$ either has an essential singularity or a pole at $z=0$.\n(c) $f$ can never have an essential singularity at $z=0$.\n(d) $f$ has neither an essential singularity nor a pole at $z=0$.",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$f$ always has an essential singularity at $z=0$."
+				},
+				{
+					"id": "b",
+					"text_md": "$f$ either has an essential singularity or a pole at $z=0$."
+				},
+				{
+					"id": "c",
+					"text_md": "$f$ can never have an essential singularity at $z=0$."
+				},
+				{
+					"id": "d",
+					"text_md": "$f$ has neither an essential singularity nor a pole at $z=0$."
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"c"
+				]
+			}
+		},
+		{
+			"concept_md": "The Harmonic Reconstruction",
+			"explanation_md": "Integrating the gradient gives $u=x^3/3-xy^2-1$, so $u(2,0)=8/3-1=5/3$. The Cauchy\\u2013Riemann equations give $v=x^2y-y^3/3$ with $v(0,0)=0$, so $v(2,0)=0$. Hence $f(2)=5/3$.",
+			"source_md": "2025 written-test archive, Q13",
+			"id": "nbhm-2025-q13-entire-gradient",
+			"prompt_md": "Let $f:\\mathbb C\\to\\mathbb C$ be entire, write $f(x+iy)=u(x,y)+iv(x,y)$, and suppose\n$$\\frac{\\partial u}{\\partial x}=x^2-y^2,\\qquad \\frac{\\partial u}{\\partial y}=-2xy,$$\nwith $f(0)=-1$. Evaluate $f(2)$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "5/3",
+				"accept": [
+					"5/3",
+					"1.666...",
+					"1.667",
+					"five thirds"
+				]
+			}
+		},
+		{
+			"concept_md": "The norm of evaluation at zero",
+			"explanation_md": "For every $f$, $|f(0)|\\le \\|f\\|_\\infty$, so the norm is at most $1$. The constant function $f=1$ attains the value $1$, so the norm is exactly $1$.",
+			"source_md": "Practice bank drill",
+			"id": "functional-bank-evaluation-norm",
+			"prompt_md": "What is the operator norm of the evaluation functional $f \\mapsto f(0)$ on $C[0,1]$ with the supremum norm?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 1,
+				"accept": [
+					"1",
+					"one"
+				]
+			}
+		},
+		{
+			"concept_md": "The Unit Ball Shapes",
+			"explanation_md": "A norm ball is convex and centrally symmetric. A rectangle, an ellipse, and a non-rectangular parallelogram can all occur after a suitable linear change of coordinates. An equilateral triangle is not centrally symmetric, so it cannot be a norm ball.",
+			"source_md": "2025 written-test archive, Q5",
+			"id": "nbhm-2025-q05-norm-unit-balls",
+			"prompt_md": "Let $d$ be a metric on $\\mathbb R^2$ induced by a norm. Which of the following shapes can the closed unit ball\n$$\\{(x,y)\\in\\mathbb R^2:d((x,y),(0,0))\\le1\\}$$\ntake?\n(a) A rectangle\n(b) An ellipse\n(c) An equilateral triangle\n(d) A parallelogram that is not a rectangle",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "A rectangle"
+				},
+				{
+					"id": "b",
+					"text_md": "An ellipse"
+				},
+				{
+					"id": "c",
+					"text_md": "An equilateral triangle"
+				},
+				{
+					"id": "d",
+					"text_md": "A parallelogram that is not a rectangle"
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"a",
+					"b",
+					"d"
+				]
+			}
+		},
+		{
+			"concept_md": "The Even Polynomials Complement",
+			"explanation_md": "A function $g$ is orthogonal to every even power $t^{2k}$ exactly when its even part has all moments zero. The even part then vanishes, so $g$ is odd. Conversely, every odd function is orthogonal to every even power.",
+			"source_md": "2025 written-test archive, Q33",
+			"id": "nbhm-2025-q33-l2-orthogonal-complement",
+			"prompt_md": "In $L^2[-1,1]$ with the standard inner product, let\n$$M=\\operatorname{span}\\{t^{2k}:k=0,1,2,\\dots\\}.$$\nFind $M^\\perp$, the orthogonal complement of $M$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "the set of all odd functions",
+				"accept": [
+					"the set of all odd functions",
+					"all odd functions",
+					"odd functions in L2[-1,1]",
+					"functions with vanishing even part",
+					"the odd subspace"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "singularity-spectrum",
+			"label_md": "Complex analysis: singularities and rational maps",
+			"why_md": "The omitted values only matter after the singularity type is known. The first angle sorts the local behaviour.",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4",
+			"guidance": {
+				"nudge_md": "Sort the behaviour near the puncture into bounded, pole, and wild.",
+				"structure_md": "A bounded holomorphic function on a punctured disc has a removable singularity. A pole grows without bound. An essential singularity is the remaining wild case.",
+				"example_md": "$1/z^3$ has a pole of order $3$ at $0$, while a constant map has a removable singularity."
+			},
+			"finish": {
+				"prompt_md": "A holomorphic function on a punctured disc that is bounded near the puncture has which singularity?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "A removable singularity"
+					},
+					{
+						"id": "b",
+						"text_md": "A pole"
+					},
+					{
+						"id": "c",
+						"text_md": "An essential singularity"
+					},
+					{
+						"id": "d",
+						"text_md": "A branch point"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Riemann’s removable-singularity theorem extends a bounded holomorphic function across the puncture."
+			},
+			"question_ids": [
+				"nbhm-2025-q30-minimum-modulus",
+				"nbhm-2025-q34-singularities",
+				"nbhm-2025-q13-entire-gradient"
+			]
+		},
+		{
+			"id": "norm-and-operator",
+			"label_md": "Functional analysis: norms and bounded operators",
+			"why_md": "Bounded operators and closed subspaces are controlled by the norm. The drills isolate the estimate before the global theorem.",
+			"source_md": "Rudin, *Functional Analysis*, Ch. 1–2",
+			"guidance": {
+				"nudge_md": "Write the norm estimate first, then ask whether it can be attained.",
+				"structure_md": "A bounded linear functional is controlled by the supremum norm. An orthogonal complement is closed because it is an intersection of closed conditions.",
+				"example_md": "The evaluation $f \\mapsto f(0)$ has norm $1$ on $C[0,1]$, attained by the constant function $1$."
+			},
+			"finish": {
+				"prompt_md": "What is the operator norm of evaluation at $0$ on $C[0,1]$ with the supremum norm?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "The estimate $|f(0)|\\le\\|f\\|_\\infty$ is sharp at the constant function $1$."
+			},
+			"question_ids": [
+				"functional-bank-evaluation-norm",
+				"nbhm-2025-q05-norm-unit-balls",
+				"nbhm-2025-q33-l2-orthogonal-complement"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "singularity-spectrum"
+	}
+}

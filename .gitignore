@@ -1,0 +1,14 @@
+node_modules
+.svelte-kit
+.vercel
+**/.lake/
+build
+dist
+.env
+.env.*
+!.env.example
+local.db
+local.db-*
+data/proofs/
+*.log
+.DS_Store

@@ -1,0 +1,405 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2024-q18-exponential-interval-limit",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2024,
+		"number": 18,
+		"topic": "real-analysis/improper-integrals",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 20 January 2024, Part M, Section 1. Official paper: [comb24.pdf](https://www.imsc.res.in/~nbhm/qp/comb24.pdf) · Official key: [comb24key.pdf](https://www.imsc.res.in/~nbhm/qp/comb24key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "$\\ln 2$",
+		"answer_variants": [
+			"log 2"
+		]
+	},
+	"card": {
+		"title": "The Shrinking Exponential Window",
+		"blurb_md": "Substitute $t=xu$. The exponential factor disappears in the limit.",
+		"icon": "∫"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Separate the Cauchy condition from the existence of a limit in the space.",
+			"prompt_md": "What does it mean for a sequence to settle down in a metric space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "A sequence is Cauchy when its own terms become arbitrarily close. It converges when those terms approach a point that already belongs to the space. Completeness is the bridge between the two ideas."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the direction that always holds.",
+			"prompt_md": "If a sequence in a metric space converges, then it is Cauchy.",
+			"clue_md": "Use the triangle inequality with the limit. If the tail is close to the limit, two tail terms are close to each other.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — convergence forces the tails to become close to each other.",
+					"refinement": null,
+					"guiding_question": "Can you write the triangle inequality with the limit point?"
+				},
+				"incorrect": {
+					"error_class": "convergent-cauchy",
+					"validation": "You are comparing convergence with the Cauchy condition.",
+					"refinement": "A convergent sequence has a limit, and the triangle inequality makes its tails close.",
+					"guiding_question": "What happens to $d(x_n,x_m)$ when both terms are near the limit?"
+				}
+			},
+			"support_md": "$d(x_n,x_m)\\le d(x_n,x)+d(x,x_m)$; both terms on the right can be made small.",
+			"concept_md": "Convergent implies Cauchy",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the missing hypothesis that turns Cauchy into convergent.",
+			"prompt_md": "Which condition guarantees that every Cauchy sequence in a metric space converges?",
+			"clue_md": "A Cauchy sequence always has a candidate limit in the completion. The question is whether that limit already belongs to the space.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "The space is complete.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — completeness is exactly the property that every Cauchy sequence has a limit in the space.",
+						"refinement": null,
+						"guiding_question": "Which familiar spaces are complete?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "The sequence is bounded.",
+					"feedback": {
+						"error_class": "bounded-only",
+						"validation": "Boundedness controls size but not the Cauchy property.",
+						"refinement": "A bounded sequence can oscillate forever without becoming Cauchy.",
+						"guiding_question": "Can you build a bounded sequence whose terms stay a fixed distance apart?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "The sequence is monotone.",
+					"feedback": {
+						"error_class": "monotone-only",
+						"validation": "Monotonicity helps in ordered spaces but is not a metric-space hypothesis.",
+						"refinement": "A metric space need not have an order at all.",
+						"guiding_question": "Which property is stated purely in terms of the metric?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "The sequence has finite range.",
+					"feedback": {
+						"error_class": "finite-range",
+						"validation": "A finite-range sequence is eventually constant only after it settles.",
+						"refinement": "Finite range is much stronger than needed and does not describe the general Cauchy case.",
+						"guiding_question": "Does a Cauchy sequence have to repeat values?"
+					}
+				}
+			],
+			"support_md": "A metric space is complete when every Cauchy sequence converges in it.",
+			"concept_md": "Completeness",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small concrete limit keeps the definitions grounded.",
+			"prompt_md": "In $\\mathbb R$ with the usual metric, what is $\\displaystyle \\lim_{n\\to\\infty}\\frac1n$?",
+			"clue_md": "For every positive tolerance, choose $n$ larger than the reciprocal of that tolerance.",
+			"answer": {
+				"type": "number",
+				"value": 0,
+				"accept": [
+					"0",
+					"zero"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the reciprocal terms shrink toward zero.",
+					"refinement": null,
+					"guiding_question": "What happens if you replace $n$ by $n^2$?"
+				},
+				"incorrect": {
+					"error_class": "reciprocal-limit",
+					"validation": "You are locating the limit of the reciprocals.",
+					"refinement": "As $n$ grows, $1/n$ becomes smaller than any positive bound.",
+					"guiding_question": "For which $n$ is $1/n<0.01$?"
+				}
+			},
+			"support_md": "Given $\\varepsilon>0$, take $n>1/\\varepsilon$; then $|1/n-0|<\\varepsilon$.",
+			"concept_md": "Limits in the real line",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Define $F:(0,\\infty)\\to\\mathbb R$ by\n$$F(x)=\\int_x^{2x}e^{-2t}t^{-1}\\,dt.$$\nDetermine whether $\\lim_{x\\to0^+}F(x)$ exists. If it does not, write \"limit does not exist\"; if it does, compute the limit.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "Put $t=xu$. Then\n$$F(x)=\\int_1^2\\frac{e^{-2xu}}u\\,du\\to\\int_1^2\\frac{du}u=\\ln2$$\nas $x\\to0^+$, by dominated convergence.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "ln 2",
+				"accept": [
+					"ln 2",
+					"log 2",
+					"ln(2)",
+					"loge 2"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2024-18",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The T-Dependent Rotation",
+			"explanation_md": "Adding and subtracting the equations gives\n$$(x_1+x_2)'=t(x_1+x_2),\\qquad(x_1-x_2)'=-t(x_1-x_2).$$\nWith $x(0)=(1,0)$,\n$$x_1(t)=\\cosh(t^2/2),\\qquad x_2(t)=\\sinh(t^2/2),$$\nso the norm grows without bound.",
+			"source_md": "2024 written-test archive, Q27",
+			"id": "nbhm-2024-q27-t-dependent-ode",
+			"prompt_md": "Let\n$$A(t)=\\begin{pmatrix}0&t\\\\t&0\\end{pmatrix}.$$\nConsider the ODE $x'=A(t)x$ with\n$$x(0)=\\begin{pmatrix}1\\\\0\\end{pmatrix}.$$\nFind\n$$\\lim_{t\\to\\infty}\\sqrt{x_1^2(t)+x_2^2(t)}.$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "infinity",
+				"accept": [
+					"infinity",
+					"∞",
+					"inf",
+					"does not exist (diverges to infinity)"
+				]
+			}
+		},
+		{
+			"concept_md": "The Layer-Cake Integral",
+			"explanation_md": "The layer-cake formula gives\n$$\\int_0^1 f(x)^p\\,dx=\\int_0^\\infty p y^{p-1}\\,\\bigl|\\{x:f(x)>y\\}\\bigr|\\,dy\n=p\\int_0^\\infty y^{p-1}\\Sigma_f(y)\\,dy.$$",
+			"source_md": "2024 written-test archive, Q35",
+			"id": "nbhm-2024-q35-layer-cake-integral",
+			"prompt_md": "Let $f:(0,1)\\to[0,\\infty)$ be continuous. For $y>0$, let $\\Sigma_f(y)$ be the sum of the lengths of the disjoint intervals whose union is $\\{x\\in(0,1):f(x)>y\\}$. Let $1\\le p<\\infty$. Express\n$$\\int_0^1 f(x)^p\\,dx$$\nin terms of $p$ and $\\Sigma_f$, with the only involvement of $f$ occurring through $\\Sigma_f$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "p∫_0^∞ y^{p-1} Σ_f(y) dy",
+				"accept": [
+					"p∫_0^∞ y^{p-1} Σ_f(y) dy",
+					"p∫_0^∞ y^{p-1} Σf(y) dy",
+					"p * integral_0^infinity y^(p-1) Sigma_f(y) dy"
+				]
+			}
+		},
+		{
+			"concept_md": "The L1 and L2 Tail",
+			"explanation_md": "For (a), tall narrow triangular spikes of height $n$ and width $n^{-3}$ make $\\sum n^{-2}$ converge while $\\sum n^{-1}$ diverges. For (b), $f(x)=1/(x+1)$ has square-integrable tail but is not integrable on $[0,\\infty)$.",
+			"source_md": "2024 written-test archive, Q38",
+			"id": "nbhm-2024-q38-l1-l2-continuity-b",
+			"prompt_md": "Let $f:[0,\\infty)\\to[0,\\infty)$ be a continuous function. Then:\n(a) If $\\int_0^\\infty f(x)\\,dx<\\infty$, then $\\int_0^\\infty f(x)^2\\,dx<\\infty$.\n(b) If $\\int_0^\\infty f(x)^2\\,dx<\\infty$, then $\\int_0^\\infty f(x)\\,dx<\\infty$.\n\nAssertion (b): $f\\in L^2$ implies $f\\in L^1$.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			}
+		},
+		{
+			"concept_md": "The Parallel Cosine Flow",
+			"explanation_md": "Both functions solve the same autonomous equation. If $y_0>0$, uniqueness prevents $y$ from crossing $x$, so $y(t)>x(t)$ for every $t$; if $y_0<0$, then $y(t)<x(t)$ for every $t$. Hence $y(1)=x(1)$ is possible only when $y_0=0$, which is excluded.",
+			"source_md": "2024 written-test archive, Q1",
+			"id": "nbhm-2024-q01-parallel-cosine-solutions",
+			"prompt_md": "Let $x$ be the solution of\n$$x'=\\cos x,\\qquad x(0)=0.$$\nHow many real numbers $y_0\\ne0$ are there such that the solution $y$ of\n$$y'=\\cos y,\\qquad y(0)=y_0$$\nsatisfies $x(1)=y(1)$? If there are infinitely many, write \"infinity\".",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 0,
+				"accept": [
+					"0",
+					"zero",
+					"none"
+				]
+			}
+		},
+		{
+			"concept_md": "The Root Difference",
+			"explanation_md": "Rationalising gives\n$$\\sqrt{n^r+1}-\\sqrt{n^r}=\\frac{1}{\\sqrt{n^r+1}+\\sqrt{n^r}}\\sim\\frac{1}{2n^{r/2}}.$$\nThis is comparable to $\\sum n^{-r/2}$, which converges exactly when $r/2>1$, i.e. $r>2$.",
+			"source_md": "2024 written-test archive, Q4",
+			"id": "nbhm-2024-q04-root-difference-series",
+			"prompt_md": "Find the set of all real numbers $r$ for which the series\n$$\\sum_{n=1}^{\\infty}\\left(\\sqrt{n^r+1}-\\sqrt{n^r}\\right)$$\nconverges.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "(2,\\infty)",
+				"accept": [
+					"(2,∞)",
+					"r > 2",
+					"r>2",
+					"(2, infinity)"
+				]
+			}
+		},
+		{
+			"concept_md": "The Reciprocal Distance Sums",
+			"explanation_md": "The sums of distance functions are $1$-Lipschitz, and\n$$d(x,a_1)+d(x,a_2)\\ge d(a_1,a_2)>0.$$\nThe reciprocal map is Lipschitz on $[\\delta,\\infty)$ for $\\delta>0$, so both $f$ and $g$ are uniformly continuous.",
+			"source_md": "2024 written-test archive, Q5",
+			"id": "nbhm-2024-q05-reciprocal-distance-sums",
+			"prompt_md": "In a metric space $(X,d)$, take three distinct points $a_1,a_2,a_3$. Define\n$$f(x)=\\frac{1}{d(x,a_1)+d(x,a_2)},\\qquad g(x)=\\frac{1}{d(x,a_1)+d(x,a_2)+d(x,a_3)}.$$\nWhich statements are true?\n(a) $f$ is uniformly continuous but $g$ may not be.\n(b) $g$ is uniformly continuous but $f$ may not be.\n(c) Both $f$ and $g$ are uniformly continuous.\n(d) Neither $f$ nor $g$ may be uniformly continuous.",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$f$ is uniformly continuous but $g$ may not be."
+				},
+				{
+					"id": "b",
+					"text_md": "$g$ is uniformly continuous but $f$ may not be."
+				},
+				{
+					"id": "c",
+					"text_md": "Both $f$ and $g$ are uniformly continuous."
+				},
+				{
+					"id": "d",
+					"text_md": "Neither $f$ nor $g$ may be uniformly continuous."
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"c"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "completeness-gap",
+			"label_md": "Real analysis: limits, continuity, and series",
+			"why_md": "These questions test whether a limiting process stays inside the space, or whether a series or integral has a finite limit.",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Decide whether the question is about a Cauchy tail, a series, an integral, or a limit of functions.",
+				"structure_md": "A Cauchy sequence converges in a complete space. Series and integrals need their own convergence tests, and a pointwise limit may leave the class of functions.",
+				"example_md": "The decimal truncations are Cauchy in $\\mathbb Q$ but have no limit there; the harmonic series diverges in $\\mathbb R$."
+			},
+			"finish": {
+				"prompt_md": "In a complete metric space, every Cauchy sequence does what?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "Converges to a point of the space."
+					},
+					{
+						"id": "b",
+						"text_md": "Is eventually constant."
+					},
+					{
+						"id": "c",
+						"text_md": "Has finite range."
+					},
+					{
+						"id": "d",
+						"text_md": "Leaves the space."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Completeness is defined by the convergence of every Cauchy sequence."
+			},
+			"question_ids": [
+				"nbhm-2024-q27-t-dependent-ode",
+				"nbhm-2024-q35-layer-cake-integral",
+				"nbhm-2024-q38-l1-l2-continuity-b"
+			]
+		},
+		{
+			"id": "limits-under-integrals",
+			"label_md": "Calculus, sequences, and ODEs",
+			"why_md": "These questions turn on a local computation: a derivative at a seam, a recurrence root, or a solution curve.",
+			"source_md": "Stein & Shakarchi, *Real Analysis*, Ch. 2; Boyce & DiPrima, *Elementary Differential Equations*, Ch. 2",
+			"guidance": {
+				"nudge_md": "Track the local behaviour: match derivatives at a seam, solve the characteristic equation, or use uniqueness for the ODE.",
+				"structure_md": "Differentiability is a local matching condition; linear recurrences are solved by characteristic roots; ODE uniqueness is a local Lipschitz condition.",
+				"example_md": "The recurrence $a_{n+2}=5a_{n+1}-4a_n$ has characteristic roots $1$ and $4$."
+			},
+			"finish": {
+				"prompt_md": "What is $\\displaystyle \\lim_{n\\to\\infty}\\int_0^1 n x^n\\,dx$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "$\\int_0^1 n x^n\\,dx=n/(n+1)\\to1$."
+			},
+			"question_ids": [
+				"nbhm-2024-q01-parallel-cosine-solutions",
+				"nbhm-2024-q04-root-difference-series",
+				"nbhm-2024-q05-reciprocal-distance-sums"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "limits-under-integrals"
+	}
+}

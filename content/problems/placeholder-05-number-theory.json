@@ -1,0 +1,498 @@
+{
+	"schema_version": 1,
+	"id": "placeholder-05-number-theory",
+	"meta": {
+		"exam": "NBHM",
+		"year": null,
+		"number": null,
+		"topic": "number-theory/congruences",
+		"source_type": "placeholder",
+		"is_real_past_paper": false,
+		"source_attribution": "Synthetic placeholder written for development; not an actual NBHM question.",
+		"difficulty": "warmup"
+	},
+	"card": {
+		"title": "The Always-Divisible Cube",
+		"blurb_md": "One expression hides a product of three consecutive integers."
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "A cube that always leaves the same remainder. Choose your way in.",
+			"prompt_md": "Can three consecutive integers avoid both an even number and a multiple of $3$?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the 10-second refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "$n^3-n = n(n-1)(n+1)$: three consecutive integers. Among any three consecutive integers, one is even and one is a multiple of $3$."
+					}
+				},
+				{
+					"id": "video",
+					"label_md": "Watch a 60-second clip",
+					"payload": {
+						"type": "video",
+						"url": "https://www.youtube.com/results?search_query=n%5E3-n+divisible+by+6",
+						"note": "A short visual walkthrough of the idea."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — straight to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "First, notice the parity hiding in consecutive integers.",
+			"prompt_md": "The product of any two consecutive integers is even.",
+			"clue_md": "Among two consecutive integers, one is even. You can see this by writing them as $n$ and $n+1$ and checking the two possible parities of $n$.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Super excellent — one of the two must be even.",
+					"refinement": null,
+					"guiding_question": "Why can two consecutive integers not both be odd?"
+				},
+				"incorrect": {
+					"error_class": "parity-blindness",
+					"validation": "Good instinct to test the claim with examples!",
+					"refinement": "Consecutive integers alternate parity, so one is always even.",
+					"guiding_question": "List $n$ and $n+1$ for $n=3$; which one is even?"
+				}
+			},
+			"support_md": "Consecutive integers alternate between odd and even.",
+			"concept_md": "Divisibility and congruences",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences."
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Now read congruence as a divisibility statement.",
+			"prompt_md": "If $a\\equiv b\\pmod m$, then ...",
+			"clue_md": "Unpack the congruence: $a\\equiv b\\pmod m$ means $m$ divides the difference $a-b$. Compare that with each option instead of assuming $a=b$.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$m$ divides $a-b$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — that is the definition in disguise.",
+						"refinement": null,
+						"guiding_question": "Can you rewrite $a\\equiv b\\pmod m$ without the congruence symbol?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$a$ divides $b$.",
+					"feedback": {
+						"error_class": "congruence-definition-swap",
+						"validation": "You are looking for a divisibility relationship!",
+						"refinement": "Congruence is about the modulus dividing the difference, not about $a$ dividing $b$.",
+						"guiding_question": "Take $a=7$, $b=2$, $m=5$; which divisibility actually holds?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$a=b$.",
+					"feedback": {
+						"error_class": "equality-confusion",
+						"validation": "Good instinct to look for the simplest reading!",
+						"refinement": "Congruence allows a nonzero multiple of $m$ between the two numbers.",
+						"guiding_question": "Are $7$ and $2$ equal? Are they congruent modulo $5$?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$m$ divides $a+b$.",
+					"feedback": {
+						"error_class": "sign-error",
+						"validation": "You are close to the right divisibility!",
+						"refinement": "The definition uses $a-b$, not $a+b$.",
+						"guiding_question": "Check $a=7$, $b=2$, $m=5$: does $5$ divide $a-b$ or $a+b$?"
+					}
+				}
+			],
+			"support_md": "$a\\equiv b\\pmod m$ means $m\\mid(a-b)$.",
+			"concept_md": "Congruences",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences."
+		},
+		{
+			"level": 3,
+			"kind": "mcq",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Use the cycle of powers modulo $7$.",
+			"prompt_md": "What is the remainder when $2^{10}$ is divided by $7$?",
+			"clue_md": "Reduce powers of $2$ modulo $7$ step by step, or use Fermat's little theorem since $7$ is prime and $2$ is not divisible by $7$. Look for a repeating pattern in the exponents.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$",
+					"feedback": {
+						"error_class": "exponent-reduction-error",
+						"validation": "You are reducing the exponent — the right move!",
+						"refinement": "$2^3\\equiv 1\\pmod 7$, so $2^{10}=2^{9}\\cdot 2\\equiv 1\\cdot 2$.",
+						"guiding_question": "Write $10$ as $3\\cdot 3+1$ and reduce each part."
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$2$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — reduce the exponent using $2^3\\equiv 1$.",
+						"refinement": null,
+						"guiding_question": "What is $2^3 \\bmod 7$, and how does it shorten $2^{10}$?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$3$",
+					"feedback": {
+						"error_class": "exponent-reduction-error",
+						"validation": "Good instinct to track the cycle of powers!",
+						"refinement": "The cycle of $2$ modulo $7$ is $2,4,1$; the tenth power lands on the first entry.",
+						"guiding_question": "List $2^1, 2^2, 2^3$ modulo $7$ and find the period."
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$4$",
+					"feedback": {
+						"error_class": "exponent-reduction-error",
+						"validation": "You are following the powers carefully!",
+						"refinement": "$2^{10}=1024=7\\cdot 146+2$.",
+						"guiding_question": "Divide $1024$ by $7$ and read the remainder."
+					}
+				}
+			],
+			"support_md": "$2^3\\equiv 1\\pmod 7$, so $2^{10}=2^{9}\\cdot 2\\equiv 2\\pmod 7$.",
+			"concept_md": "Congruences and remainders",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences."
+		},
+		{
+			"level": 4,
+			"kind": "mcq",
+			"label": "The Masterstroke",
+			"graded": true,
+			"thread_md": "Now the full problem: which cubic is always divisible by $6$?",
+			"masterstroke": true,
+			"prompt_md": "For every positive integer $n$, which expression is always divisible by $6$?",
+			"clue_md": "A product is divisible by $6$ exactly when it is divisible by both $2$ and $3$. Test small values of $n$ for each expression, and use congruences modulo $2$ and modulo $3$; one counterexample eliminates an option.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$n^3-n$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — you spotted the product of three consecutive integers.",
+						"refinement": null,
+						"guiding_question": "Factor $n^3-n$ and explain where the factors $2$ and $3$ come from."
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$n^2+1$",
+					"feedback": {
+						"error_class": "parity-blindness",
+						"validation": "You are testing a simple polynomial!",
+						"refinement": "At $n=1$, $n^2+1=2$, which is not divisible by $6$.",
+						"guiding_question": "Evaluate $n^2+1$ at $n=1$ and $n=2$.",
+						"angle_id": "divisibility-factors"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$n^3+n$",
+					"feedback": {
+						"error_class": "factorisation-miss",
+						"validation": "Good instinct to look for a cubic!",
+						"refinement": "At $n=2$, $n^3+n=10$, which is not divisible by $3$.",
+						"guiding_question": "Factor $n^3+n$; does a factor of $3$ always appear?",
+						"angle_id": "divisibility-factors"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$n^2-n+1$",
+					"feedback": {
+						"error_class": "factorisation-miss",
+						"validation": "You are probing the quadratic family!",
+						"refinement": "At $n=1$, $n^2-n+1=1$.",
+						"guiding_question": "Evaluate $n^2-n+1$ at $n=1$.",
+						"angle_id": "divisibility-factors"
+					}
+				}
+			],
+			"reveal_md": "$n^3-n=(n-1)n(n+1)$. Two consecutive integers give the factor $2$; three consecutive integers give the factor $3$. The warmups were the two halves of the proof.",
+			"portfolio_prompt_md": "Give the factorisation and a one-line reason each of $2$ and $3$ divides it."
+		}
+	],
+	"related_questions": [
+		{
+			"id": "burton-congruence-2pow10",
+			"concept_md": "Congruences and remainders",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences.",
+			"prompt_md": "What is $2^{10}\\bmod 7$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$"
+				},
+				{
+					"id": "b",
+					"text_md": "$2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$3$"
+				},
+				{
+					"id": "d",
+					"text_md": "$4$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "Since $2^3\\equiv1\\pmod7$, we have $2^{10}=2^9\\cdot2\\equiv1\\cdot2\\equiv2\\pmod7$."
+		},
+		{
+			"id": "burton-consecutive-product",
+			"concept_md": "Divisibility and congruences",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences.",
+			"prompt_md": "The product of any two consecutive integers is even.",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "True"
+				},
+				{
+					"id": "b",
+					"text_md": "False"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "One of any two consecutive integers is even, so their product is even."
+		},
+		{
+			"id": "burton-three-consecutive",
+			"concept_md": "Divisibility and congruences",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences.",
+			"prompt_md": "For every integer $n$, $n(n+1)(n+2)$ is divisible by $6$.",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "True"
+				},
+				{
+					"id": "b",
+					"text_md": "False"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "Among three consecutive integers, one is a multiple of $3$ and at least one is even. Hence the product is divisible by $2\\cdot3=6$."
+		},
+		{
+			"id": "burton-congruence-3pow100",
+			"concept_md": "Congruences and remainders",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences.",
+			"prompt_md": "What is $3^{100}\\bmod 5$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$"
+				},
+				{
+					"id": "b",
+					"text_md": "$2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$3$"
+				},
+				{
+					"id": "d",
+					"text_md": "$4$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "Since $3^4\\equiv1\\pmod5$ and $100$ is a multiple of $4$, $3^{100}\\equiv1\\pmod5$."
+		},
+		{
+			"id": "burton-congruence-definition",
+			"concept_md": "Congruences",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences.",
+			"prompt_md": "If $a\\equiv b\\pmod m$, then ...",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$m\\mid(a-b)$"
+				},
+				{
+					"id": "b",
+					"text_md": "$a\\mid(m-b)$"
+				},
+				{
+					"id": "c",
+					"text_md": "$b\\mid(a-m)$"
+				},
+				{
+					"id": "d",
+					"text_md": "$m\\mid(a+b)$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "The congruence $a\\equiv b\\pmod m$ means that $m$ divides the difference $a-b$."
+		},
+		{
+			"id": "burton-congruence-square",
+			"concept_md": "Congruences and remainders",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1 — congruences.",
+			"prompt_md": "If $a\\equiv3\\pmod7$, what is $a^2\\bmod7$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$2$"
+				},
+				{
+					"id": "b",
+					"text_md": "$3$"
+				},
+				{
+					"id": "c",
+					"text_md": "$6$"
+				},
+				{
+					"id": "d",
+					"text_md": "$9$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "Squaring the congruence gives $a^2\\equiv3^2=9\\equiv2\\pmod7$."
+		}
+	],
+	"angles": [
+		{
+			"id": "congruence-arithmetic",
+			"label_md": "Congruence arithmetic",
+			"why_md": "The cube expression is settled by working modulo $2$ and modulo $3$. Congruences turn divisibility into a finite check.",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1",
+			"guidance": {
+				"nudge_md": "Reduce $n^3-n$ modulo $2$ and modulo $3$.",
+				"structure_md": "For every $n$, $n^3\\equiv n\\pmod 2$ and $n^3\\equiv n\\pmod 3$.",
+				"example_md": "So $n^3-n$ is divisible by both $2$ and $3$, hence by $6$."
+			},
+			"finish": {
+				"prompt_md": "What is $2^{10}\\bmod 7$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 2,
+					"accept": [
+						"2",
+						"two"
+					]
+				},
+				"explanation_md": "$2^3\\equiv1\\pmod7$, so $2^{10}=2^{9}\\cdot2\\equiv1\\cdot2=2\\pmod7$."
+			},
+			"question_ids": [
+				"burton-congruence-2pow10",
+				"burton-congruence-3pow100",
+				"burton-congruence-square"
+			]
+		},
+		{
+			"id": "divisibility-factors",
+			"label_md": "Factors and divisibility",
+			"why_md": "A congruence is often just a factored product in disguise. Seeing the factors makes the divisibility obvious.",
+			"source_md": "Burton, *Elementary Number Theory*, §4.1",
+			"guidance": {
+				"nudge_md": "Factor $n^3-n$. What three consecutive or nearly consecutive factors appear?",
+				"structure_md": "$n^3-n=n(n-1)(n+1)$, a product of three consecutive integers.",
+				"example_md": "Among three consecutive integers, one is divisible by $3$ and at least one is even, so the product is divisible by $6$."
+			},
+			"finish": {
+				"prompt_md": "For every integer $n$, $n(n+1)(n+2)$ is divisible by which number?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "$2$ only"
+					},
+					{
+						"id": "b",
+						"text_md": "$3$ only"
+					},
+					{
+						"id": "c",
+						"text_md": "$6$"
+					},
+					{
+						"id": "d",
+						"text_md": "$12$"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The product of three consecutive integers contains a multiple of $3$ and at least one even factor, so it is divisible by $6$."
+			},
+			"question_ids": [
+				"burton-consecutive-product",
+				"burton-three-consecutive",
+				"burton-congruence-definition"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "congruence-arithmetic"
+	}
+}

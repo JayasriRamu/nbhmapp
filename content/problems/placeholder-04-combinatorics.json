@@ -1,0 +1,484 @@
+{
+	"schema_version": 1,
+	"id": "placeholder-04-combinatorics",
+	"meta": {
+		"exam": "NBHM",
+		"year": null,
+		"number": null,
+		"topic": "combinatorics/pigeonhole",
+		"source_type": "placeholder",
+		"is_real_past_paper": false,
+		"source_attribution": "Synthetic placeholder written for development; not an actual NBHM question.",
+		"difficulty": "warmup"
+	},
+	"card": {
+		"title": "The 51st Guest",
+		"blurb_md": "One extra element forces a collision you cannot avoid."
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "One extra guest, one forced collision. Choose your way in.",
+			"prompt_md": "If $51$ objects fill $50$ boxes, must two share a box?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the 10-second refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Pair the numbers $1$ to $100$ as $(1,2), (3,4), \\dots, (99,100)$. That is $50$ boxes. Put $51$ numbers in — one box must hold two."
+					}
+				},
+				{
+					"id": "video",
+					"label_md": "Watch a 60-second clip",
+					"payload": {
+						"type": "video",
+						"url": "https://www.youtube.com/results?search_query=pigeonhole+principle+consecutive+integers",
+						"note": "A short visual walkthrough of the idea."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — straight to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "First, see why an extra object has nowhere to hide.",
+			"prompt_md": "If $11$ objects are placed into $10$ boxes, some box contains at least two objects.",
+			"clue_md": "If every box held at most one object, what is the largest total number of objects you could place? Compare that with $11$.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Super excellent — the extra object has nowhere else to go.",
+					"refinement": null,
+					"guiding_question": "What is the largest number of objects you can place with at most one per box?"
+				},
+				"incorrect": {
+					"error_class": "pigeonhole-blindness",
+					"validation": "Good instinct to look for a way around the collision!",
+					"refinement": "With at most one per box, $10$ boxes hold at most $10$ objects.",
+					"guiding_question": "Can you place $11$ objects into $10$ boxes with no box holding two?"
+				}
+			},
+			"support_md": "With at most one object per box, $10$ boxes hold at most $10$ objects.",
+			"concept_md": "The pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle."
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Now state the pigeonhole principle cleanly.",
+			"prompt_md": "The pigeonhole principle: if $n$ items occupy $m$ boxes and $n>m$, then ...",
+			"clue_md": "The pigeonhole principle guarantees a collision when there are more items than boxes. It does not say every box is used or that the counts are equal.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "some box contains at least two items.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — that is precisely the principle.",
+						"refinement": null,
+						"guiding_question": "Which box is forced, and why?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "every box contains at least one item.",
+					"feedback": {
+						"error_class": "quantifier-swap",
+						"validation": "You are picturing a full spread of boxes!",
+						"refinement": "The principle forces one crowded box; it does not require every box to be used.",
+						"guiding_question": "Can $11$ items fill $10$ boxes while leaving one empty?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "some box is empty.",
+					"feedback": {
+						"error_class": "pigeonhole-inverted",
+						"validation": "Good instinct to think about the opposite extreme!",
+						"refinement": "Emptiness is possible, but crowding is guaranteed.",
+						"guiding_question": "Is crowding or emptiness the forced outcome when $n>m$?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "all boxes have the same number of items.",
+					"feedback": {
+						"error_class": "category-confusion",
+						"validation": "You are looking for symmetry in the arrangement!",
+						"refinement": "The principle says nothing about equal sizes; it only forbids at most one per box.",
+						"guiding_question": "Does $11$ into $10$ allow an even split?"
+					}
+				}
+			],
+			"support_md": "If no box had two items, there would be at most $m$ items in total.",
+			"concept_md": "The pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle."
+		},
+		{
+			"level": 3,
+			"kind": "mcq",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Use it to force a shared birth month.",
+			"prompt_md": "Among any $13$ people, at least how many share a birth month?",
+			"clue_md": "There are $12$ birth months. With $13$ people, divide $13$ by $12$ and interpret the ceiling: one month must contain at least $\\lceil 13/12\\rceil$ people.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$",
+					"feedback": {
+						"error_class": "pigeonhole-undercount",
+						"validation": "You are being cautious with the guarantee!",
+						"refinement": "$13$ people and only $12$ months means two must share.",
+						"guiding_question": "Can $13$ people all have distinct birth months?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$2$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — $13>12$ forces a shared month.",
+						"refinement": null,
+						"guiding_question": "What would the answer be for $12$ people?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$3$",
+					"feedback": {
+						"error_class": "pigeonhole-overcount",
+						"validation": "You are reaching for a stronger guarantee!",
+						"refinement": "Spread the first $12$ across distinct months; the $13$th creates a pair, not necessarily a triple.",
+						"guiding_question": "Construct an arrangement with no month containing three people."
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$4$",
+					"feedback": {
+						"error_class": "pigeonhole-overcount",
+						"validation": "You are testing the limits of the guarantee!",
+						"refinement": "With $12$ months, the minimal forced crowd is $2$.",
+						"guiding_question": "What arrangement keeps every month at two or fewer?"
+					}
+				}
+			],
+			"support_md": "$13 = 12 + 1$, so two people share a month.",
+			"concept_md": "Generalized pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle."
+		},
+		{
+			"level": 4,
+			"kind": "mcq",
+			"label": "The Masterstroke",
+			"graded": true,
+			"thread_md": "Now the full problem: $51$ numbers, $50$ pairs.",
+			"masterstroke": true,
+			"prompt_md": "Let $S\\subseteq\\{1,2,\\dots,100\\}$ with $|S|=51$. Which of the following is necessarily true?",
+			"clue_md": "Pair consecutive integers as $\\{1,2\\},\\{3,4\\},\\dots,\\{99,100\\}$ and count the pairs. For the sum-to-$100$ option, pair $1$ with $99$, $2$ with $98$, and so on, but watch the endpoints $50$ and $100$. A single counterexample can eliminate an option.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$S$ contains two consecutive integers.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — the $50$ pairs force a collision.",
+						"refinement": null,
+						"guiding_question": "What are the $50$ boxes in this problem?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$S$ contains two numbers whose sum is $100$.",
+					"feedback": {
+						"error_class": "wrong-invariant",
+						"validation": "Lovely instinct to look for a symmetric pairing!",
+						"refinement": "Take one number from each pair summing to $100$, then add $50$ and $100$; that is $51$ numbers with no such pair.",
+						"guiding_question": "Can you build a $51$-element set avoiding sums of $100$?",
+						"angle_id": "pigeonhole-core"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$S$ contains a multiple of $10$.",
+					"feedback": {
+						"error_class": "wrong-invariant",
+						"validation": "You are scanning for a familiar arithmetic pattern!",
+						"refinement": "There are $90$ numbers in $1$ to $100$ that are not multiples of $10$, enough to choose $51$.",
+						"guiding_question": "How many numbers from $1$ to $100$ are not multiples of $10$?",
+						"angle_id": "pigeonhole-core"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$S$ contains at least $25$ even numbers.",
+					"feedback": {
+						"error_class": "parity-overreach",
+						"validation": "Good instinct to count parity!",
+						"refinement": "The $50$ odd numbers plus one even number already give $51$ elements.",
+						"guiding_question": "What is the fewest even numbers a $51$-element subset can have?",
+						"angle_id": "generalized-pigeonhole"
+					}
+				}
+			],
+			"reveal_md": "The pairing $(1,2), (3,4), \\dots$ is the whole proof. Your warmup about boxes and objects was the engine.",
+			"portfolio_prompt_md": "Write the pairing you would use, and why it forces a consecutive pair."
+		}
+	],
+	"related_questions": [
+		{
+			"id": "rosen-pigeonhole-13-months",
+			"concept_md": "The pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle.",
+			"prompt_md": "Among any $13$ people, at least how many share a birth month?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$"
+				},
+				{
+					"id": "b",
+					"text_md": "$2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$3$"
+				},
+				{
+					"id": "d",
+					"text_md": "$13$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "There are $12$ months. With $13$ people, two must occupy the same month."
+		},
+		{
+			"id": "rosen-pigeonhole-51-boxes",
+			"concept_md": "The pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle.",
+			"prompt_md": "If $51$ objects are placed in $50$ boxes, some box contains at least how many objects?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$"
+				},
+				{
+					"id": "b",
+					"text_md": "$2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$3$"
+				},
+				{
+					"id": "d",
+					"text_md": "$51$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "If every box held at most one object, the boxes would hold at most $50$ objects. So some box holds at least two."
+		},
+		{
+			"id": "rosen-pigeonhole-parity",
+			"concept_md": "The pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle.",
+			"prompt_md": "Among any $5$ integers, must two have the same parity?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "Yes"
+				},
+				{
+					"id": "b",
+					"text_md": "No"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "There are only two parities, even and odd. Five integers cannot all have different parities."
+		},
+		{
+			"id": "rosen-pigeonhole-socks",
+			"concept_md": "Generalized pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle.",
+			"prompt_md": "A drawer has $10$ red, $10$ blue, and $10$ green socks. What is the minimum number of socks needed to guarantee a matching pair?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$2$"
+				},
+				{
+					"id": "b",
+					"text_md": "$3$"
+				},
+				{
+					"id": "c",
+					"text_md": "$4$"
+				},
+				{
+					"id": "d",
+					"text_md": "$11$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "c"
+			},
+			"explanation_md": "With three colours, taking one of each gives three socks and no pair. The fourth sock must match one of them."
+		},
+		{
+			"id": "rosen-pigeonhole-100-months",
+			"concept_md": "Generalized pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle.",
+			"prompt_md": "Among $100$ people, at least how many share a birth month?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$8$"
+				},
+				{
+					"id": "b",
+					"text_md": "$9$"
+				},
+				{
+					"id": "c",
+					"text_md": "$10$"
+				},
+				{
+					"id": "d",
+					"text_md": "$12$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "By the generalized pigeonhole principle, $\\lceil100/12\\rceil=9$. So some month contains at least nine people."
+		},
+		{
+			"id": "rosen-pigeonhole-remainders",
+			"concept_md": "The pigeonhole principle",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2 — the pigeonhole principle.",
+			"prompt_md": "Among any $13$ integers, must two have the same remainder modulo $12$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "Yes"
+				},
+				{
+					"id": "b",
+					"text_md": "No"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "There are $12$ possible remainders. With $13$ integers, two must share a remainder."
+		}
+	],
+	"angles": [
+		{
+			"id": "pigeonhole-core",
+			"label_md": "The pigeonhole invariant",
+			"why_md": "The final problem does not ask for a property of an arbitrary 51-element set. It asks for the invariant forced by the 50 gaps.",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2",
+			"guidance": {
+				"nudge_md": "Pair the numbers $1,2,\\dots,100$ into $50$ consecutive pairs.",
+				"structure_md": "With $51$ numbers and $50$ pairs, two numbers must land in the same pair. Those two are consecutive.",
+				"example_md": "If you try to avoid consecutive numbers, you can take at most one from each pair, so at most $50$ numbers."
+			},
+			"finish": {
+				"prompt_md": "If $51$ objects are placed into $50$ boxes, some box contains at least how many objects?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 2,
+					"accept": [
+						"2",
+						"two"
+					]
+				},
+				"explanation_md": "The generalized pigeonhole principle gives $\\lceil 51/50\\rceil=2$."
+			},
+			"question_ids": [
+				"rosen-pigeonhole-13-months",
+				"rosen-pigeonhole-51-boxes",
+				"rosen-pigeonhole-parity"
+			]
+		},
+		{
+			"id": "generalized-pigeonhole",
+			"label_md": "The generalized pigeonhole principle",
+			"why_md": "The generalized form counts how many objects must share a box. It is the tool for the later, larger examples.",
+			"source_md": "Rosen, *Discrete Mathematics and Its Applications*, §6.2",
+			"guidance": {
+				"nudge_md": "Use $\\lceil N/k\\rceil$, where $N$ is the number of objects and $k$ is the number of boxes.",
+				"structure_md": "For $100$ people and $12$ months, some month must contain at least $\\lceil 100/12\\rceil$ people.",
+				"example_md": "$\\lceil 100/12\\rceil=\\lceil 8.33\\dots\\rceil=9$."
+			},
+			"finish": {
+				"prompt_md": "Among $100$ people, at least how many share a birth month?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 9,
+					"accept": [
+						"9",
+						"nine"
+					]
+				},
+				"explanation_md": "The generalized pigeonhole principle gives $\\lceil 100/12\\rceil=9$."
+			},
+			"question_ids": [
+				"rosen-pigeonhole-socks",
+				"rosen-pigeonhole-100-months",
+				"rosen-pigeonhole-remainders"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "pigeonhole-core"
+	}
+}

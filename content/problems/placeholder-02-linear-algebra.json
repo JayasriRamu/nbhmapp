@@ -1,0 +1,510 @@
+{
+	"schema_version": 1,
+	"id": "placeholder-02-linear-algebra",
+	"meta": {
+		"exam": "NBHM",
+		"year": null,
+		"number": null,
+		"topic": "linear-algebra/nilpotent",
+		"source_type": "placeholder",
+		"is_real_past_paper": false,
+		"source_attribution": "Synthetic placeholder written for development; not an actual NBHM question.",
+		"difficulty": "warmup"
+	},
+	"card": {
+		"title": "The Vanishing Cube",
+		"blurb_md": "If $A^3=0$, what does that force about $A$?"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "A machine that eventually erases space. Choose your way in.",
+			"prompt_md": "If a machine erases space in three steps, can it be undone?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the 10-second refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Think of a matrix as a machine that stretches space. $A^3=0$ means three applications crush everything to zero. A machine that eventually crushes space cannot be undone."
+					}
+				},
+				{
+					"id": "video",
+					"label_md": "Watch a 60-second clip",
+					"payload": {
+						"type": "video",
+						"url": "https://www.youtube.com/results?search_query=nilpotent+matrix+determinant",
+						"note": "A short visual walkthrough of the idea."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — straight to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "First, connect a zero eigenvalue with a crushed direction.",
+			"prompt_md": "A matrix with a zero eigenvalue can still be invertible.",
+			"clue_md": "An eigenvalue $0$ means there is a nonzero vector $v$ with $Av=0$. What does that say about whether $A$ can be inverted? You can also translate the eigenvalue into a statement about $\\det A$.",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Super excellent — a zero eigenvalue means some direction is crushed.",
+					"refinement": null,
+					"guiding_question": "If a nonzero vector maps to zero, can the map be undone?"
+				},
+				"incorrect": {
+					"error_class": "invertibility-eigenvalue-confusion",
+					"validation": "Good instinct to connect eigenvalues with invertibility!",
+					"refinement": "An eigenvalue $0$ gives a nonzero $v$ with $Av=0$, so $A$ cannot be one-to-one.",
+					"guiding_question": "What does $Av=0$ for $v\\neq 0$ tell you about the kernel?"
+				}
+			},
+			"support_md": "A zero eigenvalue means the kernel is nontrivial, so no inverse exists.",
+			"concept_md": "Nilpotent matrices and determinants",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Now see the determinant as the same fact in another language.",
+			"prompt_md": "$\\det A = 0$ is equivalent to which statement?",
+			"clue_md": "A matrix is invertible exactly when $\\det A\\ne0$. Translate $\\det A=0$ into a statement about invertibility, then compare with the options.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$A$ has no eigenvalues.",
+					"feedback": {
+						"error_class": "eigenvalues-det-confusion",
+						"validation": "Nice instinct to bring eigenvalues into the picture!",
+						"refinement": "$\\det A$ is the product of the eigenvalues, so zero determinant means a zero eigenvalue, not none.",
+						"guiding_question": "What is the product of the eigenvalues of a $3\\times 3$ matrix in terms of $\\det A$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$A$ is not invertible.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — determinant zero and invertibility are two views of the same fact.",
+						"refinement": null,
+						"guiding_question": "Can you say why a zero determinant rules out an inverse?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$A$ is the zero matrix.",
+					"feedback": {
+						"error_class": "overgeneralization",
+						"validation": "You are looking for the strongest possible consequence!",
+						"refinement": "Many nonzero matrices have zero determinant; take the matrix with a single $1$ in the top-right corner.",
+						"guiding_question": "Can you build a nonzero matrix with a zero determinant?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$A$ is symmetric.",
+					"feedback": {
+						"error_class": "category-confusion",
+						"validation": "Good instinct to look for structural properties!",
+						"refinement": "Symmetry is about $A=A^{T}$ and is unrelated to invertibility.",
+						"guiding_question": "Is the matrix with a single $1$ in the top-right corner equal to its transpose?"
+					}
+				}
+			],
+			"support_md": "$\\det A = 0$ exactly when $A$ fails to be invertible.",
+			"concept_md": "Nilpotent matrices and determinants",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"level": 3,
+			"kind": "mcq",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Use powers of the determinant on a nilpotent matrix.",
+			"prompt_md": "If $A^3=0$, what is $\\det A$?",
+			"clue_md": "Take determinants of both sides of $A^3=0$. Use the multiplicativity of the determinant, $\\det(A^3)=(\\det A)^3$, and the determinant of the zero matrix.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — take determinants of both sides.",
+						"refinement": null,
+						"guiding_question": "What is $\\det(A^3)$ in terms of $\\det A$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$1$",
+					"feedback": {
+						"error_class": "determinant-power-error",
+						"validation": "Nice instinct to guess a unit value!",
+						"refinement": "$\\det(A^3)=(\\det A)^3$, and $\\det(0)=0$.",
+						"guiding_question": "If $(\\det A)^3=0$, what must $\\det A$ be?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$-1$",
+					"feedback": {
+						"error_class": "determinant-power-error",
+						"validation": "Good instinct to test a nonzero sign!",
+						"refinement": "A real number whose cube is $0$ must itself be $0$.",
+						"guiding_question": "What are the real solutions of $x^3=0$?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "It cannot be determined from $A^3=0$.",
+					"feedback": {
+						"error_class": "determinant-power-error",
+						"validation": "Careful instinct — you are asking whether the data is enough!",
+						"refinement": "The equation $(\\det A)^3=0$ pins the value down completely.",
+						"guiding_question": "Which real numbers satisfy $x^3=0$?"
+					}
+				}
+			],
+			"support_md": "$\\det(A^3)=(\\det A)^3=0$, so $\\det A=0$.",
+			"concept_md": "Nilpotent matrices and determinants",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"level": 4,
+			"kind": "mcq",
+			"label": "The Masterstroke",
+			"graded": true,
+			"thread_md": "Now the full problem: what does $A^3=0$ force?",
+			"masterstroke": true,
+			"prompt_md": "Let $A$ be a $3\\times 3$ real matrix with $A^3=0$. Which of the following is necessarily true?",
+			"clue_md": "The determinant argument from the warmup gives you one conclusion immediately. To eliminate the other options, test a small nonzero nilpotent matrix, such as a nilpotent Jordan block, and see which statements survive.",
+			"answer": {
+				"type": "choice",
+				"value": "c"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$A=0$.",
+					"feedback": {
+						"error_class": "nilpotent-zero-confusion",
+						"validation": "You are testing the strongest possible conclusion!",
+						"refinement": "The strictly upper-triangular matrix with ones just above the diagonal cubes to zero but is not zero.",
+						"guiding_question": "Can you find a nonzero $3\\times 3$ matrix whose cube vanishes?",
+						"angle_id": "determinants-invertibility"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$A$ is invertible.",
+					"feedback": {
+						"error_class": "invertibility-eigenvalue-confusion",
+						"validation": "Good instinct to ask about invertibility!",
+						"refinement": "If $A^3=0$, then $\\det A=0$, so $A$ cannot be inverted.",
+						"guiding_question": "What does $A^3=0$ force for $\\det A$?",
+						"angle_id": "determinants-invertibility"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$A$ is not invertible.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — nilpotence is a one-way ticket to a zero determinant.",
+						"refinement": null,
+						"guiding_question": "Can you explain why every eigenvalue of $A$ must be $0$?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$A$ has three distinct real eigenvalues.",
+					"feedback": {
+						"error_class": "eigenvalue-multiplicity",
+						"validation": "Lovely instinct to think about the spectrum!",
+						"refinement": "$A^3=0$ forces every eigenvalue to satisfy $\\lambda^3=0$, so all are $0$.",
+						"guiding_question": "If $Av=\\lambda v$, what does $A^3v=0$ tell you about $\\lambda$?",
+						"angle_id": "eigenvalues-rank"
+					}
+				}
+			],
+			"reveal_md": "Nilpotent matrices are the algebraic picture of a machine that erases space in finitely many steps. Your warmup about zero eigenvalues was the whole idea.",
+			"portfolio_prompt_md": "Write one line: why does $A^3=0$ make $A$ non-invertible?",
+			"visual_id": "cube-collapse"
+		}
+	],
+	"related_questions": [
+		{
+			"id": "fis-nilpotent-det",
+			"concept_md": "Nilpotent matrices and determinants",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"prompt_md": "If $A^3=0$, what is $\\det A$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$1$"
+				},
+				{
+					"id": "c",
+					"text_md": "$-1$"
+				},
+				{
+					"id": "d",
+					"text_md": "It cannot be determined"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "Taking determinants gives $(\\det A)^3=\\det(A^3)=0$, so $\\det A=0$.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"id": "fis-nilpotent-eigenvalue",
+			"concept_md": "Nilpotent matrices and eigenvalues",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"prompt_md": "If $A$ is nilpotent, which eigenvalue must $A$ have?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$1$"
+				},
+				{
+					"id": "c",
+					"text_md": "$-1$"
+				},
+				{
+					"id": "d",
+					"text_md": "Every nonzero number"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "If $A^k=0$ and $Av=\\lambda v$ with $v\\ne0$, then $A^kv=\\lambda^k v=0$, so $\\lambda=0$.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"id": "fis-nilpotent-not-invertible",
+			"concept_md": "Nilpotent matrices and determinants",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"prompt_md": "If $A^k=0$ for some $k\\ge1$, then $A$ is ...",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "invertible"
+				},
+				{
+					"id": "b",
+					"text_md": "not invertible"
+				},
+				{
+					"id": "c",
+					"text_md": "orthogonal"
+				},
+				{
+					"id": "d",
+					"text_md": "diagonalizable"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "A nilpotent matrix has determinant $0$, so it cannot be invertible.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"id": "fis-nilpotent-2x2-rank",
+			"concept_md": "Nilpotent matrices and rank",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"prompt_md": "If $A$ is $2\\times2$, $A^2=0$, and $A\\ne0$, what is $\\operatorname{rank}A$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$1$"
+				},
+				{
+					"id": "c",
+					"text_md": "$2$"
+				},
+				{
+					"id": "d",
+					"text_md": "It cannot be determined"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "Since $A\\ne0$, the rank is at least $1$. Since $A^2=0$, the image of $A$ lies in the kernel of $A$, so the rank is at most $1$.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"id": "fis-nilpotent-example",
+			"concept_md": "Nilpotent matrices",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"prompt_md": "Which matrix is nilpotent?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$"
+				},
+				{
+					"id": "b",
+					"text_md": "$\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$"
+				},
+				{
+					"id": "c",
+					"text_md": "$\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$"
+				},
+				{
+					"id": "d",
+					"text_md": "$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "The matrix $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ squares to the zero matrix. The others do not become zero under powers.",
+			"visual_id": "cube-collapse"
+		},
+		{
+			"id": "fis-nilpotent-det-zero",
+			"concept_md": "Nilpotent matrices and determinants",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4 — nilpotent operators.",
+			"prompt_md": "A $3\\times3$ real matrix $A$ satisfies $A^3=0$. Which statement is necessarily true?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$\\det A=0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$A=0$"
+				},
+				{
+					"id": "c",
+					"text_md": "$A$ is invertible"
+				},
+				{
+					"id": "d",
+					"text_md": "$\\operatorname{tr}A\\ne0$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "Taking determinants gives $(\\det A)^3=0$, so $\\det A=0$. The matrix need not be the zero matrix.",
+			"visual_id": "cube-collapse"
+		}
+	],
+	"angles": [
+		{
+			"id": "determinants-invertibility",
+			"label_md": "Nilpotence, determinants and invertibility",
+			"why_md": "A nilpotent matrix cannot be invertible. Its determinant is zero, and its eigenvalues are forced to be zero.",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4",
+			"guidance": {
+				"nudge_md": "If $A^3=0$, what happens to $\\det(A^3)$?",
+				"structure_md": "Determinants multiply: $\\det(A^3)=(\\det A)^3$. If this is $0$, then $\\det A=0$.",
+				"example_md": "A nonzero nilpotent matrix can still have $\\det A=0$, so it is not invertible."
+			},
+			"finish": {
+				"prompt_md": "If $A^3=0$, what is $\\det A$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 0,
+					"accept": [
+						"0",
+						"zero"
+					]
+				},
+				"explanation_md": "Taking determinants gives $(\\det A)^3=0$, so $\\det A=0$."
+			},
+			"question_ids": [
+				"fis-nilpotent-det",
+				"fis-nilpotent-not-invertible",
+				"fis-nilpotent-det-zero"
+			]
+		},
+		{
+			"id": "eigenvalues-rank",
+			"label_md": "Nilpotent eigenvalues and rank",
+			"why_md": "Nilpotence forces every eigenvalue to be zero, but it does not force the matrix itself to be zero. Rank measures the room left before the cube vanishes.",
+			"source_md": "Friedberg, Insel & Spence, *Linear Algebra*, §5.4",
+			"guidance": {
+				"nudge_md": "If $A^3=0$, what can you say about $\\lambda^3$ for an eigenvalue $\\lambda$?",
+				"structure_md": "An eigenvalue of $A$ gives $\\lambda^3$ as an eigenvalue of $A^3$. Since $A^3=0$, every eigenvalue is $0$.",
+				"example_md": "A nonzero $2\\times2$ matrix with $A^2=0$ has rank $1$, not rank $0$ and not rank $2$."
+			},
+			"finish": {
+				"prompt_md": "If $A$ is a nonzero $2\\times2$ matrix with $A^2=0$, what is $\\operatorname{rank} A$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "The matrix is nonzero, so the rank is at least $1$. It cannot be invertible, so the rank is not $2$. Hence the rank is $1$."
+			},
+			"question_ids": [
+				"fis-nilpotent-eigenvalue",
+				"fis-nilpotent-2x2-rank",
+				"fis-nilpotent-example"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "determinants-invertibility"
+	}
+}

@@ -1,0 +1,47 @@
+{
+	"name": "nbhmapp",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"dev:fresh": "bun run db:reset && bun run dev",
+		"build": "vite build",
+		"start": "node build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync",
+		"setup": "bun run db:migrate && bun run db:seed",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"verify": "bun run content:validate && bun run check && bun run test",
+		"verify:lean": "bash scripts/check-lean.sh",
+		"content:validate": "bun run scripts/validate-content.ts",
+		"db:migrate": "bun run scripts/migrate.ts",
+		"db:seed": "bun run scripts/seed.ts",
+		"db:reset": "bun run scripts/reset-progress.ts",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-node": "^6.0.1",
+		"@sveltejs/adapter-vercel": "^7.0.5",
+		"@sveltejs/kit": "^3.1.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@tailwindcss/vite": "^4.3.3",
+		"@types/node": "^26.6.6",
+		"ajv": "^8.20.0",
+		"ajv-formats": "^3.0.1",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.7",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.5",
+		"vitest": "^5.0.5"
+	},
+	"dependencies": {
+		"@libsql/client": "^0.18.0",
+		"katex": "^0.19.1",
+		"marked": "^18.1.2"
+	}
+}

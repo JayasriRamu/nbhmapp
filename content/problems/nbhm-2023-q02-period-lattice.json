@@ -1,0 +1,384 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2023-q02-period-lattice",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2023,
+		"number": 2,
+		"topic": "complex-analysis/periods",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 29 April 2023, Part M, Section 1. Official paper: [comb23.pdf](https://www.imsc.res.in/~nbhm/qp/comb23.pdf) · Official key: [comb23key.pdf](https://www.imsc.res.in/~nbhm/qp/comb23key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "$\\pm \\pi/2$",
+		"answer_variants": [
+			"π/2 and −π/2"
+		]
+	},
+	"card": {
+		"title": "The Period Lattice",
+		"blurb_md": "A quarter-turn swaps sine and cosine, and the absolute values hide the sign. Find the smallest positive period first.",
+		"icon": "λ"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Look for the local model before counting the global objects.",
+			"prompt_md": "How do local singularities and global loop groups both constrain a space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Complex singularities are classified by local growth. Covering spaces are classified by subgroups of the fundamental group. In both cases, a small local picture controls a large collection of possibilities."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the strongest global theorem in complex analysis.",
+			"prompt_md": "Every bounded entire function is constant.",
+			"clue_md": "Use Liouville’s theorem. An entire function that is bounded on the whole plane cannot have a non-constant polynomial or exponential growth.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — bounded entire functions cannot vary.",
+					"refinement": null,
+					"guiding_question": "What happens to the maximum modulus on larger and larger discs?"
+				},
+				"incorrect": {
+					"error_class": "liouville-miss",
+					"validation": "You are testing a global boundedness hypothesis.",
+					"refinement": "A non-constant entire function such as $e^z$ is unbounded on the plane.",
+					"guiding_question": "Can you name a bounded non-constant entire function?"
+				}
+			},
+			"support_md": "Liouville’s theorem: a bounded entire function is constant.",
+			"concept_md": "Liouville’s theorem",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the objects that classify covering spaces.",
+			"prompt_md": "For a path-connected, locally path-connected, semi-locally simply connected space $X$, path-connected covering spaces correspond to which objects?",
+			"clue_md": "The classification theorem assigns to a cover the subgroup of loops in $X$ that lift to closed loops.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "Conjugacy classes of elements of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "conjugacy-classes",
+						"validation": "You are thinking of individual loops rather than the subgroup they generate.",
+						"refinement": "The correspondence is with subgroups, not with conjugacy classes of elements.",
+						"guiding_question": "What object records all sheets at once?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "Subgroups of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — the classification is a subgroup correspondence.",
+						"refinement": null,
+						"guiding_question": "Which subgroup gives the universal cover?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "Quotients of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "quotient-direction",
+						"validation": "You have the right group but the opposite direction.",
+						"refinement": "Covers correspond to subgroups, not quotients.",
+						"guiding_question": "Which subgroup corresponds to the one-sheeted cover?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "Homomorphisms $\\pi_1(X)\\to\\mathbb Z$.",
+					"feedback": {
+						"error_class": "single-homomorphism",
+						"validation": "A single homomorphism is too small to capture all covers.",
+						"refinement": "The theorem counts all subgroups of the fundamental group.",
+						"guiding_question": "Can every subgroup be seen as a kernel of a map?"
+					}
+				}
+			],
+			"support_md": "Path-connected covers of a nice space correspond to subgroups of $\\pi_1(X)$.",
+			"concept_md": "Classification of covering spaces",
+			"source_md": "Hatcher, *Algebraic Topology*, §1.3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small cyclic count prepares the cover count.",
+			"prompt_md": "How many subgroups does $\\mathbb Z/6\\mathbb Z$ have?",
+			"clue_md": "Subgroups of a cyclic group correspond to divisors of its order. List the positive divisors of $6$.",
+			"answer": {
+				"type": "number",
+				"value": 4,
+				"accept": [
+					"4",
+					"four"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — one subgroup for each divisor of $6$.",
+					"refinement": null,
+					"guiding_question": "Can you list the subgroup generated by $2$?"
+				},
+				"incorrect": {
+					"error_class": "cyclic-subgroup-count",
+					"validation": "You are counting subgroups of a cyclic group.",
+					"refinement": "Each positive divisor of the group order gives exactly one subgroup.",
+					"guiding_question": "What are the positive divisors of $6$?"
+				}
+			},
+			"support_md": "The divisors of $6$ are $1,2,3,6$, so there are four subgroups.",
+			"concept_md": "Subgroups of a cyclic group",
+			"source_md": "Dummit & Foote, *Abstract Algebra*, §2.3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "A complex number $\\lambda$ is called a period of a function $f(z)$ on the complex plane if $f(z+\\lambda)=f(z)$ for all $z\\in\\mathbb C$. The set of periods of any function is a subgroup of $\\mathbb C$ under addition. Find all possible generators of this group when\n$$f(z)=|\\sin z|+|\\cos z|.$$",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "A quarter-turn changes $(\\sin z,\\cos z)$ to $(\\cos z,-\\sin z)$, and the absolute values make the sum unchanged, so $\\pi/2$ is a period. On $[0,\\pi/2]$, the function is $\\sin x+\\cos x$, which equals $1$ only at the endpoints; hence no positive period smaller than $\\pi/2$ exists. The period group is therefore $(\\pi/2)\\mathbb Z$, generated by $\\pm\\pi/2$.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "\\{\\pm \\pi/2\\}",
+				"accept": [
+					"pi/2, -pi/2",
+					"±π/2",
+					"\\pm \\pi/2",
+					"{\\pi/2,-\\pi/2}"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2023-2",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Large Argument Count",
+			"explanation_md": "The integrand is the logarithmic derivative of $f$, so by the argument principle the integral equals the number of zeros of $f$ inside $C$ minus its number of poles. The function $f$ is entire, and\n$$f(z)=0\\iff e^{\\pi z}=1\\iff z=2ik,\\quad k\\in\\mathbb Z.$$\nThe condition $|2k|<2023$ gives $k=-1011,\\dots,1011$, a total of $2023$ zeros.",
+			"source_md": "2023 written-test archive, Q28",
+			"id": "nbhm-2023-q28-argument-principle-circle",
+			"prompt_md": "Let $C=\\{z\\in\\mathbb C:|z|=2023\\}$ be oriented anticlockwise. Let\n$$f(z)=e^{\\frac{\\pi}{2}z}-e^{-\\frac{\\pi}{2}z}.$$\nEvaluate\n$$\\frac{1}{2\\pi i}\\oint_C\\frac{f'(z)}{f(z)}\\,dz.$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 2023,
+				"accept": [
+					"2023"
+				]
+			}
+		},
+		{
+			"concept_md": "The Dominant Linear Term",
+			"explanation_md": "Rewrite the equation as $e^z-3z-1=0$. On $|z|=1$,\n$$|e^z-1|\\le e^{|z|}-1=e-1<3=|-3z|.$$\nBy Rouch\\u00E9's theorem, $e^z-3z-1$ has the same number of zeros inside the unit disk as $-3z$, namely $1$.",
+			"source_md": "2023 written-test archive, Q32",
+			"id": "nbhm-2023-q32-rouche-equation-roots",
+			"prompt_md": "How many roots does the equation\n$$e^z=3z+1$$\nadmit in the region $|z|<1$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 1,
+				"accept": [
+					"1",
+					"one"
+				]
+			}
+		},
+		{
+			"concept_md": "The Entire Image",
+			"explanation_md": "If the image avoided $\\mathbb R$, it would lie entirely in the upper or lower half-plane, since the image of a connected domain is connected. If, say, $\\operatorname{Im}f>0$, then $1/(f+i)$ would be a bounded entire function, hence constant by Liouville's theorem, contradicting that $f$ is non-constant. Thus (a) is false. For (b), if $f(z_0)\\ne0$, the open mapping theorem gives a neighbourhood of $f(z_0)$ containing points of smaller modulus, contradicting minimality; hence $f(z_0)=0$.",
+			"source_md": "2023 written-test archive, Q37",
+			"id": "nbhm-2023-q37-entire-real-values-and-local-minima-b",
+			"prompt_md": "Let $f(z)$ be a non-constant entire function on the complex plane. Then:\n(a) It is possible for $f$ not to take any real value; that is, the image of $f$ could be contained in $\\mathbb C\\setminus\\mathbb R$.\n(b) If $z_0$ is a local minimum of $|f|$ (meaning $|f(z_0)|\\le|f(z)|$ for all $z$ in some open neighbourhood of $z_0$), then $f(z_0)=0$.\n\nAssertion (b): A local minimum of $|f|$ must satisfy $f(z_0)=0$.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The Rolling Rim",
+			"explanation_md": "For a wheel of radius $r$ rolling at speed $v$, the angular speed is $\\omega=v/r$, and a point on the rim has centripetal acceleration of magnitude $v^2/r$. The tractor speed is the same for both wheels, so\n$$\\frac{a_f}{a_b}=\\frac{v^2/r_f}{v^2/(2r_f)}=\\frac12.$$\nThus $k=1/2$.",
+			"source_md": "2023 written-test archive, Q6",
+			"id": "nbhm-2023-q06-rolling-rim-accelerations",
+			"prompt_md": "A tractor is moving with a non-zero constant velocity, with its wheels turning normally and without slipping. Its back wheels have twice the radius of its front wheels. Let $f$ be a point on the rim of a front wheel and $b$ a point on the rim of a back wheel. Let $a_f$ and $a_b$ be the magnitudes of the accelerations of $f$ and $b$ at some instant. If $a_f:a_b=1:k$, what is $k$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "1/2",
+				"accept": [
+					"1/2",
+					"0.5",
+					"one half"
+				]
+			}
+		},
+		{
+			"concept_md": "The Octahedron Mirror",
+			"explanation_md": "A regular octahedron has three mirror planes through four vertices (the coordinate planes) and six more mirror planes through two opposite vertices and two opposite edge-midpoints. Altogether there are $3+6=9$ planes of symmetry.",
+			"source_md": "2023 written-test archive, Q7",
+			"id": "nbhm-2023-q07-octahedron-mirror-planes",
+			"prompt_md": "Consider planes passing through the centre of a regular octahedron. With respect to how many of these is the octahedron symmetric? (A mirror reflection in the plane must act as a bijection on the points of the octahedron.)",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 9,
+				"accept": [
+					"9",
+					"nine"
+				]
+			}
+		},
+		{
+			"concept_md": "The Lower Arc",
+			"explanation_md": "Since $\\frac{d}{dz}\\sin(\\frac{\\pi z}{2})=\\frac{\\pi}{2}\\cos(\\frac{\\pi z}{2})$, integration by parts gives the antiderivative\n$$\\frac{2}{\\pi}(1+z)\\sin\\left(\\frac{\\pi z}{2}\\right)+\\frac{4}{\\pi^2}\\cos\\left(\\frac{\\pi z}{2}\\right).$$\nAt $z=1$ this is $4/\\pi$, while at $z=-1$ it is $0$. Hence the integral along $C$ is $4/\\pi$.",
+			"source_md": "2023 written-test archive, Q10",
+			"id": "nbhm-2023-q10-lower-semicircle-integral",
+			"prompt_md": "Consider the unit circle $\\{z\\in\\mathbb C:|z|=1\\}$ oriented anticlockwise. Let $C$ be the portion lying in the lower half-plane, starting at $z=-1$ and ending at $z=1$. Evaluate\n$$\\int_C (1+z)\\cos\\left(\\frac{\\pi z}{2}\\right)\\,dz.$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "4/\\pi",
+				"accept": [
+					"4/pi",
+					"4/π",
+					"4 / pi"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "singularity-spectrum",
+			"label_md": "Complex analysis: singularities and rational maps",
+			"why_md": "The omitted values only matter after the singularity type is known. The first angle sorts the local behaviour.",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4",
+			"guidance": {
+				"nudge_md": "Sort the behaviour near the puncture into bounded, pole, and wild.",
+				"structure_md": "A bounded holomorphic function on a punctured disc has a removable singularity. A pole grows without bound. An essential singularity is the remaining wild case.",
+				"example_md": "$1/z^3$ has a pole of order $3$ at $0$, while a constant map has a removable singularity."
+			},
+			"finish": {
+				"prompt_md": "A holomorphic function on a punctured disc that is bounded near the puncture has which singularity?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "A removable singularity"
+					},
+					{
+						"id": "b",
+						"text_md": "A pole"
+					},
+					{
+						"id": "c",
+						"text_md": "An essential singularity"
+					},
+					{
+						"id": "d",
+						"text_md": "A branch point"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Riemann’s removable-singularity theorem extends a bounded holomorphic function across the puncture."
+			},
+			"question_ids": [
+				"nbhm-2023-q28-argument-principle-circle",
+				"nbhm-2023-q32-rouche-equation-roots",
+				"nbhm-2023-q37-entire-real-values-and-local-minima-b"
+			]
+		},
+		{
+			"id": "norm-and-operator",
+			"label_md": "Functional analysis: norms and bounded operators",
+			"why_md": "Bounded operators and closed subspaces are controlled by the norm. The drills isolate the estimate before the global theorem.",
+			"source_md": "Rudin, *Functional Analysis*, Ch. 1–2",
+			"guidance": {
+				"nudge_md": "Write the norm estimate first, then ask whether it can be attained.",
+				"structure_md": "A bounded linear functional is controlled by the supremum norm. An orthogonal complement is closed because it is an intersection of closed conditions.",
+				"example_md": "The evaluation $f \\mapsto f(0)$ has norm $1$ on $C[0,1]$, attained by the constant function $1$."
+			},
+			"finish": {
+				"prompt_md": "What is the operator norm of evaluation at $0$ on $C[0,1]$ with the supremum norm?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "The estimate $|f(0)|\\le\\|f\\|_\\infty$ is sharp at the constant function $1$."
+			},
+			"question_ids": [
+				"nbhm-2023-q06-rolling-rim-accelerations",
+				"nbhm-2023-q07-octahedron-mirror-planes",
+				"nbhm-2023-q10-lower-semicircle-integral"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "singularity-spectrum"
+	}
+}

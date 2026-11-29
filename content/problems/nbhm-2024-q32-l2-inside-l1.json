@@ -1,0 +1,393 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2024-q32-l2-inside-l1",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2024,
+		"number": 32,
+		"topic": "functional-analysis/sequence-spaces",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 20 January 2024, Part D, Section 1. Official paper: [comb24.pdf](https://www.imsc.res.in/~nbhm/qp/comb24.pdf) · Official key: [comb24key.pdf](https://www.imsc.res.in/~nbhm/qp/comb24key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part D",
+		"section": "Section 1",
+		"official_answer_md": "$A$ is finite"
+	},
+	"card": {
+		"title": "The l2 Inside l1 Question",
+		"blurb_md": "An infinite-dimensional reflexive space cannot sit as a closed subspace of $\\ell^1$.",
+		"icon": "ℓ²"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Look for the local model before counting the global objects.",
+			"prompt_md": "How do local singularities and global loop groups both constrain a space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Complex singularities are classified by local growth. Covering spaces are classified by subgroups of the fundamental group. In both cases, a small local picture controls a large collection of possibilities."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the strongest global theorem in complex analysis.",
+			"prompt_md": "Every bounded entire function is constant.",
+			"clue_md": "Use Liouville’s theorem. An entire function that is bounded on the whole plane cannot have a non-constant polynomial or exponential growth.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — bounded entire functions cannot vary.",
+					"refinement": null,
+					"guiding_question": "What happens to the maximum modulus on larger and larger discs?"
+				},
+				"incorrect": {
+					"error_class": "liouville-miss",
+					"validation": "You are testing a global boundedness hypothesis.",
+					"refinement": "A non-constant entire function such as $e^z$ is unbounded on the plane.",
+					"guiding_question": "Can you name a bounded non-constant entire function?"
+				}
+			},
+			"support_md": "Liouville’s theorem: a bounded entire function is constant.",
+			"concept_md": "Liouville’s theorem",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the objects that classify covering spaces.",
+			"prompt_md": "For a path-connected, locally path-connected, semi-locally simply connected space $X$, path-connected covering spaces correspond to which objects?",
+			"clue_md": "The classification theorem assigns to a cover the subgroup of loops in $X$ that lift to closed loops.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "Conjugacy classes of elements of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "conjugacy-classes",
+						"validation": "You are thinking of individual loops rather than the subgroup they generate.",
+						"refinement": "The correspondence is with subgroups, not with conjugacy classes of elements.",
+						"guiding_question": "What object records all sheets at once?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "Subgroups of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — the classification is a subgroup correspondence.",
+						"refinement": null,
+						"guiding_question": "Which subgroup gives the universal cover?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "Quotients of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "quotient-direction",
+						"validation": "You have the right group but the opposite direction.",
+						"refinement": "Covers correspond to subgroups, not quotients.",
+						"guiding_question": "Which subgroup corresponds to the one-sheeted cover?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "Homomorphisms $\\pi_1(X)\\to\\mathbb Z$.",
+					"feedback": {
+						"error_class": "single-homomorphism",
+						"validation": "A single homomorphism is too small to capture all covers.",
+						"refinement": "The theorem counts all subgroups of the fundamental group.",
+						"guiding_question": "Can every subgroup be seen as a kernel of a map?"
+					}
+				}
+			],
+			"support_md": "Path-connected covers of a nice space correspond to subgroups of $\\pi_1(X)$.",
+			"concept_md": "Classification of covering spaces",
+			"source_md": "Hatcher, *Algebraic Topology*, §1.3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small cyclic count prepares the cover count.",
+			"prompt_md": "How many subgroups does $\\mathbb Z/6\\mathbb Z$ have?",
+			"clue_md": "Subgroups of a cyclic group correspond to divisors of its order. List the positive divisors of $6$.",
+			"answer": {
+				"type": "number",
+				"value": 4,
+				"accept": [
+					"4",
+					"four"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — one subgroup for each divisor of $6$.",
+					"refinement": null,
+					"guiding_question": "Can you list the subgroup generated by $2$?"
+				},
+				"incorrect": {
+					"error_class": "cyclic-subgroup-count",
+					"validation": "You are counting subgroups of a cyclic group.",
+					"refinement": "Each positive divisor of the group order gives exactly one subgroup.",
+					"guiding_question": "What are the positive divisors of $6$?"
+				}
+			},
+			"support_md": "The divisors of $6$ are $1,2,3,6$, so there are four subgroups.",
+			"concept_md": "Subgroups of a cyclic group",
+			"source_md": "Dummit & Foote, *Abstract Algebra*, §2.3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $A$ be a non-empty subset of $\\mathbb N$. For $1\\le p<\\infty$, let $\\ell^p(A)$ be the Banach space of all $(x_j)_{j\\in A}$ with $\\sum_{j\\in A}|x_j|^p<\\infty$. Assume that $\\ell^2(A)$ is isomorphic as a Banach space to a closed subspace of $\\ell^1(A)$. What can you say about $A$? Give the most specific answer possible.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "If $A$ were infinite, $\\ell^2(A)$ would be an infinite-dimensional reflexive space sitting as a closed subspace of $\\ell^1(A)$. But $\\ell^1(A)$ has no infinite-dimensional reflexive closed subspace. Hence $A$ must be finite.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "A is finite",
+				"accept": [
+					"A is finite",
+					"A finite",
+					"finite set",
+					"A is a finite set"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2024-32",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The One-Zero Disc Map",
+			"explanation_md": "The only holomorphic self-map of the disc with one zero and unimodular boundary values is a unimodular constant times a power of the Blaschke factor $B_a(z)=(z-a)/(1-az)$. The condition $f(1)=1$ fixes the constant to be $1$, so $f=B_a^n$ for some positive integer $n$.",
+			"source_md": "2024 written-test archive, Q16",
+			"id": "nbhm-2024-q16-one-zero-blaschke",
+			"prompt_md": "Let $D=\\{z\\in\\mathbb C:|z|<1\\}$ and let $f:D\\to\\mathbb C$ be continuous, holomorphic on $D$, with $|f(z)|=1$ for every $z\\in\\partial D$. Suppose $f$ vanishes at exactly one point $a\\in D$, with $a\\in(-1,1)$, and $f(1)=1$. Find all such functions $f$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "((z-a)/(1-az))^n, n=1,2,3,...",
+				"accept": [
+					"((z-a)/(1-az))^n",
+					"((z-a)/(1-az))^n, n=1,2,3,...",
+					"((z-a)/(1-az))^n for n=1,2,3,..."
+				]
+			}
+		},
+		{
+			"concept_md": "The Weighted Volterra Norm",
+			"explanation_md": "For $\\|f\\|_a\\le1$,\n$$e^{ax}|Sf(x)|\\le\\int_0^x e^{-(b-a)(x-y)}e^{ay}|f(y)|\\,dy\\le\\int_0^x e^{-(b-a)(x-y)}\\,dy\\le\\frac1{b-a}.$$\nThe bound is approached by functions concentrated near $y=0$, so the norm is $1/(b-a)$.",
+			"source_md": "2024 written-test archive, Q28",
+			"id": "nbhm-2024-q28-weighted-volterra-norm",
+			"prompt_md": "For $a\\ge0$, let $X_a$ be the space of all continuous $f:[0,\\infty)\\to\\mathbb R$ satisfying\n$$\\|f\\|_a=\\sup_{x\\ge0}e^{ax}|f(x)|<\\infty.$$\nLet $0\\le a<b$, and define $S:X_a\\to X_a$ by\n$$Sf(x)=\\int_0^x e^{-b(x-y)}f(y)\\,dy.$$\nWhat is the operator norm of $S$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "1/(b-a)",
+				"accept": [
+					"1/(b-a)",
+					"1/(b - a)"
+				]
+			}
+		},
+		{
+			"concept_md": "The Dense Nonconvergence Set",
+			"explanation_md": "The set $A$ is dense in $X$: the Banach\\u2013Steinhaus theorem makes the set where a sequence of bounded operators fails to converge to $0$ either empty or dense. Since $A\\ne\\varnothing$, its closure is all of $X$.",
+			"source_md": "2024 written-test archive, Q29",
+			"id": "nbhm-2024-q29-closure-of-nonconvergence",
+			"prompt_md": "Let $X$ be a Banach space and $T_n:X\\to X$ a sequence of bounded linear operators. Consider\n$$A=\\{x\\in X:T_n(x)\\text{ does not converge to }0\\}.$$\nIf $A$ is known to be non-empty, find $\\overline A$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "X",
+				"accept": [
+					"X",
+					"the whole space",
+					"all of X",
+					"closure is X"
+				]
+			}
+		},
+		{
+			"concept_md": "The Two Rotation Centres",
+			"explanation_md": "In complex coordinates $R_1(z)=e^{i\\alpha}z$ and $R_2(z)=2+e^{i\\alpha}(z-2)$. Thus\n$$R_2(R_1(z))=e^{2i\\alpha}z+2(1-e^{i\\alpha}).$$\nThe fixed point is\n$$z=\\frac{2(1-e^{i\\alpha})}{1-e^{2i\\alpha}}=\\frac{2}{1+e^{i\\alpha}}=1-i\\tan(\\alpha/2).$$",
+			"source_md": "2024 written-test archive, Q15",
+			"id": "nbhm-2024-q15-composed-rotations",
+			"prompt_md": "Let $R_1$ be the anticlockwise rotation in the plane about $(0,0)$ by an angle $\\alpha$, and let $R_2$ be the anticlockwise rotation about $(2,0)$ by $\\alpha$. If $\\alpha\\ne n\\pi$ for every integer $n$, then $R_2\\circ R_1$ is a rotation about the point ...",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "(1, -tan(α/2))",
+				"accept": [
+					"(1, -tan(α/2))",
+					"(1,-tan(alpha/2))",
+					"(1, (cos α - 1)/sin α)",
+					"(1, (cos(alpha)-1)/sin(alpha))"
+				]
+			}
+		},
+		{
+			"concept_md": "The Bounded Sector Function",
+			"explanation_md": "On the complementary sector $\\mathbb C\\setminus S$, the function $f$ maps into the right half-plane and is bounded on the two boundary rays. Phragm\\u00E9n\\u2013Lindel\\u00F6f then bounds $f$ on that sector as well. Thus $f$ is bounded and entire, so Liouville's theorem makes it constant; the positivity of the real part gives $\\operatorname{Re}(c)>0$.",
+			"source_md": "2024 written-test archive, Q30",
+			"id": "nbhm-2024-q30-bounded-sector-holomorphic",
+			"prompt_md": "Let $f:\\mathbb C\\to\\mathbb C$ be holomorphic. Assume $f$ is bounded on\n$$S=\\{re^{i\\theta}:r>0,\\ \\pi/4\\le\\theta\\le7\\pi/4\\}\\cup\\{0\\},$$\nand that $\\operatorname{Re}(f(z))>0$ for every $z\\in\\mathbb C\\setminus S$. What more can you say about $f$? Give the most specific answer possible.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "f is constant c with Re(c)>0",
+				"accept": [
+					"f is constant c with Re(c)>0",
+					"f is a constant with positive real part",
+					"f is constant",
+					"constant c with Re(c)>0"
+				]
+			}
+		},
+		{
+			"concept_md": "The Interval Winding Map",
+			"explanation_md": "The map is always a local homeomorphism. It is surjective exactly when the interval has length greater than $1$, so $a>1$. It is not a covering map: a covering of $S^1$ by an interval would have to be the universal cover $\\mathbb R$, not a bounded interval.",
+			"source_md": "2024 written-test archive, Q31",
+			"id": "nbhm-2024-q31-circle-local-homeomorphism",
+			"prompt_md": "Let $a$ be a positive real number. Consider $f:(0,a)\\to S^1$ defined by $f(t)=e^{2\\pi it}$. Identify all values of $a$ for which $f$ is a surjective local homeomorphism but not a covering map.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "(1,\\infty)",
+				"accept": [
+					"(1,∞)",
+					"a > 1",
+					"a>1",
+					"(1, infinity)"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "singularity-spectrum",
+			"label_md": "Complex analysis: singularities and rational maps",
+			"why_md": "The omitted values only matter after the singularity type is known. The first angle sorts the local behaviour.",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4",
+			"guidance": {
+				"nudge_md": "Sort the behaviour near the puncture into bounded, pole, and wild.",
+				"structure_md": "A bounded holomorphic function on a punctured disc has a removable singularity. A pole grows without bound. An essential singularity is the remaining wild case.",
+				"example_md": "$1/z^3$ has a pole of order $3$ at $0$, while a constant map has a removable singularity."
+			},
+			"finish": {
+				"prompt_md": "A holomorphic function on a punctured disc that is bounded near the puncture has which singularity?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "A removable singularity"
+					},
+					{
+						"id": "b",
+						"text_md": "A pole"
+					},
+					{
+						"id": "c",
+						"text_md": "An essential singularity"
+					},
+					{
+						"id": "d",
+						"text_md": "A branch point"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Riemann’s removable-singularity theorem extends a bounded holomorphic function across the puncture."
+			},
+			"question_ids": [
+				"nbhm-2024-q16-one-zero-blaschke",
+				"nbhm-2024-q28-weighted-volterra-norm",
+				"nbhm-2024-q29-closure-of-nonconvergence"
+			]
+		},
+		{
+			"id": "norm-and-operator",
+			"label_md": "Functional analysis: norms and bounded operators",
+			"why_md": "Bounded operators and closed subspaces are controlled by the norm. The drills isolate the estimate before the global theorem.",
+			"source_md": "Rudin, *Functional Analysis*, Ch. 1–2",
+			"guidance": {
+				"nudge_md": "Write the norm estimate first, then ask whether it can be attained.",
+				"structure_md": "A bounded linear functional is controlled by the supremum norm. An orthogonal complement is closed because it is an intersection of closed conditions.",
+				"example_md": "The evaluation $f \\mapsto f(0)$ has norm $1$ on $C[0,1]$, attained by the constant function $1$."
+			},
+			"finish": {
+				"prompt_md": "What is the operator norm of evaluation at $0$ on $C[0,1]$ with the supremum norm?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "The estimate $|f(0)|\\le\\|f\\|_\\infty$ is sharp at the constant function $1$."
+			},
+			"question_ids": [
+				"nbhm-2024-q15-composed-rotations",
+				"nbhm-2024-q30-bounded-sector-holomorphic",
+				"nbhm-2024-q31-circle-local-homeomorphism"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "norm-and-operator"
+	}
+}

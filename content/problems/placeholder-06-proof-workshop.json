@@ -1,0 +1,411 @@
+{
+	"schema_version": 1,
+	"id": "placeholder-06-proof-workshop",
+	"meta": {
+		"exam": "Rehearsal",
+		"year": null,
+		"number": null,
+		"topic": "group-theory/proof-writing",
+		"source_type": "placeholder",
+		"is_real_past_paper": false,
+		"source_attribution": "A proof-writing rehearsal written for this app. It is not reproduced from a past paper.",
+		"difficulty": "stretch",
+		"paper_format": "proof",
+		"verification": {
+			"system": "Lean 4 + mathlib",
+			"status": "partial",
+			"toolchain": "leanprover/lean4:v4.35.0",
+			"mathlib": "v4.35.0",
+			"theorem": "NbhmVerify.nbhm2025_q31_subgroup_count",
+			"theorem_file": "verification/nbhm_verify/NbhmVerify/CoveringSpaces.lean",
+			"statement_md": "The Lean check proves that $\\mathbb{Z}/6\\mathbb{Z}$ has exactly four subgroups.",
+			"axioms": [
+				"propext",
+				"Classical.choice",
+				"Quot.sound"
+			],
+			"scope_md": "This is a proof-writing rehearsal. The finite subgroup count is formalised in Lean; the covering-space classification is cited from Hatcher, *Algebraic Topology*, §1.3, and is not formalised. The uploaded proof is self-checked against a rubric, not machine-verified.",
+			"checked_at": "2026-11-08"
+		}
+	},
+	"card": {
+		"title": "The Subgroup Correspondence",
+		"blurb_md": "Write the bridge from covering spaces to subgroups, then check your argument against a rubric and the Lean-checked finite core.",
+		"icon": "✎"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "A proof is a sequence of claims that a reader can check.",
+			"prompt_md": "Before writing, what is the one object that organises all connected covers of a nice space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the proof skeleton",
+					"payload": {
+						"type": "visual",
+						"content_md": "The classification theorem turns a geometric question about covers into an algebraic question about subgroups. Name the subgroup, count the subgroups, then translate the count back into covers."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the proof",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "The bridge is a correspondence, not a loose analogy.",
+			"prompt_md": "For a path-connected, locally path-connected, semi-locally simply connected space $X$, connected covering spaces of $X$ correspond to subgroups of $\\pi_1(X)$.",
+			"clue_md": "The classification theorem assigns to a connected cover the subgroup of loops in $X$ that lift to closed loops. Ask whether that subgroup sits inside $\\pi_1(X)$ and whether the statement is saying exactly that.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — that is the classification theorem in one sentence.",
+					"refinement": null,
+					"guiding_question": "Which subgroup corresponds to the universal cover?"
+				},
+				"incorrect": {
+					"error_class": "correspondence-direction",
+					"validation": "You are close: the theorem relates covers to an algebraic object.",
+					"refinement": "The algebraic objects are subgroups of the fundamental group, not its elements.",
+					"guiding_question": "What does the universal cover correspond to?"
+				}
+			},
+			"support_md": "Hatcher, *Algebraic Topology*, §1.3, Theorem 1.38: connected covers correspond to subgroups, up to conjugacy in the non-connected case.",
+			"concept_md": "The covering-space correspondence",
+			"source_md": "Hatcher, Algebraic Topology, §1.3"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Every claim in the proof needs a clear referent.",
+			"prompt_md": "Which subgroup of $\\pi_1(X)$ corresponds to the universal cover of $X$?",
+			"clue_md": "The universal cover is simply connected. A loop in $X$ lifts to a closed loop in the universal cover exactly when it is null-homotopic. Which subgroup of $\\pi_1(X)$ contains only the null-homotopic loops?",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "The trivial subgroup",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — the universal cover has no nontrivial loops downstairs.",
+						"refinement": null,
+						"guiding_question": "What happens to a loop that becomes a loop upstairs?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "The whole fundamental group",
+					"feedback": {
+						"error_class": "cover-direction",
+						"validation": "You are naming the subgroup for the one-sheeted cover.",
+						"refinement": "The whole group corresponds to the cover with one sheet, not the universal cover.",
+						"guiding_question": "Which cover has the most sheets?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "A subgroup of order $2$",
+					"feedback": {
+						"error_class": "order-vs-index",
+						"validation": "You are using a proper subgroup, but not the one with no nontrivial loops.",
+						"refinement": "An order-$2$ subgroup gives a cover with three sheets.",
+						"guiding_question": "What is the index of the trivial subgroup?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "A subgroup of order $3$",
+					"feedback": {
+						"error_class": "order-vs-index",
+						"validation": "You are using a proper subgroup, but not the universal cover.",
+						"refinement": "An order-$3$ subgroup gives a two-sheeted cover.",
+						"guiding_question": "Which subgroup is contained in every other subgroup?"
+					}
+				}
+			],
+			"support_md": "The universal cover corresponds to the trivial subgroup. The number of sheets of the cover is the index of the subgroup.",
+			"concept_md": "The universal cover",
+			"source_md": "Hatcher, Algebraic Topology, §1.3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Translate subgroup data into sheet data.",
+			"prompt_md": "Suppose $\\pi_1(X) \\cong \\mathbb{Z}/6\\mathbb{Z}$. A connected cover corresponds to the subgroup of order $3$. How many sheets does that cover have?",
+			"clue_md": "The number of sheets is the index of the subgroup in $\\pi_1(X)$. Use Lagrange: $[\\pi_1(X):H]=|\\pi_1(X)|/|H|$.",
+			"answer": {
+				"type": "number",
+				"value": 2
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Exactly — index $6/3 = 2$, so the cover has two sheets.",
+					"refinement": null,
+					"guiding_question": "Can you write the index as the group order divided by the subgroup order?"
+				},
+				"incorrect": {
+					"error_class": "index-as-order",
+					"validation": "You are using the subgroup order where the sheet count needs the index.",
+					"refinement": "The number of sheets is the index $[\\pi_1(X):H]$.",
+					"guiding_question": "What is $6/3$?"
+				}
+			},
+			"support_md": "For a connected cover corresponding to $H \\le \\pi_1(X)$, the number of sheets is the index $[\\pi_1(X):H]$.",
+			"concept_md": "Sheets as an index",
+			"source_md": "Hatcher, Algebraic Topology, §1.3"
+		},
+		{
+			"level": 4,
+			"kind": "proof",
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now write the argument in full.",
+			"prompt_md": "Let $X$ be path connected, locally path connected, and semi-locally simply connected, with $\\pi_1(X) \\cong \\mathbb{Z}/6\\mathbb{Z}$. Prove that $X$ has exactly four equivalence classes of path-connected covering spaces.",
+			"clue_md": "The classification theorem turns the problem into counting subgroups of $\\mathbb{Z}/6\\mathbb{Z}$. A cyclic group has one subgroup for each divisor of its order. Count the divisors of $6$, then explain why the subgroup count equals the number of equivalence classes of covers.",
+			"answer": {
+				"type": "proof",
+				"rubric_md": "A complete proof should:\n\n1. cite the classification theorem for connected covering spaces;\n2. identify the covers with subgroups of $\\mathbb{Z}/6\\mathbb{Z}$;\n3. use the divisor correspondence to list the four subgroups;\n4. translate each subgroup back into a cover, or at least explain why the count transfers;\n5. state that the four subgroups give four equivalence classes.",
+				"key_md": "The classification theorem gives a bijection between connected covering spaces of $X$ and subgroups of $\\pi_1(X) \\cong \\mathbb{Z}/6\\mathbb{Z}$. A cyclic group of order $6$ has exactly one subgroup for each positive divisor of $6$: the divisors are $1,2,3,6$, so the subgroups are $\\{0\\}$, $\\{0,3\\}$, $\\{0,2,4\\}$, and the whole group. Therefore there are exactly four equivalence classes of path-connected covers. The finite subgroup count is the Lean-checked core; the topology enters through Hatcher's classification theorem.",
+				"lean_theorem": "NbhmVerify.nbhm2025_q31_subgroup_count",
+				"lean_statement_md": "`Fintype.card (AddSubgroup (ZMod 6)) = 4`"
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "You compared your argument with the rubric. That is a real proof habit.",
+					"refinement": null,
+					"guiding_question": "Which step would you make more explicit for a reader?"
+				},
+				"incorrect": {
+					"error_class": "proof-not-yet-compared",
+					"validation": "Your proof is uploaded; the self-check has not been recorded yet.",
+					"refinement": "Read the rubric, then compare each numbered step with your own writing.",
+					"guiding_question": "Which rubric step is hardest to find in your proof?",
+					"angle_id": "proof-covering-classification"
+				}
+			},
+			"support_md": "The Lean theorem checks the finite subgroup count. It does not read your proof. The rubric is the part that checks the shape of your argument.",
+			"reveal_md": "The proof has three moves: invoke the classification theorem, count the subgroups of $\\mathbb{Z}/6\\mathbb{Z}$ by divisors, and translate the four subgroups back into four covers. The finite count is machine-checked. The translation is the cited theorem, and your written argument is self-checked against the rubric.",
+			"portfolio_prompt_md": "Which sentence in your proof carries the most weight, and what would make it easier for a reader to verify?"
+		}
+	],
+	"related_questions": [
+		{
+			"id": "proof-bank-subgroup-count",
+			"kind": "short_answer",
+			"concept_md": "Counting subgroups by divisors",
+			"source_md": "Dummit & Foote, Abstract Algebra, §2.3",
+			"prompt_md": "How many subgroups does $\\mathbb{Z}/6\\mathbb{Z}$ have? Enter a number.",
+			"answer": {
+				"type": "number",
+				"value": 4,
+				"accept": [
+					"4",
+					"four"
+				]
+			},
+			"explanation_md": "The divisors of $6$ are $1,2,3,6$, so there are four subgroups."
+		},
+		{
+			"id": "proof-bank-subgroup-list",
+			"kind": "multi_choice",
+			"concept_md": "Counting subgroups by divisors",
+			"source_md": "Gallian, Contemporary Abstract Algebra, Ch. 4",
+			"prompt_md": "Select every subgroup of $\\mathbb{Z}/6\\mathbb{Z}$ from the list.",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$\\{0\\}$"
+				},
+				{
+					"id": "b",
+					"text_md": "$\\{0,1,2\\}$"
+				},
+				{
+					"id": "c",
+					"text_md": "$\\{0,3\\}$"
+				},
+				{
+					"id": "d",
+					"text_md": "$\\{0,2,4\\}$"
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"a",
+					"c",
+					"d"
+				]
+			},
+			"explanation_md": "$\\{0,1,2\\}$ is not closed under addition. The other three sets are subgroups."
+		},
+		{
+			"id": "proof-bank-universal-cover",
+			"kind": "true_false",
+			"concept_md": "The universal cover",
+			"source_md": "Hatcher, Algebraic Topology, §1.3",
+			"prompt_md": "The universal cover corresponds to the trivial subgroup of the fundamental group.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"explanation_md": "The universal cover has no nontrivial loops downstairs that lift to loops upstairs, so its subgroup is trivial."
+		},
+		{
+			"id": "proof-bank-sheets",
+			"kind": "mcq",
+			"concept_md": "Sheets as an index",
+			"source_md": "Hatcher, Algebraic Topology, §1.3",
+			"prompt_md": "For $\\pi_1(X)\\cong\\mathbb{Z}/6\\mathbb{Z}$, a cover corresponds to a subgroup of order $3$. How many sheets does it have?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$1$"
+				},
+				{
+					"id": "b",
+					"text_md": "$2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$3$"
+				},
+				{
+					"id": "d",
+					"text_md": "$6$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "The number of sheets is the index $[\\mathbb{Z}/6\\mathbb{Z}:H]=6/3=2$."
+		},
+		{
+			"id": "proof-bank-order-two-count",
+			"kind": "short_answer",
+			"concept_md": "Counting subgroups by divisors",
+			"source_md": "Dummit & Foote, Abstract Algebra, §2.3",
+			"prompt_md": "How many subgroups of order $2$ does $\\mathbb{Z}/6\\mathbb{Z}$ have? Enter a number.",
+			"answer": {
+				"type": "number",
+				"value": 1
+			},
+			"explanation_md": "The only element of order $2$ is $3$, so the only order-$2$ subgroup is $\\{0,3\\}$."
+		},
+		{
+			"id": "proof-bank-classification",
+			"kind": "true_false",
+			"concept_md": "The covering-space correspondence",
+			"source_md": "Hatcher, Algebraic Topology, §1.3",
+			"prompt_md": "Every connected covering space of a path-connected, locally path-connected, semi-locally simply connected space corresponds to a subgroup of its fundamental group.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"explanation_md": "This is the classification theorem for connected covering spaces, up to equivalence."
+		}
+	],
+	"angles": [
+		{
+			"id": "proof-subgroup-count",
+			"label_md": "The finite subgroup count",
+			"why_md": "The Lean-checked core is the finite count: a cyclic group of order $6$ has one subgroup for each divisor of $6$.",
+			"source_md": "Dummit & Foote, *Abstract Algebra*, §2.3; Gallian, Ch. 4",
+			"guidance": {
+				"nudge_md": "List the divisors of $6$ before listing subgroups.",
+				"structure_md": "Each divisor gives exactly one subgroup in a cyclic group, and there are no others.",
+				"example_md": "The four subgroups are $\\{0\\}$, $\\{0,3\\}$, $\\{0,2,4\\}$, and the whole group."
+			},
+			"finish": {
+				"prompt_md": "How many subgroups does $\\mathbb{Z}/6\\mathbb{Z}$ have?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 4,
+					"accept": [
+						"4",
+						"four"
+					]
+				},
+				"explanation_md": "The divisors of $6$ are $1,2,3,6$, and each gives one subgroup."
+			},
+			"question_ids": [
+				"proof-bank-subgroup-count",
+				"proof-bank-subgroup-list",
+				"proof-bank-order-two-count"
+			]
+		},
+		{
+			"id": "proof-covering-classification",
+			"label_md": "The covering classification move",
+			"why_md": "The proof needs the classification theorem, not just the count. This angle connects the finite count back to covers.",
+			"source_md": "Hatcher, *Algebraic Topology*, §1.3, Theorem 1.38",
+			"guidance": {
+				"nudge_md": "Say explicitly that connected covers correspond to subgroups of the fundamental group.",
+				"structure_md": "The universal cover is the trivial subgroup; the one-sheeted cover is the whole group. A subgroup of index $d$ gives a $d$-sheeted cover.",
+				"example_md": "A subgroup of order $3$ has index $2$, so it gives a two-sheeted cover."
+			},
+			"finish": {
+				"prompt_md": "The universal cover corresponds to which subgroup?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "The trivial subgroup"
+					},
+					{
+						"id": "b",
+						"text_md": "The whole fundamental group"
+					},
+					{
+						"id": "c",
+						"text_md": "A subgroup of order $2$"
+					},
+					{
+						"id": "d",
+						"text_md": "A subgroup of order $3$"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "The universal cover is simply connected, so its subgroup is trivial."
+			},
+			"question_ids": [
+				"proof-bank-universal-cover",
+				"proof-bank-sheets",
+				"proof-bank-classification"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "proof-subgroup-count"
+	}
+}

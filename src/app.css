@@ -1,0 +1,246 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-paper: #fbf7ef;
+	--color-paper-deep: #f4ecdd;
+	--color-card: #ffffff;
+	--color-ink: #111827;
+	--color-ink-soft: #374151;
+	--color-ink-faint: #64748b;
+	--color-sand: #e7dcc7;
+	--color-sand-deep: #d5c4a7;
+	--color-amber: #b45309;
+	--color-amber-ink: #92400e;
+	--color-amber-soft: #fde68a;
+	--color-teal: #0f766e;
+	--color-teal-soft: #ccfbf1;
+	--color-indigo: #4338ca;
+	--color-indigo-soft: #e0e7ff;
+	--color-fog: #94a3b8;
+
+	--font-sans: 'Manrope', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
+	font-optical-sizing: auto;
+	color-scheme: light;
+}
+
+html[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+body {
+	background-color: var(--color-paper);
+	background-image:
+		radial-gradient(
+			circle at 12% 0%,
+			color-mix(in oklab, var(--color-amber) 14%, transparent),
+			transparent 32rem
+		),
+		radial-gradient(
+			circle at 92% 8%,
+			color-mix(in oklab, var(--color-teal) 12%, transparent),
+			transparent 28rem
+		);
+	background-attachment: fixed;
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-serif);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+::selection {
+	background: var(--color-teal-soft);
+	color: var(--color-ink);
+}
+
+/* The single mode button shows the theme you will switch to. The data-theme
+   attribute is set before hydration, so the right icon is there immediately. */
+.theme-icon-sun {
+	display: none;
+}
+
+html[data-theme='dark'] .theme-icon-moon {
+	display: none;
+}
+
+html[data-theme='dark'] .theme-icon-sun {
+	display: block;
+}
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+	outline: 2px solid var(--color-teal);
+	outline-offset: 3px;
+}
+
+/* KaTeX is set slightly warmer than the body text so formulas do not look
+   bolted on. Display math scrolls rather than breaking the layout. */
+.katex {
+	font-size: 1.06em;
+}
+
+.katex-display {
+	margin: 1.1rem 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-bottom: 0.15rem;
+}
+
+.prose-math {
+	overflow-wrap: anywhere;
+}
+
+.prose-math :is(p, ul, ol) {
+	margin-block: 0.55rem;
+	line-height: 1.75;
+}
+
+.prose-math ul {
+	list-style: disc;
+	padding-left: 1.25rem;
+}
+
+.prose-math strong {
+	color: var(--color-ink);
+}
+
+.prose-math a {
+	color: var(--color-teal);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklab, var(--color-teal) 40%, transparent);
+	text-underline-offset: 0.2em;
+}
+
+.prose-math a:hover {
+	color: var(--color-ink);
+}
+
+.question-prompt .prose-math {
+	font-size: inherit;
+	font-weight: 500;
+}
+
+.question-prompt .prose-math :is(p, ul, ol) {
+	margin-block: 0.65rem;
+	line-height: 1.85;
+}
+
+.question-prompt .prose-math p:first-child {
+	margin-top: 0;
+}
+
+.question-prompt .prose-math p:last-child {
+	margin-bottom: 0;
+}
+
+.question-prompt .prose-math strong {
+	font-weight: 700;
+}
+
+@keyframes curtain-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.curtain-in {
+	animation: curtain-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scene-in {
+	from {
+		transform: translateY(10px) scale(0.997);
+		filter: blur(1px);
+	}
+	to {
+		transform: translateY(0) scale(1);
+		filter: blur(0);
+	}
+}
+
+.scene-in {
+	animation: scene-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dialog-in {
+	from {
+		opacity: 0;
+		transform: translateY(14px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.paper-finish-dialog[open] {
+	animation: dialog-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.paper-finish-dialog[open]::backdrop {
+	background: color-mix(in oklab, var(--color-ink) 44%, transparent);
+	backdrop-filter: blur(5px);
+	animation: backdrop-in 180ms ease-out both;
+}
+
+@keyframes spark-in {
+	0% {
+		opacity: 0;
+		transform: translateY(6px) scale(0.94);
+	}
+	55% {
+		opacity: 1;
+		transform: translateY(-2px) scale(1.02);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.spark-in {
+	animation: spark-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+}

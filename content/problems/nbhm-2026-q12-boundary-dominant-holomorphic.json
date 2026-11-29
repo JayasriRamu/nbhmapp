@@ -1,0 +1,427 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2026-q12-boundary-dominant-holomorphic",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2026,
+		"number": 12,
+		"topic": "complex-analysis/rouche",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 24 January 2026, Part M, Section 1. Official paper: [comb26.pdf](https://www.imsc.res.in/~nbhm/qp/comb26.pdf) · Official key: [comb26key.pdf](https://www.imsc.res.in/~nbhm/qp/comb26key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "multi_select",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "(b) and (d)"
+	},
+	"card": {
+		"title": "The Boundary-Dominant Map",
+		"blurb_md": "Apply the maximum modulus principle to $1/f$, then build a double-zero example.",
+		"icon": "|f|"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Look for the local model before counting the global objects.",
+			"prompt_md": "How do local singularities and global loop groups both constrain a space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Complex singularities are classified by local growth. Covering spaces are classified by subgroups of the fundamental group. In both cases, a small local picture controls a large collection of possibilities."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the strongest global theorem in complex analysis.",
+			"prompt_md": "Every bounded entire function is constant.",
+			"clue_md": "Use Liouville’s theorem. An entire function that is bounded on the whole plane cannot have a non-constant polynomial or exponential growth.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — bounded entire functions cannot vary.",
+					"refinement": null,
+					"guiding_question": "What happens to the maximum modulus on larger and larger discs?"
+				},
+				"incorrect": {
+					"error_class": "liouville-miss",
+					"validation": "You are testing a global boundedness hypothesis.",
+					"refinement": "A non-constant entire function such as $e^z$ is unbounded on the plane.",
+					"guiding_question": "Can you name a bounded non-constant entire function?"
+				}
+			},
+			"support_md": "Liouville’s theorem: a bounded entire function is constant.",
+			"concept_md": "Liouville’s theorem",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the objects that classify covering spaces.",
+			"prompt_md": "For a path-connected, locally path-connected, semi-locally simply connected space $X$, path-connected covering spaces correspond to which objects?",
+			"clue_md": "The classification theorem assigns to a cover the subgroup of loops in $X$ that lift to closed loops.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "Conjugacy classes of elements of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "conjugacy-classes",
+						"validation": "You are thinking of individual loops rather than the subgroup they generate.",
+						"refinement": "The correspondence is with subgroups, not with conjugacy classes of elements.",
+						"guiding_question": "What object records all sheets at once?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "Subgroups of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — the classification is a subgroup correspondence.",
+						"refinement": null,
+						"guiding_question": "Which subgroup gives the universal cover?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "Quotients of $\\pi_1(X)$.",
+					"feedback": {
+						"error_class": "quotient-direction",
+						"validation": "You have the right group but the opposite direction.",
+						"refinement": "Covers correspond to subgroups, not quotients.",
+						"guiding_question": "Which subgroup corresponds to the one-sheeted cover?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "Homomorphisms $\\pi_1(X)\\to\\mathbb Z$.",
+					"feedback": {
+						"error_class": "single-homomorphism",
+						"validation": "A single homomorphism is too small to capture all covers.",
+						"refinement": "The theorem counts all subgroups of the fundamental group.",
+						"guiding_question": "Can every subgroup be seen as a kernel of a map?"
+					}
+				}
+			],
+			"support_md": "Path-connected covers of a nice space correspond to subgroups of $\\pi_1(X)$.",
+			"concept_md": "Classification of covering spaces",
+			"source_md": "Hatcher, *Algebraic Topology*, §1.3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small cyclic count prepares the cover count.",
+			"prompt_md": "How many subgroups does $\\mathbb Z/6\\mathbb Z$ have?",
+			"clue_md": "Subgroups of a cyclic group correspond to divisors of its order. List the positive divisors of $6$.",
+			"answer": {
+				"type": "number",
+				"value": 4,
+				"accept": [
+					"4",
+					"four"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — one subgroup for each divisor of $6$.",
+					"refinement": null,
+					"guiding_question": "Can you list the subgroup generated by $2$?"
+				},
+				"incorrect": {
+					"error_class": "cyclic-subgroup-count",
+					"validation": "You are counting subgroups of a cyclic group.",
+					"refinement": "Each positive divisor of the group order gives exactly one subgroup.",
+					"guiding_question": "What are the positive divisors of $6$?"
+				}
+			},
+			"support_md": "The divisors of $6$ are $1,2,3,6$, so there are four subgroups.",
+			"concept_md": "Subgroups of a cyclic group",
+			"source_md": "Dummit & Foote, *Abstract Algebra*, §2.3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $D=\\{z\\in\\mathbb C:|z|<1\\}$. Let $f$ be holomorphic on a neighbourhood of $\\overline D$, with $|f(z)|>2$ for every $z\\in\\partial D$ and $f(0)=1$. Which statements are true?\n(a) $f$ is always non-vanishing in $D$.\n(b) $f$ is never non-vanishing in $D$.\n(c) $f$ always has a simple zero in $D$.\n(d) It is possible for $f$ to have a zero of multiplicity at least $2$ in $D$.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "If $f$ had no zero in $D$, then $1/f$ would be holomorphic with $|1/f|<1/2$ on $\\partial D$, contradicting $1/f(0)=1$ by the maximum modulus principle. Thus $f$ always has a zero, so (b) holds and (a) fails. The function $(1-z/a)^2$ with $0<a<1/3$ has a double zero at $a$ and satisfies the boundary bound, so (d) holds and (c) fails.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"b",
+					"d"
+				]
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "f is always non-vanishing in D.",
+					"feedback": {
+						"error_class": "archive-option-2026-12-a",
+						"validation": "This statement does not match the official key.",
+						"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+						"guiding_question": "Which hypothesis would have to change for this statement to hold?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "f is never non-vanishing in D.",
+					"feedback": {
+						"error_class": null,
+						"validation": "This statement matches the official key.",
+						"refinement": null,
+						"guiding_question": "Can you justify this statement directly from the hypotheses?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "f always has a simple zero in D.",
+					"feedback": {
+						"error_class": "archive-option-2026-12-c",
+						"validation": "This statement does not match the official key.",
+						"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+						"guiding_question": "Which hypothesis would have to change for this statement to hold?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "f can have a zero of multiplicity at least 2 in D.",
+					"feedback": {
+						"error_class": null,
+						"validation": "This statement matches the official key.",
+						"refinement": null,
+						"guiding_question": "Can you justify this statement directly from the hypotheses?"
+					}
+				}
+			],
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your selection matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which selected statement was the easiest to justify?"
+				},
+				"incorrect": {
+					"error_class": "archive-select-2026-12",
+					"validation": "At least one selected statement does not match the official key.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Can you eliminate one statement using a single counterexample?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Rational Comb",
+			"explanation_md": "Each vertical tooth can be slid down to the base, and the base interval then retracts to $(1,0)$, giving (b). The teeth accumulate at $(1,0)$, so the comb cannot be collapsed continuously onto the opposite tip $(0,1)$ while fixing it; hence (a) fails.",
+			"source_md": "2026 written-test archive, Q39",
+			"id": "nbhm-2026-q39-rational-comb-retractions-b",
+			"prompt_md": "Consider the subspace\n$$X=\\bigl([0,1]\\times\\{0\\}\\bigr)\\cup\\bigcup_{r\\in\\mathbb Q\\cap[0,1]}\\bigl(\\{r\\}\\times[0,1-r]\\bigr)\\subset\\mathbb R^2.$$\nThen:\n(a) $X$ deformation retracts to the point $(0,1)$.\n(b) $X$ deformation retracts to the point $(1,0)$.\n\nAssertion (b): X deformation retracts to (1,0).",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The Rotation-Invariant Annuli",
+			"explanation_md": "The singularities are at $-1$ and $2$, at distances $1$ and $2$ from the origin. The rotation-invariant annuli are $|z|<1$, $1<|z|<2$, and $|z|>2$, and each gives a distinct Laurent expansion.",
+			"source_md": "2026 written-test archive, Q13",
+			"id": "nbhm-2026-q13-laurent-annuli",
+			"prompt_md": "Two Laurent series $\\sum_{n=-\\infty}^{\\infty}a_nz^n$ and $\\sum_{n=-\\infty}^{\\infty}b_nz^n$ are distinct if $a_n\\ne b_n$ for at least one $n$. In how many distinct Laurent series can\n$$f(z)=\\frac1{(z+1)^2}+\\frac1{(z-2)^3}$$\nbe expanded on a domain that is preserved by every rotation about $0$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 3,
+				"accept": [
+					"3",
+					"three"
+				]
+			}
+		},
+		{
+			"concept_md": "The Principal Root Limit",
+			"explanation_md": "The values $f_n(x_n)$ lie in the compact closed disc, so some subsequence converges; this gives (b). The given root limit is not $1$, which rules out forcing the principal roots to $1$ in general, so (a) and (d) fail, and (c) is too strong.",
+			"source_md": "2026 written-test archive, Q30",
+			"id": "nbhm-2026-q30-normal-family-root-limit",
+			"prompt_md": "Let $D=\\{z\\in\\mathbb C:|z|<1\\}$. Let $x_n\\in(0,1)$ with $x_n\\to0$, and let $f_n$ be non-constant, continuous on $\\overline D$, holomorphic on $D$, and map $D$ into $\\{x+iy\\in D:x\\ge0\\}$. Let $(\\cdot)^{1/p}$ denote the principal holomorphic $p$-th root. Suppose $p_n$ is increasing and\n$$\\lim_{n\\to\\infty}(f_n(0))^{1/p_n}$$\nexists and is not equal to $1$. Which statements are true?\n(a) There always exists a subsequence $n_k$ with $(f_{n_k}(x_{n_k}))^{1/p_{n_k}}\\to1$.\n(b) There always exists a subsequence $n_k$ with $f_{n_k}(x_{n_k})$ convergent.\n(c) The sequence $f_n(x_n)$ is never convergent.\n(d) For any such $x_n,f_n$, there exist $p_n$ and a subsequence $n_k$ with $(f_{n_k}(x_{n_k}))^{1/p_{n_k}}\\to1$.",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "A subsequence of the principal roots always tends to 1."
+				},
+				{
+					"id": "b",
+					"text_md": "A subsequence of $f_n(x_n)$ always converges."
+				},
+				{
+					"id": "c",
+					"text_md": "$f_n(x_n)$ is never convergent."
+				},
+				{
+					"id": "d",
+					"text_md": "For every choice, the roots can be forced to tend to 1."
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"b"
+				]
+			}
+		},
+		{
+			"concept_md": "The Isometries of Space",
+			"explanation_md": "An orientation-preserving isometry fixing the origin is a rotation. Since it is not the identity, its fixed set is its rotation axis, a one-dimensional subspace. In $\\mathbb R^3$, every isometry is a composition of at most $3+1=4$ affine plane reflections.",
+			"source_md": "2026 written-test archive, Q25",
+			"id": "nbhm-2026-q25-isometries-of-space-a",
+			"prompt_md": "Let $f:\\mathbb R^3\\to\\mathbb R^3$ be an isometry of $(\\mathbb R^3,d)$ that is not the identity. Then:\n(a) If $f$ is orientation preserving and fixes the origin, then $\\{x\\in\\mathbb R^3:f(x)=x\\}$ is a one-dimensional subspace.\n(b) A composition of reflections in at most four distinct affine planes is sufficient to express $f$.\n\nAssertion (a): The fixed set in (a) is a one-dimensional subspace.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The Strictly Convex Norm",
+			"explanation_md": "In $\\ell^1$, the unit vectors $e_1,e_2$ satisfy $\\|(e_1+e_2)/2\\|_1=1$, so (a) holds. If two distinct unit vectors $x,y$ both satisfied $f(x)=f(y)=\\|f\\|$, then the midpoint would have norm $<1$ but $f((x+y)/2)=\\|f\\|$, contradicting the definition of the operator norm. Hence (b) holds.",
+			"source_md": "2026 written-test archive, Q36",
+			"id": "nbhm-2026-q36-strict-convexity-b",
+			"prompt_md": "A Banach space $(X,\\|\\cdot\\|)$ is strictly convex if $\\|x\\|=1=\\|y\\|$ and $x\\ne y$ imply $\\|(x+y)/2\\|<1$. Then:\n(a) $(\\mathbb R^n,\\|\\cdot\\|_1)$, $n\\ge2$, is not strictly convex.\n(b) For every nonzero bounded linear functional $f$ on a strictly convex Banach space $X$, there is at most one $x\\in X$ with $\\|x\\|=1$ and $f(x)=\\|f\\|_{op}$.\n\nAssertion (b): A nonzero functional has at most one norming unit vector.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The norm of evaluation at zero",
+			"explanation_md": "For every $f$, $|f(0)|\\le \\|f\\|_\\infty$, so the norm is at most $1$. The constant function $f=1$ attains the value $1$, so the norm is exactly $1$.",
+			"source_md": "Practice bank drill",
+			"id": "functional-bank-evaluation-norm",
+			"prompt_md": "What is the operator norm of the evaluation functional $f \\mapsto f(0)$ on $C[0,1]$ with the supremum norm?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 1,
+				"accept": [
+					"1",
+					"one"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "singularity-spectrum",
+			"label_md": "Complex analysis: singularities and rational maps",
+			"why_md": "The omitted values only matter after the singularity type is known. The first angle sorts the local behaviour.",
+			"source_md": "Ahlfors, *Complex Analysis*, Ch. 4",
+			"guidance": {
+				"nudge_md": "Sort the behaviour near the puncture into bounded, pole, and wild.",
+				"structure_md": "A bounded holomorphic function on a punctured disc has a removable singularity. A pole grows without bound. An essential singularity is the remaining wild case.",
+				"example_md": "$1/z^3$ has a pole of order $3$ at $0$, while a constant map has a removable singularity."
+			},
+			"finish": {
+				"prompt_md": "A holomorphic function on a punctured disc that is bounded near the puncture has which singularity?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "A removable singularity"
+					},
+					{
+						"id": "b",
+						"text_md": "A pole"
+					},
+					{
+						"id": "c",
+						"text_md": "An essential singularity"
+					},
+					{
+						"id": "d",
+						"text_md": "A branch point"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Riemann’s removable-singularity theorem extends a bounded holomorphic function across the puncture."
+			},
+			"question_ids": [
+				"nbhm-2026-q39-rational-comb-retractions-b",
+				"nbhm-2026-q13-laurent-annuli",
+				"nbhm-2026-q30-normal-family-root-limit"
+			]
+		},
+		{
+			"id": "norm-and-operator",
+			"label_md": "Functional analysis: norms and bounded operators",
+			"why_md": "Bounded operators and closed subspaces are controlled by the norm. The drills isolate the estimate before the global theorem.",
+			"source_md": "Rudin, *Functional Analysis*, Ch. 1–2",
+			"guidance": {
+				"nudge_md": "Write the norm estimate first, then ask whether it can be attained.",
+				"structure_md": "A bounded linear functional is controlled by the supremum norm. An orthogonal complement is closed because it is an intersection of closed conditions.",
+				"example_md": "The evaluation $f \\mapsto f(0)$ has norm $1$ on $C[0,1]$, attained by the constant function $1$."
+			},
+			"finish": {
+				"prompt_md": "What is the operator norm of evaluation at $0$ on $C[0,1]$ with the supremum norm?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "The estimate $|f(0)|\\le\\|f\\|_\\infty$ is sharp at the constant function $1$."
+			},
+			"question_ids": [
+				"nbhm-2026-q25-isometries-of-space-a",
+				"nbhm-2026-q36-strict-convexity-b",
+				"functional-bank-evaluation-norm"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "singularity-spectrum"
+	}
+}

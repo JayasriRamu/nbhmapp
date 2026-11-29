@@ -1,0 +1,515 @@
+{
+	"schema_version": 1,
+	"id": "placeholder-01-real-analysis",
+	"meta": {
+		"exam": "NBHM",
+		"year": null,
+		"number": null,
+		"topic": "real-analysis/supremum",
+		"source_type": "placeholder",
+		"is_real_past_paper": false,
+		"source_attribution": "Synthetic placeholder written for development; not an actual NBHM question.",
+		"difficulty": "warmup"
+	},
+	"card": {
+		"title": "The Runaway Supremum",
+		"blurb_md": "A set can climb toward a ceiling it never touches."
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Every problem begins at a door. Choose how you want to enter.",
+			"prompt_md": "Can a set climb toward a ceiling it never touches?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the 10-second refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Picture $1/2, 2/3, 3/4, \\dots$ on a number line. They crowd closer and closer to $1$, but no point ever lands on it. The ceiling is real; the top step is not."
+					}
+				},
+				{
+					"id": "video",
+					"label_md": "Watch a 60-second clip",
+					"payload": {
+						"type": "video",
+						"url": "https://www.youtube.com/results?search_query=supremum+vs+maximum",
+						"note": "A short visual walkthrough of the idea."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — straight to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			],
+			"visual_id": "supremum-sketch"
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "First, notice what a boundary can do to a set.",
+			"prompt_md": "The open interval $(0,1)$ has a largest element.",
+			"clue_md": "A largest element has to be inside the interval. Take any candidate $x\\in(0,1)$ and compare it with a point still in $(0,1)$ but closer to $1$, such as the midpoint of $x$ and $1$.",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Super excellent intuition about boundaries!",
+					"refinement": null,
+					"guiding_question": "Now name the least upper bound — does it belong to the interval?"
+				},
+				"incorrect": {
+					"error_class": "boundary-blindness",
+					"validation": "Lovely instinct to look for the top of the interval!",
+					"refinement": "Every $x<1$ has a larger neighbour inside $(0,1)$, so no element is largest.",
+					"guiding_question": "What happens if you try to name the single largest point of $(0,1)$?"
+				}
+			},
+			"support_md": "$(0,1)$ has no maximum; its supremum is $1$, which lies outside the set.",
+			"concept_md": "Maximum versus supremum",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"visual_id": "supremum-sketch",
+			"prerequisite_id": "maximum-vs-supremum"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Now name the ceiling precisely.",
+			"prompt_md": "Which statement captures what a supremum is?",
+			"clue_md": "Keep two jobs separate: an upper bound is a ceiling, and the supremum is the least ceiling. The supremum is allowed to lie outside the set.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "The largest element that belongs to the set.",
+					"feedback": {
+						"error_class": "max-sup-confusion",
+						"validation": "Good eye for the idea of a largest element!",
+						"refinement": "A supremum need not belong to the set at all.",
+						"guiding_question": "Which set has supremum $1$ but no element equal to $1$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "The least upper bound of the set.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — you separated the ceiling from the top step.",
+						"refinement": null,
+						"guiding_question": "Can you now say why $(0,1)$ has a supremum but no maximum?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "Any upper bound of the set.",
+					"feedback": {
+						"error_class": "upper-bound-overreach",
+						"validation": "Nice instinct to think about upper bounds!",
+						"refinement": "There are many upper bounds; the supremum is the smallest of them.",
+						"guiding_question": "Among all upper bounds of $(0,1)$, which one is smallest?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "A number the set approaches but never reaches.",
+					"feedback": {
+						"error_class": "supremum-definition-fuzzy",
+						"validation": "Beautiful intuition about approach!",
+						"refinement": "The set $\\{1\\}$ has a supremum it does reach, so 'never reaches' is too strong.",
+						"guiding_question": "Does the set $\\{1\\}$ have a supremum, and where does it sit?"
+					}
+				}
+			],
+			"support_md": "$\\sup S$ is the least upper bound; it may or may not be an element of $S$.",
+			"concept_md": "Supremum and least upper bounds",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"visual_id": "supremum-sketch",
+			"prerequisite_id": "maximum-vs-supremum"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Use that ceiling on a concrete set.",
+			"prompt_md": "Let $A = \\{1 - 1/n : n \\ge 2\\}$. Enter $\\sup A$ as a number.",
+			"clue_md": "Compute $1-1/n$ for a few values of $n$ to see the pattern. Then identify the number the values approach from below, and check that nothing smaller is still an upper bound.",
+			"answer": {
+				"type": "number",
+				"value": 1,
+				"tolerance": 0
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Super excellent — the ceiling is exactly $1$.",
+					"refinement": null,
+					"guiding_question": "Which element of $A$ gets closest to $1$ when $n=100$?"
+				},
+				"incorrect": {
+					"error_class": "limit-supremum-confusion",
+					"validation": "Good instinct to reach for a boundary value!",
+					"refinement": "Check whether $1 - 1/n$ ever exceeds $1$, and whether the values get arbitrarily close to it.",
+					"guiding_question": "As $n$ grows, what number does $1 - 1/n$ approach?"
+				}
+			},
+			"support_md": "$1 - 1/n \\to 1$ from below and never reaches $1$, so $\\sup A = 1$.",
+			"concept_md": "Supremum and least upper bounds",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"visual_id": "supremum-sketch",
+			"prerequisite_id": "maximum-vs-supremum"
+		},
+		{
+			"level": 4,
+			"kind": "mcq",
+			"label": "The Masterstroke",
+			"graded": true,
+			"thread_md": "Now the full problem: a ceiling that is never touched.",
+			"masterstroke": true,
+			"prompt_md": "Let $S = \\{1 - 1/n : n \\in \\mathbb{N},\\ n \\ge 2\\}$. Which of the following is true?",
+			"clue_md": "Ask whether any element of $S$ reaches the limiting ceiling, and whether the set is bounded above. A supremum does not have to be attained, and a set does not need to be closed for the supremum to exist.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$S$ has a maximum, and $\\sup S = \\max S$.",
+					"feedback": {
+						"error_class": "max-sup-confusion",
+						"validation": "You are reading the set's climb very naturally!",
+						"refinement": "Check whether any element actually equals the ceiling.",
+						"guiding_question": "Can you find $n$ with $1 - 1/n = 1$?",
+						"angle_id": "maximum-vs-supremum"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$S$ has no maximum, and $\\sup S = 1$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Super excellent — you saw the ceiling without inventing a top step.",
+						"refinement": null,
+						"guiding_question": "How would you prove that no element of $S$ reaches $1$?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$S$ has maximum $1$ and infimum $0$.",
+					"feedback": {
+						"error_class": "endpoint-membership",
+						"validation": "Lovely instinct to name both ends of the set!",
+						"refinement": "$1$ is the limit, not a member; and $1/2$ is the least element, not $0$.",
+						"guiding_question": "Which element of $S$ is smallest? Does $0$ belong to $S$?",
+						"angle_id": "maximum-vs-supremum"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$\\sup S$ does not exist because $S$ is not closed.",
+					"feedback": {
+						"error_class": "closedness-supremum-confusion",
+						"validation": "Sharp instinct to bring in closedness!",
+						"refinement": "Boundedness is what guarantees a supremum; closedness only decides membership.",
+						"guiding_question": "Is $S$ bounded above? Does the completeness axiom require $S$ to be closed?",
+						"angle_id": "supremum-bounds"
+					}
+				}
+			],
+			"reveal_md": "You just showed that a bounded set can have a supremum it never attains. The open interval's missing endpoint is the same story in continuous form.",
+			"portfolio_prompt_md": "In one sentence, explain the difference between 'the ceiling' and 'the top step'.",
+			"visual_id": "supremum-sketch"
+		}
+	],
+	"related_questions": [
+		{
+			"id": "rudin-sup-open-interval",
+			"concept_md": "Supremum and least upper bounds",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"prompt_md": "What is $\\sup((0,1))$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$1$"
+				},
+				{
+					"id": "c",
+					"text_md": "It has no supremum"
+				},
+				{
+					"id": "d",
+					"text_md": "$2$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "The least upper bound of $(0,1)$ is $1$. It is an upper bound, and no smaller number is an upper bound.",
+			"visual_id": "supremum-sketch"
+		},
+		{
+			"id": "rudin-sup-sequence",
+			"concept_md": "Supremum and least upper bounds",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"prompt_md": "Let $A=\\{1-1/n : n\\ge 2\\}$. What is $\\sup A$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$1/2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$1$"
+				},
+				{
+					"id": "d",
+					"text_md": "$2$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "c"
+			},
+			"explanation_md": "The values climb toward $1$ from below and never pass it, so $1$ is the least upper bound.",
+			"visual_id": "supremum-sketch"
+		},
+		{
+			"id": "rudin-largest-element",
+			"concept_md": "Maximum versus supremum",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"prompt_md": "Which set has a largest element?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$(0,1)$"
+				},
+				{
+					"id": "b",
+					"text_md": "$[0,1]$"
+				},
+				{
+					"id": "c",
+					"text_md": "$\\{1/n : n\\ge 2\\}$"
+				},
+				{
+					"id": "d",
+					"text_md": "$\\{1-1/n : n\\ge 2\\}$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "The closed interval $[0,1]$ contains $1$, so $1$ is its largest element. The other sets approach a boundary without containing it.",
+			"visual_id": "supremum-sketch"
+		},
+		{
+			"id": "rudin-sup-in-set",
+			"concept_md": "Maximum versus supremum",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"prompt_md": "If $\\sup S=2$ and $2\\in S$, then which statement must hold?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$2$ is the maximum of $S$"
+				},
+				{
+					"id": "b",
+					"text_md": "$S$ is unbounded"
+				},
+				{
+					"id": "c",
+					"text_md": "$2$ is not an upper bound of $S$"
+				},
+				{
+					"id": "d",
+					"text_md": "$S$ has no maximum"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"explanation_md": "Since $2$ is an upper bound and belongs to $S$, it is the largest element, hence the maximum.",
+			"visual_id": "supremum-sketch"
+		},
+		{
+			"id": "rudin-sup-rational",
+			"concept_md": "Supremum and least upper bounds",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"prompt_md": "For $S=\\{x\\in\\mathbb{Q} : x^2<2\\}$, what is $\\sup S$ in $\\mathbb{R}$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$1$"
+				},
+				{
+					"id": "c",
+					"text_md": "$\\sqrt{2}$"
+				},
+				{
+					"id": "d",
+					"text_md": "$2$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "c"
+			},
+			"explanation_md": "Every element of $S$ is below $\\sqrt{2}$, and numbers just below $\\sqrt{2}$ lie in $S$. So the least upper bound is $\\sqrt{2}$.",
+			"visual_id": "supremum-sketch"
+		},
+		{
+			"id": "rudin-sup-reciprocals",
+			"concept_md": "Supremum and least upper bounds",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1 — supremum and least upper bounds.",
+			"prompt_md": "What is $\\sup\\{1/n : n\\ge 1\\}$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$0$"
+				},
+				{
+					"id": "b",
+					"text_md": "$1/2$"
+				},
+				{
+					"id": "c",
+					"text_md": "$1$"
+				},
+				{
+					"id": "d",
+					"text_md": "It has no supremum"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "c"
+			},
+			"explanation_md": "The largest value is $1$, attained at $n=1$, so the supremum is $1$.",
+			"visual_id": "supremum-sketch"
+		}
+	],
+	"angles": [
+		{
+			"id": "supremum-bounds",
+			"label_md": "Least upper bounds in sets",
+			"why_md": "A supremum is a bound, not a member. The set does not need to contain its least upper bound.",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1",
+			"guidance": {
+				"nudge_md": "Ask which numbers are upper bounds, then look for the smallest one.",
+				"structure_md": "The supremum is the least upper bound. It may lie outside the set.",
+				"example_md": "For $(0,1)$, every number at least $1$ is an upper bound, and $1$ is the smallest. So $\\sup(0,1)=1$."
+			},
+			"finish": {
+				"prompt_md": "What is $\\sup((0,1))$?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "$0$"
+					},
+					{
+						"id": "b",
+						"text_md": "$1$"
+					},
+					{
+						"id": "c",
+						"text_md": "It does not exist"
+					},
+					{
+						"id": "d",
+						"text_md": "$1/2$"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "b"
+				},
+				"explanation_md": "The least upper bound of $(0,1)$ is $1$, even though $1$ is not in the interval."
+			},
+			"question_ids": [
+				"rudin-sup-open-interval",
+				"rudin-sup-sequence",
+				"rudin-sup-rational"
+			]
+		},
+		{
+			"id": "maximum-vs-supremum",
+			"label_md": "Maximum versus supremum",
+			"why_md": "A maximum must be an element of the set. A supremum need not be. This distinction decides the final problem.",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 1",
+			"guidance": {
+				"nudge_md": "A maximum has to be an element of the set. Does the set actually contain the bound?",
+				"structure_md": "If $\\sup S\\in S$, then the supremum is the maximum. If the bound is only approached, there is no maximum.",
+				"example_md": "The set $\\{1-1/n:n\\ge2\\}$ has largest element $1/2$ at $n=2$, but its supremum is $1$."
+			},
+			"finish": {
+				"prompt_md": "Which set has a largest element?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "$(0,1)$"
+					},
+					{
+						"id": "b",
+						"text_md": "$\\{1-1/n:n\\ge2\\}$"
+					},
+					{
+						"id": "c",
+						"text_md": "$\\{1/n:n\\ge1\\}$"
+					},
+					{
+						"id": "d",
+						"text_md": "$\\{x\\in\\mathbb{Q}:x^2<2\\}$"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The set $\\{1/n:n\\ge1\\}$ contains $1$ at $n=1$, and every element is at most $1$. So $1$ is a largest element. The other sets approach a bound without containing it."
+			},
+			"question_ids": [
+				"rudin-largest-element",
+				"rudin-sup-in-set",
+				"rudin-sup-reciprocals"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "supremum-bounds"
+	}
+}

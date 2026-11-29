@@ -1,0 +1,389 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2024-q20-reciprocal-max-determinant",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2024,
+		"number": 20,
+		"topic": "linear-algebra/determinants",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 20 January 2024, Part M, Section 1. Official paper: [comb24.pdf](https://www.imsc.res.in/~nbhm/qp/comb24.pdf) · Official key: [comb24key.pdf](https://www.imsc.res.in/~nbhm/qp/comb24key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "$1/(n!)^2$"
+	},
+	"card": {
+		"title": "The Reciprocal Maximum Matrix",
+		"blurb_md": "Subtract consecutive rows and columns to expose a triangular recurrence.",
+		"icon": "det"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Trace the image and the kernel before computing a determinant.",
+			"prompt_md": "How much of a matrix is controlled by its rank and its minimal polynomial?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Rank measures the size of the image. The minimal polynomial records the smallest polynomial relation a matrix satisfies. Both are invariant under a change of basis and give shortcuts to large computations."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the rank-one kernel.",
+			"prompt_md": "A rank-$1$ $n\\times n$ matrix has determinant $0$ for $n\\ge2$.",
+			"clue_md": "A rank-one matrix has a kernel of dimension $n-1$. A nonzero kernel means a zero eigenvalue.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the large kernel forces a zero eigenvalue.",
+					"refinement": null,
+					"guiding_question": "What is the dimension of the kernel of a rank-one matrix?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-determinant",
+					"validation": "You are connecting rank with the kernel.",
+					"refinement": "A rank-one $n\\times n$ matrix has $n-1$ independent kernel directions.",
+					"guiding_question": "Can a matrix with a nonzero kernel have nonzero determinant?"
+				}
+			},
+			"support_md": "The determinant is the product of the eigenvalues, and at least one eigenvalue is $0$.",
+			"concept_md": "Rank and determinant",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Use the rank-one determinant formula on a small case.",
+			"prompt_md": "If $A$ is a $2\\times2$ rank-one matrix with $\\operatorname{tr}(A)=3$, what is $\\det(A+I)$?",
+			"clue_md": "For rank-one $A$, the eigenvalues are $0$ and $\\operatorname{tr}(A)$. Add $1$ to each eigenvalue.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$3$",
+					"feedback": {
+						"error_class": "trace-only",
+						"validation": "You are using the trace as the whole determinant.",
+						"refinement": "The zero eigenvalue becomes $1$ after adding the identity.",
+						"guiding_question": "What are the eigenvalues of $A+I$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$4$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — $1+\\operatorname{tr}(A)=4$.",
+						"refinement": null,
+						"guiding_question": "What happens for a $3\\times3$ rank-one matrix?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$1$",
+					"feedback": {
+						"error_class": "identity-only",
+						"validation": "You are treating the matrix as if it were zero.",
+						"refinement": "The nonzero eigenvalue contributes the trace to the shifted determinant.",
+						"guiding_question": "Which eigenvalue survives in the trace?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$0$",
+					"feedback": {
+						"error_class": "determinant-zero",
+						"validation": "You are using the determinant of $A$, not of $A+I$.",
+						"refinement": "Adding the identity removes the zero eigenvalue obstruction.",
+						"guiding_question": "Is $A+I$ singular?"
+					}
+				}
+			],
+			"support_md": "$\\det(A+I)=\\prod(\\lambda_i+1)=1\\cdot(1+\\operatorname{tr}A)$.",
+			"concept_md": "Determinant shift",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Move the same formula to dimension three.",
+			"prompt_md": "If $A$ is a $3\\times3$ rank-one matrix with $\\operatorname{tr}(A)=5$, what is $\\det(A+I)$?",
+			"clue_md": "The eigenvalues of $A$ are $0,0,5$. Add $1$ to each and multiply.",
+			"answer": {
+				"type": "number",
+				"value": 6,
+				"accept": [
+					"6",
+					"six"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the determinant is $1+\\operatorname{tr}(A)=6$.",
+					"refinement": null,
+					"guiding_question": "What is the formula for general $n$?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-dimension",
+					"validation": "You are counting the zero eigenvalues correctly but shifting them.",
+					"refinement": "Each zero eigenvalue contributes a factor of $1$ after adding the identity.",
+					"guiding_question": "What are the eigenvalues of $A+I$?"
+				}
+			},
+			"support_md": "The shifted eigenvalues are $1,1,6$, so the determinant is $6$.",
+			"concept_md": "Rank-one determinants",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $A$ be the $n\\times n$ matrix whose entry in the $i$-th row and $j$-th column is $1/\\max(i,j)$. Find $\\det A$.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "Row and column elimination gives the recurrence\n$$\\det A_n=\\frac{\\det A_{n-1}}{n^2},$$\nwith $\\det A_1=1$. Hence $\\det A_n=1/(n!)^2$.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "1/(n!)^2",
+				"accept": [
+					"1/(n!)^2",
+					"1/(n!²)",
+					"(1/n!)^2"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2024-20",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Symmetric Form Test",
+			"explanation_md": "An inner product is positive definite, so its matrix is invertible; hence (a) is false. For (b), $A=\\operatorname{diag}(1,-1)$ is symmetric and invertible, but $v^TAv$ is not positive definite.",
+			"source_md": "2024 written-test archive, Q24",
+			"id": "nbhm-2024-q24-symmetric-bilinear-forms-b",
+			"prompt_md": "Consider the relation between inner products on $\\mathbb R^n$, $n\\ge2$, and real symmetric matrices. Then:\n(a) There exists a symmetric non-invertible $n\\times n$ matrix $A$ such that $v^TAw$ is an inner product.\n(b) There exists a symmetric invertible $n\\times n$ matrix $A$ such that $v^TAw$ is not an inner product.\n\nAssertion (b): A symmetric invertible $A$ can fail to define an inner product.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The Random Kernel Probability",
+			"explanation_md": "Take $D=\\operatorname{diag}(0,0,1)$. Then $DX=0$ exactly when the third coordinate of $X$ is $0$, which has probability $1/2$; larger probabilities would require a kernel containing at least three of the eight points. The supremum is therefore $1/2$, and this $D$ attains it, so (a) is true and (b) is false.",
+			"source_md": "2024 written-test archive, Q36",
+			"id": "nbhm-2024-q36-random-vector-kernel-a",
+			"prompt_md": "Let $X$ be a random vector chosen uniformly from $\\{0,1\\}^3$. Let $D\\in\\mathbb R^{3\\times3}$ be a non-zero matrix, and let $P(A)$ denote the probability of an event $A$. Then:\n(a) The supremum of $P(DX=0)$ as $D$ varies is $1/2$.\n(b) The supremum of $P(DX=0)$ is not attained for any non-zero matrix $D$.\n\nAssertion (a): The supremum of $P(DX=0)$ is $1/2$.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The dimension of P4",
+			"explanation_md": "The monomials $1,x,x^2,x^3,x^4$ form a basis, so the dimension is $5$.",
+			"source_md": "Practice bank drill",
+			"id": "linear-bank-p4-dimension",
+			"prompt_md": "What is the dimension of the real vector space of polynomials of degree at most $4$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 5,
+				"accept": [
+					"5",
+					"five"
+				]
+			}
+		},
+		{
+			"concept_md": "The Negative Basis Count",
+			"explanation_md": "Every $n$-element subset is a basis. If $n$ of the vectors were dependent, split a nontrivial relation into its positive and negative coefficient parts. The two resulting vectors have equal value, but their inner product is both non-negative and a sum of strictly negative terms, a contradiction. There are $n+1$ such subsets.",
+			"source_md": "2024 written-test archive, Q14",
+			"id": "nbhm-2024-q14-negative-inner-product-bases",
+			"prompt_md": "Let $A=\\{e_1,e_2,\\dots,e_{n+1}\\}$ be a collection of $n+1$ vectors in $\\mathbb R^n$ satisfying $\\langle e_i,e_j\\rangle<0$ for $i\\ne j$, where $\\langle\\cdot,\\cdot\\rangle$ is some inner product. How many subsets of $A$ form a basis of $\\mathbb R^n$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "n+1",
+				"accept": [
+					"n+1",
+					"n + 1"
+				]
+			}
+		},
+		{
+			"concept_md": "The Vanishing Invariant Trace",
+			"explanation_md": "Over $\\mathbb R$, a $90^\\circ$ rotation has trace $0$ and only the invariant subspaces $\\{0\\}$ and $V$, but it is not nilpotent. Over $\\mathbb C$, apply the condition to each generalized eigenspace: its trace is the eigenvalue times its dimension, so every eigenvalue is $0$, and $T$ is nilpotent.",
+			"source_md": "2024 written-test archive, Q23",
+			"id": "nbhm-2024-q23-trace-on-invariant-subspaces-b",
+			"prompt_md": "Let $V$ be a finite-dimensional vector space over a field $F$, and let $T:V\\to V$ be linear. Then:\n(a) If $F=\\mathbb R$ and $\\operatorname{Trace}(T|_W)=0$ for every $T$-invariant subspace $W\\subseteq V$, then $T$ is nilpotent.\n(b) If $F=\\mathbb C$ and $\\operatorname{Trace}(T|_W)=0$ for every $T$-invariant subspace $W\\subseteq V$, then $T$ is nilpotent.\n\nAssertion (b): Over $\\mathbb C$, the vanishing trace condition forces nilpotence.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The Negative Gram Graph",
+			"explanation_md": "The Gram matrix has $1$ on the diagonal, $-1$ on the non-orthogonal off-diagonal pairs, and $0$ elsewhere. If $A$ is linearly independent this matrix is positive definite. A Gram-matrix argument shows that $r=n$ would force a nontrivial kernel, so $r\\ne n$; the other three bounds can fail for suitable examples.",
+			"source_md": "2024 written-test archive, Q8",
+			"id": "nbhm-2024-q08-negative-inner-products",
+			"prompt_md": "Let $E$ be an $n$-dimensional real inner-product space. Let $A=\\{v_1,\\dots,v_m\\}\\subseteq E$ be a set of unit vectors such that $\\langle v_i,v_j\\rangle=-1$ whenever $v_i$ and $v_j$ are not orthogonal. Let $r$ be the number of pairs $(i,j)$ with $i\\ne j$ and $\\langle v_i,v_j\\rangle\\ne0$. Which statements are true?\n(a) $r$ can equal $n$ even if $A$ is linearly independent.\n(b) $r$ must be at most $n$.\n(c) $r$ must be at most $n/2$.\n(d) $r\\ne n$ if $A$ is linearly independent.",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$r$ can equal $n$ even if $A$ is linearly independent."
+				},
+				{
+					"id": "b",
+					"text_md": "$r$ must be at most $n$."
+				},
+				{
+					"id": "c",
+					"text_md": "$r$ must be at most $n/2$."
+				},
+				{
+					"id": "d",
+					"text_md": "$r\\ne n$ if $A$ is linearly independent."
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"d"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "rank-and-determinant",
+			"label_md": "Eigenvalues, trace, and determinants",
+			"why_md": "Rank-one matrices have almost all eigenvalues zero. The trace supplies the only nonzero eigenvalue.",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5",
+			"guidance": {
+				"nudge_md": "Write the eigenvalues of a rank-one matrix and then shift them by $1$.",
+				"structure_md": "The determinant is the product of eigenvalues. For rank-one $A$, the eigenvalues are $0$ (with multiplicity $n-1$) and $\\operatorname{tr}(A)$.",
+				"example_md": "For $n=2$ and $\\operatorname{tr}(A)=3$, the shifted eigenvalues are $1,4$."
+			},
+			"finish": {
+				"prompt_md": "For a rank-one $n\\times n$ matrix $A$, what is $\\det(A+I)$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "text",
+					"value": "1+tr(A)",
+					"accept": [
+						"1+tr(A)",
+						"tr(A)+1",
+						"1 + trace(A)",
+						"trace(A)+1"
+					]
+				},
+				"explanation_md": "The eigenvalues of $A+I$ are $1$ with multiplicity $n-1$ and $1+\\operatorname{tr}(A)$."
+			},
+			"question_ids": [
+				"nbhm-2024-q24-symmetric-bilinear-forms-b",
+				"nbhm-2024-q36-random-vector-kernel-a",
+				"linear-bank-p4-dimension"
+			]
+		},
+		{
+			"id": "minimal-polynomials",
+			"label_md": "Polynomial and abstract vector spaces",
+			"why_md": "An identity in the upper-right corner can lengthen the largest Jordan block for each eigenvalue by one.",
+			"source_md": "Horn & Johnson, *Matrix Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Compare the largest Jordan block for $A$ with the corresponding block in the $2\\times2$ block matrix.",
+				"structure_md": "The minimal polynomial records the largest Jordan block size for each eigenvalue. The upper-right identity connects two copies.",
+				"example_md": "If $A$ has minimal polynomial $(x-\\lambda)^n$, the block matrix has minimal polynomial $(x-\\lambda)^{n+1}$."
+			},
+			"finish": {
+				"prompt_md": "How does the exponent of $(x-\\lambda_i)$ change when passing to $\\begin{pmatrix}A&I\\0&A\\end{pmatrix}$?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "It stays the same."
+					},
+					{
+						"id": "b",
+						"text_md": "It is multiplied by $2$."
+					},
+					{
+						"id": "c",
+						"text_md": "It increases by $1$."
+					},
+					{
+						"id": "d",
+						"text_md": "It becomes $1$."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The upper-right identity increases the largest Jordan block size by one."
+			},
+			"question_ids": [
+				"nbhm-2024-q14-negative-inner-product-bases",
+				"nbhm-2024-q23-trace-on-invariant-subspaces-b",
+				"nbhm-2024-q08-negative-inner-products"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "minimal-polynomials"
+	}
+}

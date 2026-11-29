@@ -1,0 +1,391 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2026-q20-cube-root-invariant-even",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2026,
+		"number": 20,
+		"topic": "real-analysis/functional-equations",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 24 January 2026, Part M, Section 1. Official paper: [comb26.pdf](https://www.imsc.res.in/~nbhm/qp/comb26.pdf) · Official key: [comb26key.pdf](https://www.imsc.res.in/~nbhm/qp/comb26key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "$f|_{[-1,0)\\cup(0,1]}$ is constant"
+	},
+	"card": {
+		"title": "The Cube-Root Invariance",
+		"blurb_md": "Iterating the real cube root sends every nonzero point to $1$.",
+		"icon": "∛x"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Separate the Cauchy condition from the existence of a limit in the space.",
+			"prompt_md": "What does it mean for a sequence to settle down in a metric space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "A sequence is Cauchy when its own terms become arbitrarily close. It converges when those terms approach a point that already belongs to the space. Completeness is the bridge between the two ideas."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the direction that always holds.",
+			"prompt_md": "If a sequence in a metric space converges, then it is Cauchy.",
+			"clue_md": "Use the triangle inequality with the limit. If the tail is close to the limit, two tail terms are close to each other.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — convergence forces the tails to become close to each other.",
+					"refinement": null,
+					"guiding_question": "Can you write the triangle inequality with the limit point?"
+				},
+				"incorrect": {
+					"error_class": "convergent-cauchy",
+					"validation": "You are comparing convergence with the Cauchy condition.",
+					"refinement": "A convergent sequence has a limit, and the triangle inequality makes its tails close.",
+					"guiding_question": "What happens to $d(x_n,x_m)$ when both terms are near the limit?"
+				}
+			},
+			"support_md": "$d(x_n,x_m)\\le d(x_n,x)+d(x,x_m)$; both terms on the right can be made small.",
+			"concept_md": "Convergent implies Cauchy",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the missing hypothesis that turns Cauchy into convergent.",
+			"prompt_md": "Which condition guarantees that every Cauchy sequence in a metric space converges?",
+			"clue_md": "A Cauchy sequence always has a candidate limit in the completion. The question is whether that limit already belongs to the space.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "The space is complete.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — completeness is exactly the property that every Cauchy sequence has a limit in the space.",
+						"refinement": null,
+						"guiding_question": "Which familiar spaces are complete?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "The sequence is bounded.",
+					"feedback": {
+						"error_class": "bounded-only",
+						"validation": "Boundedness controls size but not the Cauchy property.",
+						"refinement": "A bounded sequence can oscillate forever without becoming Cauchy.",
+						"guiding_question": "Can you build a bounded sequence whose terms stay a fixed distance apart?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "The sequence is monotone.",
+					"feedback": {
+						"error_class": "monotone-only",
+						"validation": "Monotonicity helps in ordered spaces but is not a metric-space hypothesis.",
+						"refinement": "A metric space need not have an order at all.",
+						"guiding_question": "Which property is stated purely in terms of the metric?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "The sequence has finite range.",
+					"feedback": {
+						"error_class": "finite-range",
+						"validation": "A finite-range sequence is eventually constant only after it settles.",
+						"refinement": "Finite range is much stronger than needed and does not describe the general Cauchy case.",
+						"guiding_question": "Does a Cauchy sequence have to repeat values?"
+					}
+				}
+			],
+			"support_md": "A metric space is complete when every Cauchy sequence converges in it.",
+			"concept_md": "Completeness",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small concrete limit keeps the definitions grounded.",
+			"prompt_md": "In $\\mathbb R$ with the usual metric, what is $\\displaystyle \\lim_{n\\to\\infty}\\frac1n$?",
+			"clue_md": "For every positive tolerance, choose $n$ larger than the reciprocal of that tolerance.",
+			"answer": {
+				"type": "number",
+				"value": 0,
+				"accept": [
+					"0",
+					"zero"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the reciprocal terms shrink toward zero.",
+					"refinement": null,
+					"guiding_question": "What happens if you replace $n$ by $n^2$?"
+				},
+				"incorrect": {
+					"error_class": "reciprocal-limit",
+					"validation": "You are locating the limit of the reciprocals.",
+					"refinement": "As $n$ grows, $1/n$ becomes smaller than any positive bound.",
+					"guiding_question": "For which $n$ is $1/n<0.01$?"
+				}
+			},
+			"support_md": "Given $\\varepsilon>0$, take $n>1/\\varepsilon$; then $|1/n-0|<\\varepsilon$.",
+			"concept_md": "Limits in the real line",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $f:[-1,1]\\to\\mathbb R$ be even and satisfy\n$$f(x)=f(\\sqrt[3]{x})\\qquad\\text{for all }x\\in[-1,1].$$\nAssume $f$ is continuous at $x=1$. What is the most specific conclusion possible about $f$?",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "For $0<x<1$, the iterates $x^{1/3^n}$ tend to $1$. Continuity at $1$ gives\n$$f(x)=f(x^{1/3^n})\\to f(1),$$\nso $f$ is constant on $(0,1]$. Since $f$ is even, it takes the same constant value on $[-1,0)$. The value at $0$ is not constrained.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "f is constant on [-1,0) union (0,1]",
+				"accept": [
+					"f is constant on [-1,0) union (0,1]",
+					"f is constant on [-1,0)∪(0,1]",
+					"f is constant away from 0"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2026-20",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Supremum of a Sequence",
+			"explanation_md": "Take $f_n(x)=x^n$ on $[0,1]$. Each $f_n$ is non-negative, continuous, and differentiable, but\n$$h(x)=\\begin{cases}0,&x<1,\\\\1,&x=1,\\end{cases}$$\nwhich is neither continuous nor differentiable at $1$. Both assertions fail.",
+			"source_md": "2026 written-test archive, Q22",
+			"id": "nbhm-2026-q22-supremum-of-functions-b",
+			"prompt_md": "Given functions $f_n:[0,1]\\to[-1,1]$, define\n$$h(x)=\\sup\\{f_1(x),f_2(x),f_3(x),\\dots\\}.$$\nThen:\n(a) If every $f_n$ is continuous, then $h$ is continuous.\n(b) If every $f_n$ is non-negative and differentiable, then $h$ is differentiable.\n\nAssertion (b): Non-negative differentiability of every $f_n$ forces differentiability of $h$.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			}
+		},
+		{
+			"concept_md": "The Comb and the New Metric",
+			"explanation_md": "On $[n,n+n^{-2}]$, the oscillation of $x^2$ is at most $(2n+n^{-2})n^{-2}\\to0$, and for small distances points cannot lie in different components, so (a) holds. For (b), take $D(x,y)=|x-y|+|x^2-y^2|$; it has the same Cauchy sequences because Cauchy sequences in $d$ are bounded, but the identity is not uniformly continuous since $D(n,n+1/n)\\to2$ while $d(n,n+1/n)\\to0$.",
+			"source_md": "2026 written-test archive, Q24",
+			"id": "nbhm-2026-q24-uniform-continuity-and-metrics-a",
+			"prompt_md": "Let $\\mathbb R$ have the usual metric $d$, and let $S=\\bigcup_{n\\ge1}[n,n+n^{-2}]$. Then:\n(a) The function $f:S\\to\\mathbb R$, $f(x)=x^2$, is uniformly continuous.\n(b) There is a metric $D$ on $\\mathbb R$ such that $(\\mathbb R,d)$ and $(\\mathbb R,D)$ have the same Cauchy sequences, and the identity map $(\\mathbb R,d)\\to(\\mathbb R,D)$ is continuous but not uniformly continuous.\n\nAssertion (a): $x^2$ is uniformly continuous on $S$.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The Equal-Value Chords",
+			"explanation_md": "Fix $n$ and set $g(x)=f(x+1/n)-f(x)$ for $0\\le x\\le1-1/n$. Then\n$$\\sum_{k=0}^{n-1}g(k/n)=f(1)-f(0)=0.$$\nIf all terms vanish, take $a_n=0$. Otherwise some terms have opposite signs, and the intermediate value theorem gives $g(x)=0$. Hence every positive integer $n$ belongs to $A$.",
+			"source_md": "2026 written-test archive, Q32",
+			"id": "nbhm-2026-q32-equal-value-chords",
+			"prompt_md": "Let $f:[0,1]\\to\\mathbb R$ be continuous with $f(0)=f(1)$. Let $A$ be the set of all positive integers $n$ for which there exist $a_n,b_n\\in[0,1]$ with $b_n-a_n=1/n$ and $f(b_n)=f(a_n)$. Describe $A$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "A is the set of all positive integers",
+				"accept": [
+					"A is the set of all positive integers",
+					"A = Z+",
+					"all positive integers",
+					"A=Z+"
+				]
+			}
+		},
+		{
+			"concept_md": "The Antiderivative Test",
+			"explanation_md": "The continuous function $|x|$ has an antiderivative. The step function in (b) violates the intermediate value property of derivatives. The function in (c) has the antiderivative $\\int_0^x\\sin(1/t)\\,dt$. In (d), a derivative equal to $0$ on a punctured neighbourhood but $1$ at the centre would violate the intermediate value property.",
+			"source_md": "2026 written-test archive, Q18",
+			"id": "nbhm-2026-q18-antiderivative-existence",
+			"prompt_md": "For which functions $f:(-1,1)\\to\\mathbb R$ does there exist a differentiable $F:(-1,1)\\to\\mathbb R$ with $F'(x)=f(x)$ for all $x$?\n(a) $f(x)=|x|$.\n(b) $f(x)=-1$ for $x<0$ and $f(x)=1$ for $x\\ge0$.\n(c) $f(x)=\\sin(1/x)$ for $x\\ne0$, and $f(0)=0$.\n(d) $f(x)=\\cos(1/x)$ for $x\\ne0$, and $f(0)=1$.",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$f(x)=|x|$"
+				},
+				{
+					"id": "b",
+					"text_md": "$f(x)=-1$ for $x<0$, $f(x)=1$ for $x\\ge0$"
+				},
+				{
+					"id": "c",
+					"text_md": "$f(x)=\\sin(1/x)$ for $x\\ne0$, $f(0)=0$"
+				},
+				{
+					"id": "d",
+					"text_md": "$f(x)=\\cos(1/x)$ for $x\\ne0$, $f(0)=1$"
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"a",
+					"c"
+				]
+			}
+		},
+		{
+			"concept_md": "The Squared-Velocity Equation",
+			"explanation_md": "With $v=x'$, the equation is $v'+v^2=0$, so $v=1/(t+C)$ and $x=\\ln(t+C)+D$. Different positive constants $C$ give solutions such as $\\ln(t+1)$ and $\\ln(t+2)$, which are not scalar multiples. Hence there are at least two independent solutions, and in fact infinitely many, so (a) is true and (b) is false.",
+			"source_md": "2026 written-test archive, Q21",
+			"id": "nbhm-2026-q21-nonlinear-second-order-b",
+			"prompt_md": "Consider the ODE\n$$x''+(x')^2=0\\qquad\\text{on }(0,\\infty).$$\nThen:\n(a) It has two linearly independent solutions on $(0,\\infty)$.\n(b) It has at most two linearly independent solutions on $(0,\\infty)$.\n\nAssertion (b): The equation has at most two linearly independent solutions.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			}
+		},
+		{
+			"concept_md": "The Cosine Difference Integral",
+			"explanation_md": "Near $0$, $\\cos(2x)-\\cos x=-\\tfrac32x^2+O(x^4)$, so the integrand behaves like $x^{2-a}$; this is integrable exactly when $a<3$. At infinity, $|\\cos(2x)-\\cos x|$ has a positive average, so the integral behaves like $\\int^\\infty x^{-a}\\,dx$, which converges exactly when $a>1$. Hence $1<a<3$.",
+			"source_md": "2026 written-test archive, Q33",
+			"id": "nbhm-2026-q33-cosine-difference-integral",
+			"prompt_md": "Find the set of all real numbers $a$ for which\n$$\\int_0^\\infty\\frac{|\\cos(2x)-\\cos x|}{x^a}\\,dx$$\nis finite.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "(1,3)",
+				"accept": [
+					"(1,3)",
+					"1 < a < 3",
+					"1<a<3"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "completeness-gap",
+			"label_md": "Real analysis: limits, continuity, and series",
+			"why_md": "These questions test whether a limiting process stays inside the space, or whether a series or integral has a finite limit.",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Decide whether the question is about a Cauchy tail, a series, an integral, or a limit of functions.",
+				"structure_md": "A Cauchy sequence converges in a complete space. Series and integrals need their own convergence tests, and a pointwise limit may leave the class of functions.",
+				"example_md": "The decimal truncations are Cauchy in $\\mathbb Q$ but have no limit there; the harmonic series diverges in $\\mathbb R$."
+			},
+			"finish": {
+				"prompt_md": "In a complete metric space, every Cauchy sequence does what?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "Converges to a point of the space."
+					},
+					{
+						"id": "b",
+						"text_md": "Is eventually constant."
+					},
+					{
+						"id": "c",
+						"text_md": "Has finite range."
+					},
+					{
+						"id": "d",
+						"text_md": "Leaves the space."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Completeness is defined by the convergence of every Cauchy sequence."
+			},
+			"question_ids": [
+				"nbhm-2026-q22-supremum-of-functions-b",
+				"nbhm-2026-q24-uniform-continuity-and-metrics-a",
+				"nbhm-2026-q32-equal-value-chords"
+			]
+		},
+		{
+			"id": "limits-under-integrals",
+			"label_md": "Calculus, sequences, and ODEs",
+			"why_md": "These questions turn on a local computation: a derivative at a seam, a recurrence root, or a solution curve.",
+			"source_md": "Stein & Shakarchi, *Real Analysis*, Ch. 2; Boyce & DiPrima, *Elementary Differential Equations*, Ch. 2",
+			"guidance": {
+				"nudge_md": "Track the local behaviour: match derivatives at a seam, solve the characteristic equation, or use uniqueness for the ODE.",
+				"structure_md": "Differentiability is a local matching condition; linear recurrences are solved by characteristic roots; ODE uniqueness is a local Lipschitz condition.",
+				"example_md": "The recurrence $a_{n+2}=5a_{n+1}-4a_n$ has characteristic roots $1$ and $4$."
+			},
+			"finish": {
+				"prompt_md": "What is $\\displaystyle \\lim_{n\\to\\infty}\\int_0^1 n x^n\\,dx$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "$\\int_0^1 n x^n\\,dx=n/(n+1)\\to1$."
+			},
+			"question_ids": [
+				"nbhm-2026-q18-antiderivative-existence",
+				"nbhm-2026-q21-nonlinear-second-order-b",
+				"nbhm-2026-q33-cosine-difference-integral"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "limits-under-integrals"
+	}
+}

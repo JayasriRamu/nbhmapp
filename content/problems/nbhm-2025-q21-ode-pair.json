@@ -1,0 +1,419 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2025-q21-ode-pair",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2025,
+		"number": 21,
+		"topic": "differential-equations/existence-uniqueness",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 25 January 2025, Part M, Section 2. Official paper: [comb25.pdf](https://www.imsc.res.in/~nbhm/qp/comb25.pdf) · Official key: [comb25key.pdf](https://www.imsc.res.in/~nbhm/qp/comb25key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "true_false",
+		"part": "Part M",
+		"section": "Section 2",
+		"official_answer_md": "(a) True; (b) True",
+		"answer_variants": [
+			"True, True",
+			"T, T",
+			"(a) T; (b) T"
+		]
+	},
+	"card": {
+		"title": "The Vanishing Solution",
+		"blurb_md": "A differential equation can lose uniqueness where its right-hand side stops being Lipschitz. Read each assertion on its own.",
+		"icon": "∂"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "The first job is to separate the two assertions.",
+			"prompt_md": "When a differential equation has a repeated or zero solution, what usually fails?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the uniqueness picture",
+					"payload": {
+						"type": "visual",
+						"content_md": "Picard–Lindelöf gives a unique local solution when the right-hand side is continuous and locally Lipschitz in the state variable. At $x=0$, the equation $x'=\\sin^2(t)x^3$ loses that Lipschitz control."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the pair",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Before the pair, check the trivial solution.",
+			"prompt_md": "The zero function is a solution of $x' = \\sin^2(t)x^3$ with $x(0)=0$.",
+			"clue_md": "Write down $x(t)=0$ and test it directly: differentiate it, substitute into the equation, and check the initial condition. The question is whether this particular function satisfies the ODE, not whether the ODE has other solutions.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — substituting $x=0$ gives $0=0$ for every $t$.",
+					"refinement": null,
+					"guiding_question": "What other solutions can start at $x(0)=0$?"
+				},
+				"incorrect": {
+					"error_class": "zero-solution-miss",
+					"validation": "You are checking whether the zero function satisfies both the equation and the initial condition.",
+					"refinement": "The derivative of $0$ is $0$, and the right-hand side is also $0$.",
+					"guiding_question": "Substitute $x(t)=0$ into both sides."
+				}
+			},
+			"support_md": "The zero function has derivative $0$ and right-hand side $\\sin^2(t)\\cdot 0^3=0$.",
+			"concept_md": "Solutions of an ODE",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §1.2"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the condition that buys uniqueness.",
+			"prompt_md": "In Picard–Lindelöf, which extra condition on $f(t,x)$ gives local uniqueness for $x'=f(t,x)$?",
+			"clue_md": "Picard\\u2013Lindel\\u00F6f needs a condition that controls how fast $f(t,x)$ can change as $x$ changes. Continuity in $t$ alone does not prevent two nearby solutions from separating; look for the condition on the $x$-dependence.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$f$ is continuous in $t$.",
+					"feedback": {
+						"error_class": "continuity-only",
+						"validation": "Continuity gives existence, but not by itself uniqueness.",
+						"refinement": "Peano's theorem gives existence from continuity alone.",
+						"guiding_question": "What extra control do you need in the $x$ variable?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$f$ is locally Lipschitz in $x$.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — a local Lipschitz condition in the state variable is the key hypothesis.",
+						"refinement": null,
+						"guiding_question": "Which term in $\\sin^2(t)x^3$ fails that condition at $x=0$?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$f$ is bounded.",
+					"feedback": {
+						"error_class": "bounded-vs-lipschitz",
+						"validation": "Boundedness can help on a compact box, but it is not the hypothesis you want.",
+						"refinement": "A bounded function can still fail to be Lipschitz.",
+						"guiding_question": "What does Lipschitz control measure?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$f$ is differentiable in $t$.",
+					"feedback": {
+						"error_class": "time-vs-state",
+						"validation": "You are looking at the time variable, while uniqueness is about the state variable.",
+						"refinement": "The singularity here is at $x=0$, not at a time.",
+						"guiding_question": "Which variable appears with the cubic power?"
+					}
+				}
+			],
+			"support_md": "A continuously differentiable right-hand side is locally Lipschitz, but continuity alone is not enough near $x=0$.",
+			"concept_md": "Picard–Lindelöf uniqueness",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §2.8"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small separable equation gives a concrete solution.",
+			"prompt_md": "Solve $x'=x^2$ with $x(0)=1$. What is $x(1/2)$?",
+			"clue_md": "Separate the variables: rewrite the equation as $\\frac{dx}{x^2}=dt$ and integrate. Use $x(0)=1$ to find the constant, then evaluate at $t=1/2$.",
+			"answer": {
+				"type": "number",
+				"value": 2
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the solution is $x(t)=1/(1-t)$, so $x(1/2)=2$.",
+					"refinement": null,
+					"guiding_question": "What happens to this solution as $t\\to 1$?"
+				},
+				"incorrect": {
+					"error_class": "separable-integration",
+					"validation": "You are separating the variables; the constant of integration is the next step.",
+					"refinement": "$\\int x^{-2}\\,dx = -x^{-1}$, and the initial condition fixes the constant.",
+					"guiding_question": "Can you solve for $x$ after integrating both sides?"
+				}
+			},
+			"support_md": "Separating gives $-1/x = t + C$. The initial condition gives $C=-1$, so $x=1/(1-t)$.",
+			"concept_md": "Separable equations",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §2.2"
+		},
+		{
+			"level": 4,
+			"kind": "true_false_pair",
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now mark each assertion from the paper.",
+			"prompt_md": "Let $x$ be a non-zero solution of $x' = \\sin^2(t)x^3$ with initial condition $x(0)=x_0$. Decide each assertion.",
+			"clue_md": "For (a), ask whether the zero solution and a nonzero solution can leave the same initial value $x_0=0$. For (b), separate variables and track where a nonzero solution is allowed to meet $x=0$; remember that $\\sin^2 t$ vanishes at multiples of $\\pi$.",
+			"assertions": [
+				{
+					"id": "a",
+					"text_md": "For $x_0=0$, there are infinitely many solutions in any neighbourhood of $t=0$."
+				},
+				{
+					"id": "b",
+					"text_md": "Any nonzero solution can vanish at most once in $[0,\\infty)$."
+				}
+			],
+			"answer": {
+				"type": "boolean_pair",
+				"value": [
+					true,
+					true
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Both assertions are true. You separated the local existence question from the vanishing question.",
+					"refinement": null,
+					"guiding_question": "Where does the equation lose Lipschitz control?"
+				},
+				"incorrect": {
+					"error_class": "ode-pair-miss",
+					"validation": "You marked at least one assertion; compare your reading of the two verbs: existence and vanishing.",
+					"refinement": "$x=0$ is a solution, and the equation has a repeated root structure at $x=0$.",
+					"guiding_question": "Which assertion is about local multiplicity, and which is about zeros on a half-line?",
+					"angle_id": "zero-solution"
+				}
+			},
+			"support_md": "The zero solution gives one solution; the non-Lipschitz point $x=0$ allows more than one local solution. For a nonzero solution, the separable form controls each zero crossing.",
+			"reveal_md": "Both assertions are true. The equation is not Lipschitz at $x=0$, so the initial value $x_0=0$ does not force a unique local solution; in any neighbourhood of $t=0$ there are infinitely many solutions. For a nonzero solution, the separable structure prevents more than one zero in $[0,\\infty)$.",
+			"portfolio_prompt_md": "Which hypothesis would you check first if you wanted to rule out the non-unique behaviour?"
+		}
+	],
+	"related_questions": [
+		{
+			"id": "ode-bank-zero-solution",
+			"kind": "true_false",
+			"concept_md": "Solutions of an ODE",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §1.2",
+			"prompt_md": "The zero function is a solution of $x'=\\sin^2(t)x^3$ with $x(0)=0$.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"explanation_md": "Substituting $x=0$ makes both sides zero, and the initial condition is satisfied."
+		},
+		{
+			"id": "ode-bank-half-value",
+			"kind": "short_answer",
+			"concept_md": "Separable equations",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §2.2",
+			"prompt_md": "Solve $x'=x^2$ with $x(0)=1$. What is $x(1/2)$?",
+			"answer": {
+				"type": "number",
+				"value": 2
+			},
+			"explanation_md": "The solution is $x(t)=1/(1-t)$, so $x(1/2)=2$."
+		},
+		{
+			"id": "ode-bank-lipschitz",
+			"kind": "mcq",
+			"concept_md": "Picard–Lindelöf uniqueness",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §2.8",
+			"prompt_md": "Which condition gives local uniqueness in Picard–Lindelöf?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "Continuity in $t$"
+				},
+				{
+					"id": "b",
+					"text_md": "Local Lipschitz continuity in $x$"
+				},
+				{
+					"id": "c",
+					"text_md": "Boundedness"
+				},
+				{
+					"id": "d",
+					"text_md": "Differentiability in $t$"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "A local Lipschitz condition in the state variable is the hypothesis that controls nearby solutions."
+		},
+		{
+			"id": "ode-bank-parabola",
+			"kind": "short_answer",
+			"concept_md": "Direct integration",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §2.1",
+			"prompt_md": "Solve $x'=2t$ with $x(0)=0$. What is $x(1)$?",
+			"answer": {
+				"type": "number",
+				"value": 1
+			},
+			"explanation_md": "Integrating gives $x(t)=t^2+C$. The initial condition gives $C=0$, so $x(1)=1$."
+		},
+		{
+			"id": "ode-bank-continuity",
+			"kind": "true_false",
+			"concept_md": "Picard–Lindelöf uniqueness",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §2.8",
+			"prompt_md": "Continuity of $f(t,x)$ alone guarantees uniqueness for $x'=f(t,x)$.",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			},
+			"explanation_md": "Continuity gives existence by Peano's theorem, but uniqueness needs a Lipschitz-type condition."
+		},
+		{
+			"id": "ode-bank-zero-condition",
+			"kind": "mcq",
+			"concept_md": "The zero solution",
+			"source_md": "Boyce & DiPrima, Elementary Differential Equations, §1.2",
+			"prompt_md": "Which initial condition makes the zero function a solution of $x'=\\sin^2(t)x^3$?",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$x(0)=1$"
+				},
+				{
+					"id": "b",
+					"text_md": "$x(0)=0$"
+				},
+				{
+					"id": "c",
+					"text_md": "$x(0)=-1$"
+				},
+				{
+					"id": "d",
+					"text_md": "No initial condition"
+				}
+			],
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"explanation_md": "The zero function has $x(0)=0$ and satisfies the equation at every time."
+		}
+	],
+	"angles": [
+		{
+			"id": "lipschitz-uniqueness",
+			"label_md": "Local uniqueness and the Lipschitz test",
+			"why_md": "The equation loses Lipschitz control at $x=0$. That is the source of the non-unique local behaviour in the first assertion.",
+			"source_md": "Boyce & DiPrima, *Elementary Differential Equations*, §2.8",
+			"guidance": {
+				"nudge_md": "Look at $f(t,x)=\\sin^2(t)x^3$ near $x=0$. What happens to its $x$-derivative there?",
+				"structure_md": "Picard–Lindelöf needs a Lipschitz condition in $x$. Continuity of $f$ alone is not enough.",
+				"example_md": "For $x'=\\sqrt{|x|}$, the right-hand side is continuous but not Lipschitz at $0$, and uniqueness fails there too."
+			},
+			"finish": {
+				"prompt_md": "Which hypothesis gives local uniqueness in Picard–Lindelöf?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "Continuity of $f(t,x)$"
+					},
+					{
+						"id": "b",
+						"text_md": "A Lipschitz condition in $x$"
+					},
+					{
+						"id": "c",
+						"text_md": "Boundedness of $f(t,x)$"
+					},
+					{
+						"id": "d",
+						"text_md": "Differentiability in $t$"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "b"
+				},
+				"explanation_md": "The Picard–Lindelöf theorem uses continuity of $f$ and a Lipschitz condition in the state variable $x$."
+			},
+			"question_ids": [
+				"ode-bank-lipschitz",
+				"ode-bank-continuity",
+				"ode-bank-half-value"
+			]
+		},
+		{
+			"id": "zero-solution",
+			"label_md": "The zero solution and repeated zeros",
+			"why_md": "The second assertion is about zeros of a nonzero solution. The zero function is a separate solution, and the separable form controls how often a nonzero solution can touch zero.",
+			"source_md": "Boyce & DiPrima, *Elementary Differential Equations*, §2.2",
+			"guidance": {
+				"nudge_md": "Check $x(t)=0$ in the equation. Do both sides vanish?",
+				"structure_md": "For a nonzero solution, separate variables. The resulting integral cannot allow two zeros on a half-line.",
+				"example_md": "The initial condition $x(0)=0$ gives the zero solution. A nonzero initial value stays nonzero after the first zero crossing."
+			},
+			"finish": {
+				"prompt_md": "Which initial condition makes $x(t)=0$ a solution of $x'=\\sin^2(t)x^3$?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "$x_0=1$"
+					},
+					{
+						"id": "b",
+						"text_md": "$x_0=0$"
+					},
+					{
+						"id": "c",
+						"text_md": "$x_0=-1$"
+					},
+					{
+						"id": "d",
+						"text_md": "None of these"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "b"
+				},
+				"explanation_md": "The zero function satisfies the equation and the initial condition exactly when $x_0=0$."
+			},
+			"question_ids": [
+				"ode-bank-zero-solution",
+				"ode-bank-zero-condition",
+				"ode-bank-parabola"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "lipschitz-uniqueness"
+	}
+}

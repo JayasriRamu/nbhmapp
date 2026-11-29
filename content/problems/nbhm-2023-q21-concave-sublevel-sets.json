@@ -1,0 +1,395 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2023-q21-concave-sublevel-sets",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2023,
+		"number": 21,
+		"topic": "real-analysis/convexity",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 29 April 2023, Part M, Section 2. Official paper: [comb23.pdf](https://www.imsc.res.in/~nbhm/qp/comb23.pdf) · Official key: [comb23key.pdf](https://www.imsc.res.in/~nbhm/qp/comb23key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "true_false",
+		"part": "Part M",
+		"section": "Section 2",
+		"official_answer_md": "(a) True; (b) False",
+		"answer_variants": [
+			"True, False",
+			"T, F"
+		]
+	},
+	"card": {
+		"title": "The Concave Level Sets",
+		"blurb_md": "Concavity gives upper semicontinuity, which closes sublevel sets. It does not give lower semicontinuity.",
+		"icon": "⌣"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Separate the Cauchy condition from the existence of a limit in the space.",
+			"prompt_md": "What does it mean for a sequence to settle down in a metric space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "A sequence is Cauchy when its own terms become arbitrarily close. It converges when those terms approach a point that already belongs to the space. Completeness is the bridge between the two ideas."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the direction that always holds.",
+			"prompt_md": "If a sequence in a metric space converges, then it is Cauchy.",
+			"clue_md": "Use the triangle inequality with the limit. If the tail is close to the limit, two tail terms are close to each other.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — convergence forces the tails to become close to each other.",
+					"refinement": null,
+					"guiding_question": "Can you write the triangle inequality with the limit point?"
+				},
+				"incorrect": {
+					"error_class": "convergent-cauchy",
+					"validation": "You are comparing convergence with the Cauchy condition.",
+					"refinement": "A convergent sequence has a limit, and the triangle inequality makes its tails close.",
+					"guiding_question": "What happens to $d(x_n,x_m)$ when both terms are near the limit?"
+				}
+			},
+			"support_md": "$d(x_n,x_m)\\le d(x_n,x)+d(x,x_m)$; both terms on the right can be made small.",
+			"concept_md": "Convergent implies Cauchy",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the missing hypothesis that turns Cauchy into convergent.",
+			"prompt_md": "Which condition guarantees that every Cauchy sequence in a metric space converges?",
+			"clue_md": "A Cauchy sequence always has a candidate limit in the completion. The question is whether that limit already belongs to the space.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "The space is complete.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — completeness is exactly the property that every Cauchy sequence has a limit in the space.",
+						"refinement": null,
+						"guiding_question": "Which familiar spaces are complete?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "The sequence is bounded.",
+					"feedback": {
+						"error_class": "bounded-only",
+						"validation": "Boundedness controls size but not the Cauchy property.",
+						"refinement": "A bounded sequence can oscillate forever without becoming Cauchy.",
+						"guiding_question": "Can you build a bounded sequence whose terms stay a fixed distance apart?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "The sequence is monotone.",
+					"feedback": {
+						"error_class": "monotone-only",
+						"validation": "Monotonicity helps in ordered spaces but is not a metric-space hypothesis.",
+						"refinement": "A metric space need not have an order at all.",
+						"guiding_question": "Which property is stated purely in terms of the metric?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "The sequence has finite range.",
+					"feedback": {
+						"error_class": "finite-range",
+						"validation": "A finite-range sequence is eventually constant only after it settles.",
+						"refinement": "Finite range is much stronger than needed and does not describe the general Cauchy case.",
+						"guiding_question": "Does a Cauchy sequence have to repeat values?"
+					}
+				}
+			],
+			"support_md": "A metric space is complete when every Cauchy sequence converges in it.",
+			"concept_md": "Completeness",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small concrete limit keeps the definitions grounded.",
+			"prompt_md": "In $\\mathbb R$ with the usual metric, what is $\\displaystyle \\lim_{n\\to\\infty}\\frac1n$?",
+			"clue_md": "For every positive tolerance, choose $n$ larger than the reciprocal of that tolerance.",
+			"answer": {
+				"type": "number",
+				"value": 0,
+				"accept": [
+					"0",
+					"zero"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the reciprocal terms shrink toward zero.",
+					"refinement": null,
+					"guiding_question": "What happens if you replace $n$ by $n^2$?"
+				},
+				"incorrect": {
+					"error_class": "reciprocal-limit",
+					"validation": "You are locating the limit of the reciprocals.",
+					"refinement": "As $n$ grows, $1/n$ becomes smaller than any positive bound.",
+					"guiding_question": "For which $n$ is $1/n<0.01$?"
+				}
+			},
+			"support_md": "Given $\\varepsilon>0$, take $n>1/\\varepsilon$; then $|1/n-0|<\\varepsilon$.",
+			"concept_md": "Limits in the real line",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $f$ be a real-valued function on $[0,1]$ such that\n$$f(\\lambda x+(1-\\lambda)y)\\ge\\lambda f(x)+(1-\\lambda)f(y)$$\nfor all $x,y,\\lambda\\in[0,1]$. Then:\n(a) The set $\\{u\\in[0,1]:f(u)\\le\\alpha\\}$ is closed for every real $\\alpha$.\n(b) The set $\\{u\\in[0,1]:f(u)\\ge\\alpha\\}$ is closed for every real $\\alpha$.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "A concave function on $[0,1]$ is upper semicontinuous, so its sublevel sets $\\{f\\le\\alpha\\}$ are closed; hence (a) is true. It need not be lower semicontinuous at an endpoint. For example, $f(0)=0$ and $f(x)=1$ for $0<x\\le1$ is concave, but $\\{f\\ge1\\}=(0,1]$ is not closed, so (b) is false.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "true_false_pair",
+			"assertions": [
+				{
+					"id": "a",
+					"text_md": "$\\{u\\in[0,1]:f(u)\\le\\alpha\\}$ is closed for every real $\\alpha$."
+				},
+				{
+					"id": "b",
+					"text_md": "$\\{u\\in[0,1]:f(u)\\ge\\alpha\\}$ is closed for every real $\\alpha$."
+				}
+			],
+			"answer": {
+				"type": "boolean_pair",
+				"value": [
+					true,
+					false
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "The official key agrees with your pair of truth values.",
+					"refinement": null,
+					"guiding_question": "Which assertion depended on a different hypothesis from the other?"
+				},
+				"incorrect": {
+					"error_class": "archive-pair-2023-21",
+					"validation": "At least one truth value does not match the official key.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which assertion is local, and which is global?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Vanishing Tail",
+			"explanation_md": "If a uniformly continuous integrable function did not tend to $0$, it would repeatedly create fixed-height bumps over intervals whose total length is infinite, making the integral diverge. Hence its limit exists and equals $0$, so (a) is true. A merely continuous integrable function can have increasingly steep narrow spikes, so it need not be uniformly continuous; thus (b) is false.",
+			"source_md": "2023 written-test archive, Q24",
+			"id": "nbhm-2023-q24-integrable-uniform-continuity-a",
+			"prompt_md": "Let $f:[0,\\infty)\\to\\mathbb R$ be continuous and such that\n$$\\int_0^\\infty f(x)\\,dx<\\infty.$$\nThen:\n(a) If $f$ is uniformly continuous, then $\\lim_{t\\to\\infty}f(t)$ exists.\n(b) The function $f$ is uniformly continuous.\n\nAssertion (a): If $f$ is uniformly continuous, then $\\lim_{t\\to\\infty}f(t)$ exists.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "The Bounded ODE Window",
+			"explanation_md": "Since $\\cosh y>0$, the sign of $y'$ is the sign of $1-y^2$. For $y>1$ the solution decreases toward $1$; for $-1<y<1$ it increases toward $1$; and $y=\\pm1$ are constant solutions. For $y_0<-1$, the derivative is negative and the solution decreases without bound. Hence a bounded solution exists exactly when $y_0\\ge-1$.",
+			"source_md": "2023 written-test archive, Q30",
+			"id": "nbhm-2023-q30-bounded-ode-initial-values",
+			"prompt_md": "Find the set of real values of $y_0$ such that there exists a bounded function $y(t):[0,\\infty)\\to\\mathbb R$ solving\n$$y'(t)=(1-y^2(t))\\cosh y(t)\\quad(t>0),\\qquad y(0)=y_0.$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "[-1,\\infty)",
+				"accept": [
+					"[-1,∞)",
+					"y0 >= -1",
+					"[-1, infinity)",
+					"y_0 \\ge -1"
+				]
+			}
+		},
+		{
+			"concept_md": "The Folded Wave",
+			"explanation_md": "By d'Alembert's formula with the odd $2\\pi$-periodic extension $F$ of $\\sin^{10}x$,\n$$u(x,t)=\\frac12\\bigl(F(x+t)+F(x-t)\\bigr).$$\nAt $x=\\pi/2$ and $t=7\\pi/4$, the arguments are $9\\pi/4$ and $-5\\pi/4$, which reduce modulo $2\\pi$ to $\\pi/4$ and $3\\pi/4$. Since\n$$\\sin^{10}(\\pi/4)=\\sin^{10}(3\\pi/4)=\\left(\\frac1{\\sqrt2}\\right)^{10}=\\frac1{32},$$\nwe get $u(\\pi/2,7\\pi/4)=\\frac12(\\frac1{32}+\\frac1{32})=\\frac1{32}$.",
+			"source_md": "2023 written-test archive, Q35",
+			"id": "nbhm-2023-q35-wave-equation-value",
+			"prompt_md": "Find $u(\\pi/2,7\\pi/4)$, where $u$ solves\n$$u_{tt}(x,t)=u_{xx}(x,t)\\quad(0<x<\\pi,\\ t>0),$$\n$$u(x,0)=\\sin^{10}x,\\qquad u_t(x,0)=0\\quad(0<x<\\pi),$$\n$$u(0,t)=u(\\pi,t)=0\\quad(t>0).$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "1/32",
+				"accept": [
+					"1/32",
+					"0.03125",
+					"one thirty-second"
+				]
+			}
+		},
+		{
+			"concept_md": "The Floor Shift",
+			"explanation_md": "Since $x_n\\to x$, the integer $\\lfloor x_n\\rfloor$ is eventually equal to $\\lfloor x\\rfloor$ if $x$ is not an integer, and can take at most the two values $\\lfloor x\\rfloor-1,\\lfloor x\\rfloor$ if $x$ is an integer. Meanwhile $x_{2n}\\to x$, so the shifted sequence has at most two limit points. Both values can occur when $x$ is an integer.",
+			"source_md": "2023 written-test archive, Q5",
+			"id": "nbhm-2023-q05-floor-shift-limit-points",
+			"prompt_md": "A sequence $\\{x_n\\}$ of real numbers converges to a real number $x$: $\\lim_{n\\to\\infty}x_n=x$. What is the maximum possible number of limit points that the sequence $\\{x_{2n}+\\lfloor x_n\\rfloor\\}$ can have, where $\\lfloor y\\rfloor$ denotes the greatest integer less than or equal to $y$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 2,
+				"accept": [
+					"2",
+					"two"
+				]
+			}
+		},
+		{
+			"concept_md": "The Root-Sum Ratio",
+			"explanation_md": "Use the asymptotic sums\n$$\\sum_{k=1}^n k^{1/2}\\sim\\frac23 n^{3/2},\\qquad \\sum_{k=1}^n k^{1/3}\\sim\\frac34 n^{4/3},$$\nand\n$$\\sum_{k=1}^n k^{1/6}\\sim\\frac67 n^{7/6},\\qquad \\sum_{k=1}^n k^{2/3}\\sim\\frac35 n^{5/3}.$$\nBoth numerator and denominator grow like $n^{17/6}$, and the ratio of constants is\n$$\\frac{(2/3)(3/4)}{(6/7)(3/5)}=\\frac{35}{36}.$$",
+			"source_md": "2023 written-test archive, Q12",
+			"id": "nbhm-2023-q12-root-sum-ratio-limit",
+			"prompt_md": "Compute\n$$\\lim_{n\\to\\infty}\\frac{\\left(\\sqrt1+\\sqrt2+\\cdots+\\sqrt n\\right)\\left(\\sqrt[3]1+\\sqrt[3]2+\\cdots+\\sqrt[3]n\\right)}{\\left(\\sqrt[6]1+\\sqrt[6]2+\\cdots+\\sqrt[6]n\\right)\\left(\\sqrt[3]{1^2}+\\sqrt[3]{2^2}+\\cdots+\\sqrt[3]{n^2}\\right)}.$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "35/36",
+				"accept": [
+					"35/36",
+					"0.9722..."
+				]
+			}
+		},
+		{
+			"concept_md": "The Norm Conversion",
+			"explanation_md": "Each coordinate has absolute value at most $\\|x\\|_\\infty$, so $\\|x\\|_1\\le3\\|x\\|_\\infty$. Thus $\\lambda=1/3$ works. Taking $x=(1,1,1)$ gives $\\|x\\|_1=3$ and $\\|x\\|_\\infty=1$, so no larger $\\lambda$ can work.",
+			"source_md": "2023 written-test archive, Q18",
+			"id": "nbhm-2023-q18-l1-linf-inequality",
+			"prompt_md": "For $x=(x_1,x_2,x_3)\\in\\mathbb R^3$, let\n$$\\|x\\|_\\infty=\\max\\{|x_1|,|x_2|,|x_3|\\},\\qquad \\|x\\|_1=|x_1|+|x_2|+|x_3|.$$\nWhat is the largest positive $\\lambda$ such that\n$$\\lambda\\|x\\|_1\\le\\|x\\|_\\infty$$\nfor all $x\\in\\mathbb R^3$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "1/3",
+				"accept": [
+					"1/3",
+					"0.333...",
+					"one third"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "completeness-gap",
+			"label_md": "Real analysis: limits, continuity, and series",
+			"why_md": "These questions test whether a limiting process stays inside the space, or whether a series or integral has a finite limit.",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Decide whether the question is about a Cauchy tail, a series, an integral, or a limit of functions.",
+				"structure_md": "A Cauchy sequence converges in a complete space. Series and integrals need their own convergence tests, and a pointwise limit may leave the class of functions.",
+				"example_md": "The decimal truncations are Cauchy in $\\mathbb Q$ but have no limit there; the harmonic series diverges in $\\mathbb R$."
+			},
+			"finish": {
+				"prompt_md": "In a complete metric space, every Cauchy sequence does what?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "Converges to a point of the space."
+					},
+					{
+						"id": "b",
+						"text_md": "Is eventually constant."
+					},
+					{
+						"id": "c",
+						"text_md": "Has finite range."
+					},
+					{
+						"id": "d",
+						"text_md": "Leaves the space."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Completeness is defined by the convergence of every Cauchy sequence."
+			},
+			"question_ids": [
+				"nbhm-2023-q24-integrable-uniform-continuity-a",
+				"nbhm-2023-q30-bounded-ode-initial-values",
+				"nbhm-2023-q35-wave-equation-value"
+			]
+		},
+		{
+			"id": "limits-under-integrals",
+			"label_md": "Calculus, sequences, and ODEs",
+			"why_md": "These questions turn on a local computation: a derivative at a seam, a recurrence root, or a solution curve.",
+			"source_md": "Stein & Shakarchi, *Real Analysis*, Ch. 2; Boyce & DiPrima, *Elementary Differential Equations*, Ch. 2",
+			"guidance": {
+				"nudge_md": "Track the local behaviour: match derivatives at a seam, solve the characteristic equation, or use uniqueness for the ODE.",
+				"structure_md": "Differentiability is a local matching condition; linear recurrences are solved by characteristic roots; ODE uniqueness is a local Lipschitz condition.",
+				"example_md": "The recurrence $a_{n+2}=5a_{n+1}-4a_n$ has characteristic roots $1$ and $4$."
+			},
+			"finish": {
+				"prompt_md": "What is $\\displaystyle \\lim_{n\\to\\infty}\\int_0^1 n x^n\\,dx$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "$\\int_0^1 n x^n\\,dx=n/(n+1)\\to1$."
+			},
+			"question_ids": [
+				"nbhm-2023-q05-floor-shift-limit-points",
+				"nbhm-2023-q12-root-sum-ratio-limit",
+				"nbhm-2023-q18-l1-linf-inequality"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "completeness-gap"
+	}
+}

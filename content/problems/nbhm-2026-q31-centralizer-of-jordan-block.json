@@ -1,0 +1,385 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2026-q31-centralizer-of-jordan-block",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2026,
+		"number": 31,
+		"topic": "linear-algebra/centralizers",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 24 January 2026, Part D, Section 1. Official paper: [comb26.pdf](https://www.imsc.res.in/~nbhm/qp/comb26.pdf) · Official key: [comb26key.pdf](https://www.imsc.res.in/~nbhm/qp/comb26key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part D",
+		"section": "Section 1",
+		"official_answer_md": "$B=p(A)$ for some $p\\in\\mathbb C[x]$"
+	},
+	"card": {
+		"title": "The Centralizer of a Jordan Block",
+		"blurb_md": "A matrix whose minimal polynomial has degree $n$ is nonderogatory.",
+		"icon": "[A]"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Trace the image and the kernel before computing a determinant.",
+			"prompt_md": "How much of a matrix is controlled by its rank and its minimal polynomial?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Rank measures the size of the image. The minimal polynomial records the smallest polynomial relation a matrix satisfies. Both are invariant under a change of basis and give shortcuts to large computations."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the rank-one kernel.",
+			"prompt_md": "A rank-$1$ $n\\times n$ matrix has determinant $0$ for $n\\ge2$.",
+			"clue_md": "A rank-one matrix has a kernel of dimension $n-1$. A nonzero kernel means a zero eigenvalue.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the large kernel forces a zero eigenvalue.",
+					"refinement": null,
+					"guiding_question": "What is the dimension of the kernel of a rank-one matrix?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-determinant",
+					"validation": "You are connecting rank with the kernel.",
+					"refinement": "A rank-one $n\\times n$ matrix has $n-1$ independent kernel directions.",
+					"guiding_question": "Can a matrix with a nonzero kernel have nonzero determinant?"
+				}
+			},
+			"support_md": "The determinant is the product of the eigenvalues, and at least one eigenvalue is $0$.",
+			"concept_md": "Rank and determinant",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Use the rank-one determinant formula on a small case.",
+			"prompt_md": "If $A$ is a $2\\times2$ rank-one matrix with $\\operatorname{tr}(A)=3$, what is $\\det(A+I)$?",
+			"clue_md": "For rank-one $A$, the eigenvalues are $0$ and $\\operatorname{tr}(A)$. Add $1$ to each eigenvalue.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$3$",
+					"feedback": {
+						"error_class": "trace-only",
+						"validation": "You are using the trace as the whole determinant.",
+						"refinement": "The zero eigenvalue becomes $1$ after adding the identity.",
+						"guiding_question": "What are the eigenvalues of $A+I$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$4$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — $1+\\operatorname{tr}(A)=4$.",
+						"refinement": null,
+						"guiding_question": "What happens for a $3\\times3$ rank-one matrix?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$1$",
+					"feedback": {
+						"error_class": "identity-only",
+						"validation": "You are treating the matrix as if it were zero.",
+						"refinement": "The nonzero eigenvalue contributes the trace to the shifted determinant.",
+						"guiding_question": "Which eigenvalue survives in the trace?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$0$",
+					"feedback": {
+						"error_class": "determinant-zero",
+						"validation": "You are using the determinant of $A$, not of $A+I$.",
+						"refinement": "Adding the identity removes the zero eigenvalue obstruction.",
+						"guiding_question": "Is $A+I$ singular?"
+					}
+				}
+			],
+			"support_md": "$\\det(A+I)=\\prod(\\lambda_i+1)=1\\cdot(1+\\operatorname{tr}A)$.",
+			"concept_md": "Determinant shift",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Move the same formula to dimension three.",
+			"prompt_md": "If $A$ is a $3\\times3$ rank-one matrix with $\\operatorname{tr}(A)=5$, what is $\\det(A+I)$?",
+			"clue_md": "The eigenvalues of $A$ are $0,0,5$. Add $1$ to each and multiply.",
+			"answer": {
+				"type": "number",
+				"value": 6,
+				"accept": [
+					"6",
+					"six"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the determinant is $1+\\operatorname{tr}(A)=6$.",
+					"refinement": null,
+					"guiding_question": "What is the formula for general $n$?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-dimension",
+					"validation": "You are counting the zero eigenvalues correctly but shifting them.",
+					"refinement": "Each zero eigenvalue contributes a factor of $1$ after adding the identity.",
+					"guiding_question": "What are the eigenvalues of $A+I$?"
+				}
+			},
+			"support_md": "The shifted eigenvalues are $1,1,6$, so the determinant is $6$.",
+			"concept_md": "Rank-one determinants",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $n\\ge2$, and let $A\\in M_n(\\mathbb C)$ have minimal polynomial\n$$m_A(x)=(x-\\lambda)^n$$\nfor some $\\lambda\\in\\mathbb C\\setminus\\{0\\}$. Describe, in terms of $A$, all matrices $B\\in M_n(\\mathbb C)$ that commute with $A$.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "The minimal polynomial has degree $n$, so $A$ is a single Jordan block and is nonderogatory. Every matrix commuting with such a block is a polynomial in that block; hence the centralizer is $\\mathbb C[A]$.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "B = p(A) for some polynomial p",
+				"accept": [
+					"B = p(A) for some polynomial p",
+					"B is a polynomial in A",
+					"B=p(A)"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2026-31",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Similar Matrices over F3",
+			"explanation_md": "The centralizer of $J$ consists of invertible matrices preserving its two eigenspaces, so it has size\n$$|GL_2(\\mathbb F_3)|\\cdot|GL_1(\\mathbb F_3)|=(8\\cdot6)\\cdot2=96.$$\nThus the conjugacy class has size\n$$\\frac{|GL_3(\\mathbb F_3)|}{96}=\\frac{26\\cdot24\\cdot18}{96}=117.$$",
+			"source_md": "2026 written-test archive, Q35",
+			"id": "nbhm-2026-q35-similar-matrices-over-f3",
+			"prompt_md": "Let $\\mathbb F_3$ be the field with $3$ elements, and let\n$$J=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&-1\\end{pmatrix}.$$\nHow many matrices $B\\in M_3(\\mathbb F_3)$ are similar to $J$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 117,
+				"accept": [
+					"117"
+				]
+			}
+		},
+		{
+			"concept_md": "The dimension of P4",
+			"explanation_md": "The monomials $1,x,x^2,x^3,x^4$ form a basis, so the dimension is $5$.",
+			"source_md": "Practice bank drill",
+			"id": "linear-bank-p4-dimension",
+			"prompt_md": "What is the dimension of the real vector space of polynomials of degree at most $4$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 5,
+				"accept": [
+					"5",
+					"five"
+				]
+			}
+		},
+		{
+			"concept_md": "The Difference of Projections",
+			"explanation_md": "Expanding $(Q-P)^2=Q-P$ and using $P^2=P$, $Q^2=Q$ gives\n$$-QP-PQ=-2P,$$\nso $QP+PQ=2P$. Taking traces gives $2\\operatorname{trace}(P)$.",
+			"source_md": "2026 written-test archive, Q9",
+			"id": "nbhm-2026-q09-projection-trace",
+			"prompt_md": "Let $n\\ge2$, and let $P,Q\\ne0,I_n$ be linear projections on $\\mathbb R^n$. Suppose $Q-P$ is also a projection. Find $\\operatorname{trace}(QP+PQ)$ in terms of $P$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "2 trace(P)",
+				"accept": [
+					"2 trace(P)",
+					"2trace(P)",
+					"2 tr(P)"
+				]
+			}
+		},
+		{
+			"concept_md": "The Two Eigenvalue Ranks",
+			"explanation_md": "The minimal polynomial has distinct roots, so $A$ is diagonalisable with eigenvalues $1$ and $-1$. The rank of $A+I$ is the multiplicity of the eigenvalue $1$, while the rank of $A-I$ is the multiplicity of $-1$. Their sum is $4$.",
+			"source_md": "2026 written-test archive, Q11",
+			"id": "nbhm-2026-q11-minimal-polynomial-rank-sum",
+			"prompt_md": "Let $A$ be a $4\\times4$ complex matrix whose minimal polynomial is $x^2-1$. What is the value of\n$$\\operatorname{rank}(A+I_4)+\\operatorname{rank}(A-I_4)?$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 4,
+				"accept": [
+					"4",
+					"four"
+				]
+			}
+		},
+		{
+			"concept_md": "The Polynomial on the Spectrum",
+			"explanation_md": "The minimal polynomial factors as $(x^2+1)(x-2)$, so the eigenvalues of $A$ are $2,i,-i$. Then\n$$f(2)=13,\\qquad f(i)=f(-i)=3,$$\nand the determinant is the product $13\\cdot3\\cdot3=117$.",
+			"source_md": "2026 written-test archive, Q15",
+			"id": "nbhm-2026-q15-minimal-polynomial-function",
+			"prompt_md": "Let $A$ be a $3\\times3$ matrix with minimal polynomial $x^3-2x^2+x-2$. Let $f(M)=M^4-M^2+I$. Find $\\det(f(A))$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 117,
+				"accept": [
+					"117"
+				]
+			}
+		},
+		{
+			"concept_md": "The Diagonal-Plus-Offdiagonal Matrix",
+			"explanation_md": "The matrix has diagonal entries $1$ and off-diagonal entries $x$. Its eigenvalues are $1+3x$ (once) and $1-x$ (three times), so it is singular exactly when $1+3x=0$ or $1-x=0$, i.e. $x=-1/3$ or $x=1$.",
+			"source_md": "2026 written-test archive, Q19",
+			"id": "nbhm-2026-q19-diagonal-offdiagonal-basis",
+			"prompt_md": "For which real numbers $x$ do the vectors\n$$(1,x,x,x),\\quad(x,1,x,x),\\quad(x,x,1,x),\\quad(x,x,x,1)$$\nnot form a basis of $\\mathbb R^4$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "{1, -1/3}",
+				"accept": [
+					"{1, -1/3}",
+					"1, -1/3",
+					"x=1 or x=-1/3"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "rank-and-determinant",
+			"label_md": "Eigenvalues, trace, and determinants",
+			"why_md": "Rank-one matrices have almost all eigenvalues zero. The trace supplies the only nonzero eigenvalue.",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5",
+			"guidance": {
+				"nudge_md": "Write the eigenvalues of a rank-one matrix and then shift them by $1$.",
+				"structure_md": "The determinant is the product of eigenvalues. For rank-one $A$, the eigenvalues are $0$ (with multiplicity $n-1$) and $\\operatorname{tr}(A)$.",
+				"example_md": "For $n=2$ and $\\operatorname{tr}(A)=3$, the shifted eigenvalues are $1,4$."
+			},
+			"finish": {
+				"prompt_md": "For a rank-one $n\\times n$ matrix $A$, what is $\\det(A+I)$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "text",
+					"value": "1+tr(A)",
+					"accept": [
+						"1+tr(A)",
+						"tr(A)+1",
+						"1 + trace(A)",
+						"trace(A)+1"
+					]
+				},
+				"explanation_md": "The eigenvalues of $A+I$ are $1$ with multiplicity $n-1$ and $1+\\operatorname{tr}(A)$."
+			},
+			"question_ids": [
+				"nbhm-2026-q35-similar-matrices-over-f3",
+				"linear-bank-p4-dimension",
+				"nbhm-2026-q09-projection-trace"
+			]
+		},
+		{
+			"id": "minimal-polynomials",
+			"label_md": "Polynomial and abstract vector spaces",
+			"why_md": "An identity in the upper-right corner can lengthen the largest Jordan block for each eigenvalue by one.",
+			"source_md": "Horn & Johnson, *Matrix Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Compare the largest Jordan block for $A$ with the corresponding block in the $2\\times2$ block matrix.",
+				"structure_md": "The minimal polynomial records the largest Jordan block size for each eigenvalue. The upper-right identity connects two copies.",
+				"example_md": "If $A$ has minimal polynomial $(x-\\lambda)^n$, the block matrix has minimal polynomial $(x-\\lambda)^{n+1}$."
+			},
+			"finish": {
+				"prompt_md": "How does the exponent of $(x-\\lambda_i)$ change when passing to $\\begin{pmatrix}A&I\\0&A\\end{pmatrix}$?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "It stays the same."
+					},
+					{
+						"id": "b",
+						"text_md": "It is multiplied by $2$."
+					},
+					{
+						"id": "c",
+						"text_md": "It increases by $1$."
+					},
+					{
+						"id": "d",
+						"text_md": "It becomes $1$."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The upper-right identity increases the largest Jordan block size by one."
+			},
+			"question_ids": [
+				"nbhm-2026-q11-minimal-polynomial-rank-sum",
+				"nbhm-2026-q15-minimal-polynomial-function",
+				"nbhm-2026-q19-diagonal-offdiagonal-basis"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "rank-and-determinant"
+	}
+}

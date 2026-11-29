@@ -1,0 +1,669 @@
+{
+	"schema_version": 1,
+	"problems": [
+		{
+			"id": "placeholder-01-real-analysis",
+			"file": "problems/placeholder-01-real-analysis.json"
+		},
+		{
+			"id": "placeholder-02-linear-algebra",
+			"file": "problems/placeholder-02-linear-algebra.json"
+		},
+		{
+			"id": "placeholder-03-group-theory",
+			"file": "problems/placeholder-03-group-theory.json"
+		},
+		{
+			"id": "placeholder-04-combinatorics",
+			"file": "problems/placeholder-04-combinatorics.json"
+		},
+		{
+			"id": "placeholder-05-number-theory",
+			"file": "problems/placeholder-05-number-theory.json"
+		},
+		{
+			"id": "nbhm-2025-q21-ode-pair",
+			"file": "problems/nbhm-2025-q21-ode-pair.json"
+		},
+		{
+			"id": "nbhm-2025-q31-covering-spaces",
+			"file": "problems/nbhm-2025-q31-covering-spaces.json"
+		},
+		{
+			"id": "nbhm-2025-q34-singularities",
+			"file": "problems/nbhm-2025-q34-singularities.json"
+		},
+		{
+			"id": "placeholder-06-proof-workshop",
+			"file": "problems/placeholder-06-proof-workshop.json"
+		},
+		{
+			"id": "nbhm-2025-q01-function-metric-cauchy",
+			"file": "problems/nbhm-2025-q01-function-metric-cauchy.json"
+		},
+		{
+			"id": "nbhm-2025-q02-integral-limit",
+			"file": "problems/nbhm-2025-q02-integral-limit.json"
+		},
+		{
+			"id": "nbhm-2025-q03-loglog-series",
+			"file": "problems/nbhm-2025-q03-loglog-series.json"
+		},
+		{
+			"id": "nbhm-2025-q09-function-space-metrics",
+			"file": "problems/nbhm-2025-q09-function-space-metrics.json"
+		},
+		{
+			"id": "nbhm-2025-q12-piecewise-twice-differentiable",
+			"file": "problems/nbhm-2025-q12-piecewise-twice-differentiable.json"
+		},
+		{
+			"id": "nbhm-2025-q20-recurrence-closed-form",
+			"file": "problems/nbhm-2025-q20-recurrence-closed-form.json"
+		},
+		{
+			"id": "nbhm-2025-q26-ode-cardinality",
+			"file": "problems/nbhm-2025-q26-ode-cardinality.json"
+		},
+		{
+			"id": "nbhm-2025-q28-harmonic-fractional-part",
+			"file": "problems/nbhm-2025-q28-harmonic-fractional-part.json"
+		},
+		{
+			"id": "nbhm-2025-q36-a-e-continuity",
+			"file": "problems/nbhm-2025-q36-a-e-continuity.json"
+		},
+		{
+			"id": "nbhm-2025-q08-rank-one-determinant",
+			"file": "problems/nbhm-2025-q08-rank-one-determinant.json"
+		},
+		{
+			"id": "nbhm-2025-q11-polynomial-basis-degrees",
+			"file": "problems/nbhm-2025-q11-polynomial-basis-degrees.json"
+		},
+		{
+			"id": "nbhm-2025-q19-trace-left-multiplication",
+			"file": "problems/nbhm-2025-q19-trace-left-multiplication.json"
+		},
+		{
+			"id": "nbhm-2025-q24-vector-space-subsets",
+			"file": "problems/nbhm-2025-q24-vector-space-subsets.json"
+		},
+		{
+			"id": "nbhm-2025-q25-matrix-exponential",
+			"file": "problems/nbhm-2025-q25-matrix-exponential.json"
+		},
+		{
+			"id": "nbhm-2025-q32-minimal-polynomial-block",
+			"file": "problems/nbhm-2025-q32-minimal-polynomial-block.json"
+		},
+		{
+			"id": "nbhm-2025-q35-skew-determinant",
+			"file": "problems/nbhm-2025-q35-skew-determinant.json"
+		},
+		{
+			"id": "nbhm-2025-q04-gaussian-primes",
+			"file": "problems/nbhm-2025-q04-gaussian-primes.json"
+		},
+		{
+			"id": "nbhm-2025-q06-s11-order-eleven",
+			"file": "problems/nbhm-2025-q06-s11-order-eleven.json"
+		},
+		{
+			"id": "nbhm-2025-q14-sums-of-squares",
+			"file": "problems/nbhm-2025-q14-sums-of-squares.json"
+		},
+		{
+			"id": "nbhm-2025-q15-homomorphisms-s7-a8",
+			"file": "problems/nbhm-2025-q15-homomorphisms-s7-a8.json"
+		},
+		{
+			"id": "nbhm-2025-q18-divisibility-triples",
+			"file": "problems/nbhm-2025-q18-divisibility-triples.json"
+		},
+		{
+			"id": "nbhm-2025-q22-arithmetic-progressions",
+			"file": "problems/nbhm-2025-q22-arithmetic-progressions.json"
+		},
+		{
+			"id": "nbhm-2025-q23-subrings",
+			"file": "problems/nbhm-2025-q23-subrings.json"
+		},
+		{
+			"id": "nbhm-2025-q29-modular-divisibility",
+			"file": "problems/nbhm-2025-q29-modular-divisibility.json"
+		},
+		{
+			"id": "nbhm-2025-q37-galois-extensions",
+			"file": "problems/nbhm-2025-q37-galois-extensions.json"
+		},
+		{
+			"id": "nbhm-2025-q40-circle-group",
+			"file": "problems/nbhm-2025-q40-circle-group.json"
+		},
+		{
+			"id": "nbhm-2025-q05-norm-unit-balls",
+			"file": "problems/nbhm-2025-q05-norm-unit-balls.json"
+		},
+		{
+			"id": "nbhm-2025-q13-entire-gradient",
+			"file": "problems/nbhm-2025-q13-entire-gradient.json"
+		},
+		{
+			"id": "nbhm-2025-q30-minimum-modulus",
+			"file": "problems/nbhm-2025-q30-minimum-modulus.json"
+		},
+		{
+			"id": "nbhm-2025-q33-l2-orthogonal-complement",
+			"file": "problems/nbhm-2025-q33-l2-orthogonal-complement.json"
+		},
+		{
+			"id": "nbhm-2025-q38-banach-space",
+			"file": "problems/nbhm-2025-q38-banach-space.json"
+		},
+		{
+			"id": "nbhm-2025-q39-rational-maps",
+			"file": "problems/nbhm-2025-q39-rational-maps.json"
+		},
+		{
+			"id": "nbhm-2025-q07-derangement-limit",
+			"file": "problems/nbhm-2025-q07-derangement-limit.json"
+		},
+		{
+			"id": "nbhm-2025-q10-four-digit-divisible-fifteen",
+			"file": "problems/nbhm-2025-q10-four-digit-divisible-fifteen.json"
+		},
+		{
+			"id": "nbhm-2025-q16-repeated-averages",
+			"file": "problems/nbhm-2025-q16-repeated-averages.json"
+		},
+		{
+			"id": "nbhm-2025-q17-invertible-two-by-two",
+			"file": "problems/nbhm-2025-q17-invertible-two-by-two.json"
+		},
+		{
+			"id": "nbhm-2025-q27-balls-in-boxes",
+			"file": "problems/nbhm-2025-q27-balls-in-boxes.json"
+		},
+		{
+			"id": "nbhm-2023-q01-disjoint-subset-triples",
+			"file": "problems/nbhm-2023-q01-disjoint-subset-triples.json"
+		},
+		{
+			"id": "nbhm-2023-q02-period-lattice",
+			"file": "problems/nbhm-2023-q02-period-lattice.json"
+		},
+		{
+			"id": "nbhm-2023-q03-weighted-integral-sup",
+			"file": "problems/nbhm-2023-q03-weighted-integral-sup.json"
+		},
+		{
+			"id": "nbhm-2023-q04-simple-selfish-sets",
+			"file": "problems/nbhm-2023-q04-simple-selfish-sets.json"
+		},
+		{
+			"id": "nbhm-2023-q05-floor-shift-limit-points",
+			"file": "problems/nbhm-2023-q05-floor-shift-limit-points.json"
+		},
+		{
+			"id": "nbhm-2023-q06-rolling-rim-accelerations",
+			"file": "problems/nbhm-2023-q06-rolling-rim-accelerations.json"
+		},
+		{
+			"id": "nbhm-2023-q07-octahedron-mirror-planes",
+			"file": "problems/nbhm-2023-q07-octahedron-mirror-planes.json"
+		},
+		{
+			"id": "nbhm-2023-q08-square-root-branches",
+			"file": "problems/nbhm-2023-q08-square-root-branches.json"
+		},
+		{
+			"id": "nbhm-2023-q09-sylow-normalizer-orders",
+			"file": "problems/nbhm-2023-q09-sylow-normalizer-orders.json"
+		},
+		{
+			"id": "nbhm-2023-q10-lower-semicircle-integral",
+			"file": "problems/nbhm-2023-q10-lower-semicircle-integral.json"
+		},
+		{
+			"id": "nbhm-2023-q11-six-plane-box-volume",
+			"file": "problems/nbhm-2023-q11-six-plane-box-volume.json"
+		},
+		{
+			"id": "nbhm-2023-q12-root-sum-ratio-limit",
+			"file": "problems/nbhm-2023-q12-root-sum-ratio-limit.json"
+		},
+		{
+			"id": "nbhm-2023-q13-idempotent-mod-1000",
+			"file": "problems/nbhm-2023-q13-idempotent-mod-1000.json"
+		},
+		{
+			"id": "nbhm-2023-q14-tenth-root-no-real-eigenvalues",
+			"file": "problems/nbhm-2023-q14-tenth-root-no-real-eigenvalues.json"
+		},
+		{
+			"id": "nbhm-2023-q15-cyclic-subgroups-c9-squared",
+			"file": "problems/nbhm-2023-q15-cyclic-subgroups-c9-squared.json"
+		},
+		{
+			"id": "nbhm-2023-q16-consistency-rank-sum",
+			"file": "problems/nbhm-2023-q16-consistency-rank-sum.json"
+		},
+		{
+			"id": "nbhm-2023-q17-linear-programming-min",
+			"file": "problems/nbhm-2023-q17-linear-programming-min.json"
+		},
+		{
+			"id": "nbhm-2023-q18-l1-linf-inequality",
+			"file": "problems/nbhm-2023-q18-l1-linf-inequality.json"
+		},
+		{
+			"id": "nbhm-2023-q19-quadratic-iteration-domain",
+			"file": "problems/nbhm-2023-q19-quadratic-iteration-domain.json"
+		},
+		{
+			"id": "nbhm-2023-q20-cac-kernel-dimension",
+			"file": "problems/nbhm-2023-q20-cac-kernel-dimension.json"
+		},
+		{
+			"id": "nbhm-2023-q21-concave-sublevel-sets",
+			"file": "problems/nbhm-2023-q21-concave-sublevel-sets.json"
+		},
+		{
+			"id": "nbhm-2023-q22-square-and-odd-sign-series",
+			"file": "problems/nbhm-2023-q22-square-and-odd-sign-series.json"
+		},
+		{
+			"id": "nbhm-2023-q23-conjugacy-centralizer-union",
+			"file": "problems/nbhm-2023-q23-conjugacy-centralizer-union.json"
+		},
+		{
+			"id": "nbhm-2023-q24-integrable-uniform-continuity",
+			"file": "problems/nbhm-2023-q24-integrable-uniform-continuity.json"
+		},
+		{
+			"id": "nbhm-2023-q25-invariant-subspaces-dim-three",
+			"file": "problems/nbhm-2023-q25-invariant-subspaces-dim-three.json"
+		},
+		{
+			"id": "nbhm-2023-q26-positive-eigenvalues-ata",
+			"file": "problems/nbhm-2023-q26-positive-eigenvalues-ata.json"
+		},
+		{
+			"id": "nbhm-2023-q27-seven-open-sets-minimum",
+			"file": "problems/nbhm-2023-q27-seven-open-sets-minimum.json"
+		},
+		{
+			"id": "nbhm-2023-q28-argument-principle-circle",
+			"file": "problems/nbhm-2023-q28-argument-principle-circle.json"
+		},
+		{
+			"id": "nbhm-2023-q29-rings-with-identity-order-four",
+			"file": "problems/nbhm-2023-q29-rings-with-identity-order-four.json"
+		},
+		{
+			"id": "nbhm-2023-q30-bounded-ode-initial-values",
+			"file": "problems/nbhm-2023-q30-bounded-ode-initial-values.json"
+		},
+		{
+			"id": "nbhm-2023-q31-rational-lattice-index",
+			"file": "problems/nbhm-2023-q31-rational-lattice-index.json"
+		},
+		{
+			"id": "nbhm-2023-q32-rouche-equation-roots",
+			"file": "problems/nbhm-2023-q32-rouche-equation-roots.json"
+		},
+		{
+			"id": "nbhm-2023-q33-lu-decomposition-count",
+			"file": "problems/nbhm-2023-q33-lu-decomposition-count.json"
+		},
+		{
+			"id": "nbhm-2023-q34-minimum-rank-product",
+			"file": "problems/nbhm-2023-q34-minimum-rank-product.json"
+		},
+		{
+			"id": "nbhm-2023-q35-wave-equation-value",
+			"file": "problems/nbhm-2023-q35-wave-equation-value.json"
+		},
+		{
+			"id": "nbhm-2023-q36-four-vector-independence",
+			"file": "problems/nbhm-2023-q36-four-vector-independence.json"
+		},
+		{
+			"id": "nbhm-2023-q37-entire-real-values-and-local-minima",
+			"file": "problems/nbhm-2023-q37-entire-real-values-and-local-minima.json"
+		},
+		{
+			"id": "nbhm-2023-q38-polynomial-functions-over-finite-field",
+			"file": "problems/nbhm-2023-q38-polynomial-functions-over-finite-field.json"
+		},
+		{
+			"id": "nbhm-2023-q39-real-root-locus-connected",
+			"file": "problems/nbhm-2023-q39-real-root-locus-connected.json"
+		},
+		{
+			"id": "nbhm-2023-q40-integer-valued-polynomials",
+			"file": "problems/nbhm-2023-q40-integer-valued-polynomials.json"
+		},
+		{
+			"id": "nbhm-2024-q01-parallel-cosine-solutions",
+			"file": "problems/nbhm-2024-q01-parallel-cosine-solutions.json"
+		},
+		{
+			"id": "nbhm-2024-q02-balls-in-labelled-boxes",
+			"file": "problems/nbhm-2024-q02-balls-in-labelled-boxes.json"
+		},
+		{
+			"id": "nbhm-2024-q03-integer-system",
+			"file": "problems/nbhm-2024-q03-integer-system.json"
+		},
+		{
+			"id": "nbhm-2024-q04-root-difference-series",
+			"file": "problems/nbhm-2024-q04-root-difference-series.json"
+		},
+		{
+			"id": "nbhm-2024-q05-reciprocal-distance-sums",
+			"file": "problems/nbhm-2024-q05-reciprocal-distance-sums.json"
+		},
+		{
+			"id": "nbhm-2024-q06-oscillating-twice-differentiable",
+			"file": "problems/nbhm-2024-q06-oscillating-twice-differentiable.json"
+		},
+		{
+			"id": "nbhm-2024-q07-cyclic-subgroups-s7",
+			"file": "problems/nbhm-2024-q07-cyclic-subgroups-s7.json"
+		},
+		{
+			"id": "nbhm-2024-q08-negative-inner-products",
+			"file": "problems/nbhm-2024-q08-negative-inner-products.json"
+		},
+		{
+			"id": "nbhm-2024-q09-quartic-rational-root",
+			"file": "problems/nbhm-2024-q09-quartic-rational-root.json"
+		},
+		{
+			"id": "nbhm-2024-q10-mobius-group-order",
+			"file": "problems/nbhm-2024-q10-mobius-group-order.json"
+		},
+		{
+			"id": "nbhm-2024-q11-sum-square-window",
+			"file": "problems/nbhm-2024-q11-sum-square-window.json"
+		},
+		{
+			"id": "nbhm-2024-q12-arithmetic-progression-quadratics",
+			"file": "problems/nbhm-2024-q12-arithmetic-progression-quadratics.json"
+		},
+		{
+			"id": "nbhm-2024-q13-cube-equilateral-probability",
+			"file": "problems/nbhm-2024-q13-cube-equilateral-probability.json"
+		},
+		{
+			"id": "nbhm-2024-q14-negative-inner-product-bases",
+			"file": "problems/nbhm-2024-q14-negative-inner-product-bases.json"
+		},
+		{
+			"id": "nbhm-2024-q15-composed-rotations",
+			"file": "problems/nbhm-2024-q15-composed-rotations.json"
+		},
+		{
+			"id": "nbhm-2024-q16-one-zero-blaschke",
+			"file": "problems/nbhm-2024-q16-one-zero-blaschke.json"
+		},
+		{
+			"id": "nbhm-2024-q17-lp-norm-limit",
+			"file": "problems/nbhm-2024-q17-lp-norm-limit.json"
+		},
+		{
+			"id": "nbhm-2024-q18-exponential-interval-limit",
+			"file": "problems/nbhm-2024-q18-exponential-interval-limit.json"
+		},
+		{
+			"id": "nbhm-2024-q19-scaled-permutation-chain",
+			"file": "problems/nbhm-2024-q19-scaled-permutation-chain.json"
+		},
+		{
+			"id": "nbhm-2024-q20-reciprocal-max-determinant",
+			"file": "problems/nbhm-2024-q20-reciprocal-max-determinant.json"
+		},
+		{
+			"id": "nbhm-2024-q21-luck-rearrangements",
+			"file": "problems/nbhm-2024-q21-luck-rearrangements.json"
+		},
+		{
+			"id": "nbhm-2024-q22-sum-and-intersection-of-sets",
+			"file": "problems/nbhm-2024-q22-sum-and-intersection-of-sets.json"
+		},
+		{
+			"id": "nbhm-2024-q23-trace-on-invariant-subspaces",
+			"file": "problems/nbhm-2024-q23-trace-on-invariant-subspaces.json"
+		},
+		{
+			"id": "nbhm-2024-q24-symmetric-bilinear-forms",
+			"file": "problems/nbhm-2024-q24-symmetric-bilinear-forms.json"
+		},
+		{
+			"id": "nbhm-2024-q25-continuity-from-one-point",
+			"file": "problems/nbhm-2024-q25-continuity-from-one-point.json"
+		},
+		{
+			"id": "nbhm-2024-q26-cube-root-close-to-integer",
+			"file": "problems/nbhm-2024-q26-cube-root-close-to-integer.json"
+		},
+		{
+			"id": "nbhm-2024-q27-t-dependent-ode",
+			"file": "problems/nbhm-2024-q27-t-dependent-ode.json"
+		},
+		{
+			"id": "nbhm-2024-q28-weighted-volterra-norm",
+			"file": "problems/nbhm-2024-q28-weighted-volterra-norm.json"
+		},
+		{
+			"id": "nbhm-2024-q29-closure-of-nonconvergence",
+			"file": "problems/nbhm-2024-q29-closure-of-nonconvergence.json"
+		},
+		{
+			"id": "nbhm-2024-q30-bounded-sector-holomorphic",
+			"file": "problems/nbhm-2024-q30-bounded-sector-holomorphic.json"
+		},
+		{
+			"id": "nbhm-2024-q31-circle-local-homeomorphism",
+			"file": "problems/nbhm-2024-q31-circle-local-homeomorphism.json"
+		},
+		{
+			"id": "nbhm-2024-q32-l2-inside-l1",
+			"file": "problems/nbhm-2024-q32-l2-inside-l1.json"
+		},
+		{
+			"id": "nbhm-2024-q33-matrix-square-scalar-orders",
+			"file": "problems/nbhm-2024-q33-matrix-square-scalar-orders.json"
+		},
+		{
+			"id": "nbhm-2024-q34-order-2024-in-qz",
+			"file": "problems/nbhm-2024-q34-order-2024-in-qz.json"
+		},
+		{
+			"id": "nbhm-2024-q35-layer-cake-integral",
+			"file": "problems/nbhm-2024-q35-layer-cake-integral.json"
+		},
+		{
+			"id": "nbhm-2024-q36-random-vector-kernel",
+			"file": "problems/nbhm-2024-q36-random-vector-kernel.json"
+		},
+		{
+			"id": "nbhm-2024-q37-holomorphic-log-image",
+			"file": "problems/nbhm-2024-q37-holomorphic-log-image.json"
+		},
+		{
+			"id": "nbhm-2024-q38-l1-l2-continuity",
+			"file": "problems/nbhm-2024-q38-l1-l2-continuity.json"
+		},
+		{
+			"id": "nbhm-2024-q39-matrix-subspace-topology",
+			"file": "problems/nbhm-2024-q39-matrix-subspace-topology.json"
+		},
+		{
+			"id": "nbhm-2024-q40-fundamental-group-functor",
+			"file": "problems/nbhm-2024-q40-fundamental-group-functor.json"
+		},
+		{
+			"id": "nbhm-2026-q01-coprime-to-63",
+			"file": "problems/nbhm-2026-q01-coprime-to-63.json"
+		},
+		{
+			"id": "nbhm-2026-q02-five-derangements",
+			"file": "problems/nbhm-2026-q02-five-derangements.json"
+		},
+		{
+			"id": "nbhm-2026-q03-quotient-ring-cardinality",
+			"file": "problems/nbhm-2026-q03-quotient-ring-cardinality.json"
+		},
+		{
+			"id": "nbhm-2026-q04-eventually-constant-decimals",
+			"file": "problems/nbhm-2026-q04-eventually-constant-decimals.json"
+		},
+		{
+			"id": "nbhm-2026-q05-three-to-x-equals-x-nine",
+			"file": "problems/nbhm-2026-q05-three-to-x-equals-x-nine.json"
+		},
+		{
+			"id": "nbhm-2026-q06-rectangular-carrom-bounces",
+			"file": "problems/nbhm-2026-q06-rectangular-carrom-bounces.json"
+		},
+		{
+			"id": "nbhm-2026-q07-second-derivative-oscillation",
+			"file": "problems/nbhm-2026-q07-second-derivative-oscillation.json"
+		},
+		{
+			"id": "nbhm-2026-q08-stirling-leading-coefficient",
+			"file": "problems/nbhm-2026-q08-stirling-leading-coefficient.json"
+		},
+		{
+			"id": "nbhm-2026-q09-projection-trace",
+			"file": "problems/nbhm-2026-q09-projection-trace.json"
+		},
+		{
+			"id": "nbhm-2026-q10-so3-trace-set",
+			"file": "problems/nbhm-2026-q10-so3-trace-set.json"
+		},
+		{
+			"id": "nbhm-2026-q11-minimal-polynomial-rank-sum",
+			"file": "problems/nbhm-2026-q11-minimal-polynomial-rank-sum.json"
+		},
+		{
+			"id": "nbhm-2026-q12-boundary-dominant-holomorphic",
+			"file": "problems/nbhm-2026-q12-boundary-dominant-holomorphic.json"
+		},
+		{
+			"id": "nbhm-2026-q13-laurent-annuli",
+			"file": "problems/nbhm-2026-q13-laurent-annuli.json"
+		},
+		{
+			"id": "nbhm-2026-q14-six-zigzags",
+			"file": "problems/nbhm-2026-q14-six-zigzags.json"
+		},
+		{
+			"id": "nbhm-2026-q15-minimal-polynomial-function",
+			"file": "problems/nbhm-2026-q15-minimal-polynomial-function.json"
+		},
+		{
+			"id": "nbhm-2026-q16-a6-order-five",
+			"file": "problems/nbhm-2026-q16-a6-order-five.json"
+		},
+		{
+			"id": "nbhm-2026-q17-reciprocal-recurrence-floor",
+			"file": "problems/nbhm-2026-q17-reciprocal-recurrence-floor.json"
+		},
+		{
+			"id": "nbhm-2026-q18-antiderivative-existence",
+			"file": "problems/nbhm-2026-q18-antiderivative-existence.json"
+		},
+		{
+			"id": "nbhm-2026-q19-diagonal-offdiagonal-basis",
+			"file": "problems/nbhm-2026-q19-diagonal-offdiagonal-basis.json"
+		},
+		{
+			"id": "nbhm-2026-q20-cube-root-invariant-even",
+			"file": "problems/nbhm-2026-q20-cube-root-invariant-even.json"
+		},
+		{
+			"id": "nbhm-2026-q21-nonlinear-second-order",
+			"file": "problems/nbhm-2026-q21-nonlinear-second-order.json"
+		},
+		{
+			"id": "nbhm-2026-q22-supremum-of-functions",
+			"file": "problems/nbhm-2026-q22-supremum-of-functions.json"
+		},
+		{
+			"id": "nbhm-2026-q23-invertible-commutator-identity",
+			"file": "problems/nbhm-2026-q23-invertible-commutator-identity.json"
+		},
+		{
+			"id": "nbhm-2026-q24-uniform-continuity-and-metrics",
+			"file": "problems/nbhm-2026-q24-uniform-continuity-and-metrics.json"
+		},
+		{
+			"id": "nbhm-2026-q25-isometries-of-space",
+			"file": "problems/nbhm-2026-q25-isometries-of-space.json"
+		},
+		{
+			"id": "nbhm-2026-q26-d4-degree-four-subfields",
+			"file": "problems/nbhm-2026-q26-d4-degree-four-subfields.json"
+		},
+		{
+			"id": "nbhm-2026-q27-finite-difference-factorial",
+			"file": "problems/nbhm-2026-q27-finite-difference-factorial.json"
+		},
+		{
+			"id": "nbhm-2026-q28-which-quotients-are-fields",
+			"file": "problems/nbhm-2026-q28-which-quotients-are-fields.json"
+		},
+		{
+			"id": "nbhm-2026-q29-last-digits-of-powers",
+			"file": "problems/nbhm-2026-q29-last-digits-of-powers.json"
+		},
+		{
+			"id": "nbhm-2026-q30-normal-family-root-limit",
+			"file": "problems/nbhm-2026-q30-normal-family-root-limit.json"
+		},
+		{
+			"id": "nbhm-2026-q31-centralizer-of-jordan-block",
+			"file": "problems/nbhm-2026-q31-centralizer-of-jordan-block.json"
+		},
+		{
+			"id": "nbhm-2026-q32-equal-value-chords",
+			"file": "problems/nbhm-2026-q32-equal-value-chords.json"
+		},
+		{
+			"id": "nbhm-2026-q33-cosine-difference-integral",
+			"file": "problems/nbhm-2026-q33-cosine-difference-integral.json"
+		},
+		{
+			"id": "nbhm-2026-q34-urn-die-probability",
+			"file": "problems/nbhm-2026-q34-urn-die-probability.json"
+		},
+		{
+			"id": "nbhm-2026-q35-similar-matrices-over-f3",
+			"file": "problems/nbhm-2026-q35-similar-matrices-over-f3.json"
+		},
+		{
+			"id": "nbhm-2026-q36-strict-convexity",
+			"file": "problems/nbhm-2026-q36-strict-convexity.json"
+		},
+		{
+			"id": "nbhm-2026-q37-irreducibility-checks",
+			"file": "problems/nbhm-2026-q37-irreducibility-checks.json"
+		},
+		{
+			"id": "nbhm-2026-q38-diophantine-positive-solutions",
+			"file": "problems/nbhm-2026-q38-diophantine-positive-solutions.json"
+		},
+		{
+			"id": "nbhm-2026-q39-rational-comb-retractions",
+			"file": "problems/nbhm-2026-q39-rational-comb-retractions.json"
+		},
+		{
+			"id": "nbhm-2026-q40-lp-integrability-set",
+			"file": "problems/nbhm-2026-q40-lp-integrability-set.json"
+		}
+	]
+}

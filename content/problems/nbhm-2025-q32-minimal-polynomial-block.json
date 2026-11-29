@@ -1,0 +1,402 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2025-q32-minimal-polynomial-block",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2025,
+		"number": 32,
+		"topic": "linear-algebra/minimal-polynomials",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 25 January 2025, Part D, Section 1. Official paper: [comb25.pdf](https://www.imsc.res.in/~nbhm/qp/comb25.pdf) · Official key: [comb25key.pdf](https://www.imsc.res.in/~nbhm/qp/comb25key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part D",
+		"section": "Section 1",
+		"official_answer_md": "$\\prod_i(x-\\lambda_i)^{n_i+1}$",
+		"answer_variants": [
+			"prod (x-λ_i)^{n_i+1}",
+			"each exponent increased by 1"
+		]
+	},
+	"card": {
+		"title": "The Jordan Block Lift",
+		"blurb_md": "Appending an identity in the upper-right corner lets a nilpotent part act one step longer. The exponent of each factor rises by one.",
+		"icon": "λ"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Trace the image and the kernel before computing a determinant.",
+			"prompt_md": "How much of a matrix is controlled by its rank and its minimal polynomial?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Rank measures the size of the image. The minimal polynomial records the smallest polynomial relation a matrix satisfies. Both are invariant under a change of basis and give shortcuts to large computations."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the rank-one kernel.",
+			"prompt_md": "A rank-$1$ $n\\times n$ matrix has determinant $0$ for $n\\ge2$.",
+			"clue_md": "A rank-one matrix has a kernel of dimension $n-1$. A nonzero kernel means a zero eigenvalue.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the large kernel forces a zero eigenvalue.",
+					"refinement": null,
+					"guiding_question": "What is the dimension of the kernel of a rank-one matrix?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-determinant",
+					"validation": "You are connecting rank with the kernel.",
+					"refinement": "A rank-one $n\\times n$ matrix has $n-1$ independent kernel directions.",
+					"guiding_question": "Can a matrix with a nonzero kernel have nonzero determinant?"
+				}
+			},
+			"support_md": "The determinant is the product of the eigenvalues, and at least one eigenvalue is $0$.",
+			"concept_md": "Rank and determinant",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Use the rank-one determinant formula on a small case.",
+			"prompt_md": "If $A$ is a $2\\times2$ rank-one matrix with $\\operatorname{tr}(A)=3$, what is $\\det(A+I)$?",
+			"clue_md": "For rank-one $A$, the eigenvalues are $0$ and $\\operatorname{tr}(A)$. Add $1$ to each eigenvalue.",
+			"answer": {
+				"type": "choice",
+				"value": "b"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$3$",
+					"feedback": {
+						"error_class": "trace-only",
+						"validation": "You are using the trace as the whole determinant.",
+						"refinement": "The zero eigenvalue becomes $1$ after adding the identity.",
+						"guiding_question": "What are the eigenvalues of $A+I$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$4$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — $1+\\operatorname{tr}(A)=4$.",
+						"refinement": null,
+						"guiding_question": "What happens for a $3\\times3$ rank-one matrix?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$1$",
+					"feedback": {
+						"error_class": "identity-only",
+						"validation": "You are treating the matrix as if it were zero.",
+						"refinement": "The nonzero eigenvalue contributes the trace to the shifted determinant.",
+						"guiding_question": "Which eigenvalue survives in the trace?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$0$",
+					"feedback": {
+						"error_class": "determinant-zero",
+						"validation": "You are using the determinant of $A$, not of $A+I$.",
+						"refinement": "Adding the identity removes the zero eigenvalue obstruction.",
+						"guiding_question": "Is $A+I$ singular?"
+					}
+				}
+			],
+			"support_md": "$\\det(A+I)=\\prod(\\lambda_i+1)=1\\cdot(1+\\operatorname{tr}A)$.",
+			"concept_md": "Determinant shift",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Move the same formula to dimension three.",
+			"prompt_md": "If $A$ is a $3\\times3$ rank-one matrix with $\\operatorname{tr}(A)=5$, what is $\\det(A+I)$?",
+			"clue_md": "The eigenvalues of $A$ are $0,0,5$. Add $1$ to each and multiply.",
+			"answer": {
+				"type": "number",
+				"value": 6,
+				"accept": [
+					"6",
+					"six"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the determinant is $1+\\operatorname{tr}(A)=6$.",
+					"refinement": null,
+					"guiding_question": "What is the formula for general $n$?"
+				},
+				"incorrect": {
+					"error_class": "rank-one-dimension",
+					"validation": "You are counting the zero eigenvalues correctly but shifting them.",
+					"refinement": "Each zero eigenvalue contributes a factor of $1$ after adding the identity.",
+					"guiding_question": "What are the eigenvalues of $A+I$?"
+				}
+			},
+			"support_md": "The shifted eigenvalues are $1,1,6$, so the determinant is $6$.",
+			"concept_md": "Rank-one determinants",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Let $\\prod_i(x-\\lambda_i)^{n_i}$, with $n_i\\in\\mathbb Z^+$, be the minimal polynomial of an $n\\times n$ real matrix $A$, $n\\ge2$. Find the minimal polynomial of\n$$\\begin{pmatrix}A&I\\\\0&A\\end{pmatrix}.$$",
+			"clue_md": "Look at the largest Jordan block for each eigenvalue. The upper-right identity increases its size by one.",
+			"support_md": "Look at the largest Jordan block for each eigenvalue. The upper-right identity increases its size by one.",
+			"reveal_md": "The block matrix has the same eigenvalues as $A$. For each eigenvalue $\\lambda_i$, the largest Jordan block for $A$ has size equal to the exponent $n_i$; the upper-right identity connects the two copies of that block and increases the largest Jordan block size by one. Hence the minimal polynomial is $\\prod_i(x-\\lambda_i)^{n_i+1}$.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "∏(x-λ_i)^{n_i+1}",
+				"accept": [
+					"∏(x-λ_i)^{n_i+1}",
+					"prod (x-λ_i)^{n_i+1}",
+					"product (x-lambda_i)^(n_i+1)",
+					"the same product with each exponent increased by 1",
+					"∏(x-λi)^(ni+1)"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-32",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Look at the largest Jordan block for each eigenvalue. The upper-right identity increases its size by one.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Skew Determinant Range",
+			"explanation_md": "$A-A^T$ is skew-symmetric, and its determinant is the square of its Pfaffian, so it is non-negative. Conversely, the block matrix with $2\\times2$ blocks $\\begin{pmatrix}0&c\\\\-c&0\\end{pmatrix}$ has determinant $c^4$, and every $c^4\\ge0$ occurs.",
+			"source_md": "2025 written-test archive, Q35",
+			"id": "nbhm-2025-q35-skew-determinant",
+			"prompt_md": "Identify explicitly the set\n$$\\{\\det(A-A^T)\\in\\mathbb R:A\\in M_4(\\mathbb R)\\}.$$",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "[0,∞)",
+				"accept": [
+					"[0,∞)",
+					"[0,infinity)",
+					"[0,infty)",
+					"nonnegative reals",
+					"x>=0",
+					"all non-negative real numbers"
+				]
+			}
+		},
+		{
+			"concept_md": "The Rank-One Echo",
+			"explanation_md": "A rank-one matrix has $0$ as an eigenvalue with multiplicity at least $n-1$. Its remaining eigenvalue is $\\operatorname{tr}(A)$. Therefore the eigenvalues of $A+I$ are $1$ with multiplicity $n-1$ and $1+\\operatorname{tr}(A)$ with multiplicity one. The determinant is $1+\\operatorname{tr}(A)$.",
+			"source_md": "2025 written-test archive, Q8",
+			"id": "nbhm-2025-q08-rank-one-determinant",
+			"prompt_md": "Let $A$ be an $n\\times n$ real matrix of rank $1$, where $n\\ge2$. Find $\\det(A+I)$ in terms of $A$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "tr(A)+1",
+				"accept": [
+					"tr(A)+1",
+					"Trace(A)+1",
+					"trace(A)+1",
+					"tr A + 1",
+					"tr(A) + 1",
+					"1+tr(A)"
+				]
+			}
+		},
+		{
+			"concept_md": "The Left-Multiplication Trace",
+			"explanation_md": "Use the basis $E_{ij}$ of matrix units. The coefficient of $E_{ij}$ in $T(E_{ij})=AE_{ij}$ is $a_{ii}$, so the trace of $T$ is $\\sum_{i,j}a_{ii}=n\\sum_i a_{ii}=n\\operatorname{tr}(A)$.",
+			"source_md": "2025 written-test archive, Q19",
+			"id": "nbhm-2025-q19-trace-left-multiplication",
+			"prompt_md": "Let $V=M_n(\\mathbb R)$ and let $A\\in V$. Consider the linear map $T(X)=AX$ for all $X\\in V$. Find $\\operatorname{tr}(T)$ in terms of $A$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "n tr(A)",
+				"accept": [
+					"n tr(A)",
+					"n Trace(A)",
+					"n trace(A)",
+					"n*tr(A)",
+					"n·tr(A)",
+					"n tr A"
+				]
+			}
+		},
+		{
+			"concept_md": "The Unbounded Vector Space",
+			"explanation_md": "For (a), the interval $(0,1)$ has the cardinality of the continuum, so a bijection $(0,1)\\to\\mathbb R$ transports the usual real vector space structure to $(0,1)$; this gives a non-zero real vector space structure on a bounded set. For (b), on $V=(0,\\infty)$ with multiplication as addition, the identity is $1$, and scalar multiplication $\\lambda\\cdot x=x^\\lambda$ makes $V$ a real vector space.",
+			"source_md": "2025 written-test archive, Q24",
+			"id": "nbhm-2025-q24-vector-space-subsets-a",
+			"prompt_md": "Let $V$ be a subset of $\\mathbb R$. Decide each assertion.\n(a) If $V$ can be endowed with the structure of a non-zero real vector space, then $V$ must be unbounded.\n(b) On $V=(0,\\infty)$ define $x\\oplus y=xy$. There is no scalar multiplication making $V$ a real vector space with this addition.\n\nAssertion (a): If $V$ can be endowed with a non-zero real vector space structure, then $V$ must be unbounded.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			}
+		},
+		{
+			"concept_md": "The dimension of P4",
+			"explanation_md": "The monomials $1,x,x^2,x^3,x^4$ form a basis, so the dimension is $5$.",
+			"source_md": "Practice bank drill",
+			"id": "linear-bank-p4-dimension",
+			"prompt_md": "What is the dimension of the real vector space of polynomials of degree at most $4$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 5,
+				"accept": [
+					"5",
+					"five"
+				]
+			}
+		},
+		{
+			"concept_md": "The Missing Degree",
+			"explanation_md": "At least one basis polynomial must have degree $4$, since otherwise all five lie in the four-dimensional space $P_3$. This condition is also sufficient for every cardinality. For cardinality $1$, the five polynomials $x^4,x^4+x^3,x^4+x^2,x^4+x,x^4+1$ all have degree $4$ and form a basis, because their differences are $x^3,x^2,x,1$. For cardinality $5$, the monomials $1,x,x^2,x^3,x^4$ work, and intermediate cases are obtained by mixing these constructions.",
+			"source_md": "2025 written-test archive, Q11",
+			"id": "nbhm-2025-q11-polynomial-basis-degrees",
+			"prompt_md": "Let $P_4$ be the real vector space of polynomials of degree at most $4$. Given a basis $B=\\{p_0,\\dots,p_4\\}$ of $P_4$, let $S_B$ be the set of degrees of the $p_i$. What are the possible cardinalities of $S_B$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "{1,2,3,4,5}",
+				"accept": [
+					"{1,2,3,4,5}",
+					"1,2,3,4,5",
+					"1 to 5",
+					"1-5",
+					"all integers 1 to 5"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "rank-and-determinant",
+			"label_md": "Eigenvalues, trace, and determinants",
+			"why_md": "Rank-one matrices have almost all eigenvalues zero. The trace supplies the only nonzero eigenvalue.",
+			"source_md": "Strang, *Linear Algebra and Its Applications*, Ch. 5",
+			"guidance": {
+				"nudge_md": "Write the eigenvalues of a rank-one matrix and then shift them by $1$.",
+				"structure_md": "The determinant is the product of eigenvalues. For rank-one $A$, the eigenvalues are $0$ (with multiplicity $n-1$) and $\\operatorname{tr}(A)$.",
+				"example_md": "For $n=2$ and $\\operatorname{tr}(A)=3$, the shifted eigenvalues are $1,4$."
+			},
+			"finish": {
+				"prompt_md": "For a rank-one $n\\times n$ matrix $A$, what is $\\det(A+I)$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "text",
+					"value": "1+tr(A)",
+					"accept": [
+						"1+tr(A)",
+						"tr(A)+1",
+						"1 + trace(A)",
+						"trace(A)+1"
+					]
+				},
+				"explanation_md": "The eigenvalues of $A+I$ are $1$ with multiplicity $n-1$ and $1+\\operatorname{tr}(A)$."
+			},
+			"question_ids": [
+				"nbhm-2025-q35-skew-determinant",
+				"nbhm-2025-q08-rank-one-determinant",
+				"nbhm-2025-q19-trace-left-multiplication"
+			]
+		},
+		{
+			"id": "minimal-polynomials",
+			"label_md": "Polynomial and abstract vector spaces",
+			"why_md": "An identity in the upper-right corner can lengthen the largest Jordan block for each eigenvalue by one.",
+			"source_md": "Horn & Johnson, *Matrix Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Compare the largest Jordan block for $A$ with the corresponding block in the $2\\times2$ block matrix.",
+				"structure_md": "The minimal polynomial records the largest Jordan block size for each eigenvalue. The upper-right identity connects two copies.",
+				"example_md": "If $A$ has minimal polynomial $(x-\\lambda)^n$, the block matrix has minimal polynomial $(x-\\lambda)^{n+1}$."
+			},
+			"finish": {
+				"prompt_md": "How does the exponent of $(x-\\lambda_i)$ change when passing to $\\begin{pmatrix}A&I\\0&A\\end{pmatrix}$?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "It stays the same."
+					},
+					{
+						"id": "b",
+						"text_md": "It is multiplied by $2$."
+					},
+					{
+						"id": "c",
+						"text_md": "It increases by $1$."
+					},
+					{
+						"id": "d",
+						"text_md": "It becomes $1$."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The upper-right identity increases the largest Jordan block size by one."
+			},
+			"question_ids": [
+				"nbhm-2025-q24-vector-space-subsets-a",
+				"linear-bank-p4-dimension",
+				"nbhm-2025-q11-polynomial-basis-degrees"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "minimal-polynomials"
+	}
+}

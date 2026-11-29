@@ -1,0 +1,412 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2025-q03-loglog-series",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2025,
+		"number": 3,
+		"topic": "real-analysis/series",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 25 January 2025, Part M, Section 1. Official paper: [comb25.pdf](https://www.imsc.res.in/~nbhm/qp/comb25.pdf) · Official key: [comb25key.pdf](https://www.imsc.res.in/~nbhm/qp/comb25key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "$k\\in(0,1)$",
+		"answer_variants": [
+			"0<k<1",
+			"k in (0,1)",
+			"(0,1)"
+		]
+	},
+	"card": {
+		"title": "The Log-Log Threshold",
+		"blurb_md": "The extra log-log factor is tiny, but it can still decide convergence. Compare the exponent with the harmonic boundary.",
+		"icon": "∑"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Separate the Cauchy condition from the existence of a limit in the space.",
+			"prompt_md": "What does it mean for a sequence to settle down in a metric space?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "A sequence is Cauchy when its own terms become arbitrarily close. It converges when those terms approach a point that already belongs to the space. Completeness is the bridge between the two ideas."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the direction that always holds.",
+			"prompt_md": "If a sequence in a metric space converges, then it is Cauchy.",
+			"clue_md": "Use the triangle inequality with the limit. If the tail is close to the limit, two tail terms are close to each other.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — convergence forces the tails to become close to each other.",
+					"refinement": null,
+					"guiding_question": "Can you write the triangle inequality with the limit point?"
+				},
+				"incorrect": {
+					"error_class": "convergent-cauchy",
+					"validation": "You are comparing convergence with the Cauchy condition.",
+					"refinement": "A convergent sequence has a limit, and the triangle inequality makes its tails close.",
+					"guiding_question": "What happens to $d(x_n,x_m)$ when both terms are near the limit?"
+				}
+			},
+			"support_md": "$d(x_n,x_m)\\le d(x_n,x)+d(x,x_m)$; both terms on the right can be made small.",
+			"concept_md": "Convergent implies Cauchy",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Name the missing hypothesis that turns Cauchy into convergent.",
+			"prompt_md": "Which condition guarantees that every Cauchy sequence in a metric space converges?",
+			"clue_md": "A Cauchy sequence always has a candidate limit in the completion. The question is whether that limit already belongs to the space.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "The space is complete.",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — completeness is exactly the property that every Cauchy sequence has a limit in the space.",
+						"refinement": null,
+						"guiding_question": "Which familiar spaces are complete?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "The sequence is bounded.",
+					"feedback": {
+						"error_class": "bounded-only",
+						"validation": "Boundedness controls size but not the Cauchy property.",
+						"refinement": "A bounded sequence can oscillate forever without becoming Cauchy.",
+						"guiding_question": "Can you build a bounded sequence whose terms stay a fixed distance apart?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "The sequence is monotone.",
+					"feedback": {
+						"error_class": "monotone-only",
+						"validation": "Monotonicity helps in ordered spaces but is not a metric-space hypothesis.",
+						"refinement": "A metric space need not have an order at all.",
+						"guiding_question": "Which property is stated purely in terms of the metric?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "The sequence has finite range.",
+					"feedback": {
+						"error_class": "finite-range",
+						"validation": "A finite-range sequence is eventually constant only after it settles.",
+						"refinement": "Finite range is much stronger than needed and does not describe the general Cauchy case.",
+						"guiding_question": "Does a Cauchy sequence have to repeat values?"
+					}
+				}
+			],
+			"support_md": "A metric space is complete when every Cauchy sequence converges in it.",
+			"concept_md": "Completeness",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "A small concrete limit keeps the definitions grounded.",
+			"prompt_md": "In $\\mathbb R$ with the usual metric, what is $\\displaystyle \\lim_{n\\to\\infty}\\frac1n$?",
+			"clue_md": "For every positive tolerance, choose $n$ larger than the reciprocal of that tolerance.",
+			"answer": {
+				"type": "number",
+				"value": 0,
+				"accept": [
+					"0",
+					"zero"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the reciprocal terms shrink toward zero.",
+					"refinement": null,
+					"guiding_question": "What happens if you replace $n$ by $n^2$?"
+				},
+				"incorrect": {
+					"error_class": "reciprocal-limit",
+					"validation": "You are locating the limit of the reciprocals.",
+					"refinement": "As $n$ grows, $1/n$ becomes smaller than any positive bound.",
+					"guiding_question": "For which $n$ is $1/n<0.01$?"
+				}
+			},
+			"support_md": "Given $\\varepsilon>0$, take $n>1/\\varepsilon$; then $|1/n-0|<\\varepsilon$.",
+			"concept_md": "Limits in the real line",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "For which non-zero real $k$ does\n$$\\sum_{n=2}^{\\infty}\\frac{1}{n^{1+(\\log\\log n)/(k\\log n)}}$$\nconverge?",
+			"clue_md": "Rewrite the term as $n^{-1}(\\log n)^{-1/k}$. Compare it with the logarithmic $p$-series after the substitution $t=\\log n$.",
+			"support_md": "Rewrite the term as $n^{-1}(\\log n)^{-1/k}$. Compare it with the logarithmic $p$-series after the substitution $t=\\log n$.",
+			"reveal_md": "Write the term as $n^{-1}(\\log n)^{-1/k}$. The series behaves like $\\sum 1/(n(\\log n)^{1/k})$, which converges exactly when $1/k>1$, i.e. $0<k<1$.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "set",
+				"value": "(0,1)",
+				"accept": [
+					"(0,1)",
+					"0<k<1",
+					"k in (0,1)",
+					"0 < k < 1",
+					"k∈(0,1)"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-3",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Rewrite the term as $n^{-1}(\\log n)^{-1/k}$. Compare it with the logarithmic $p$-series after the substitution $t=\\log n$.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The Bounded Function Box",
+			"explanation_md": "Every function in $A$ has sup-norm at most $1$, so both distances are bounded. Uniform limits of functions valued in $[-1,1]$ stay in $A$, so $A$ is $d_1$-closed. The $d_2$-limit of such functions still lies in $A$ after choosing a continuous representative, so $A$ is also $d_2$-closed. The two suprema are both $2$, so (b) is false.",
+			"source_md": "2025 written-test archive, Q9",
+			"id": "nbhm-2025-q09-function-space-metrics",
+			"prompt_md": "On $C[-1,1]$, let\n$$d_1(f,g)=\\max_{t\\in[-1,1]}|f(t)-g(t)|,\\qquad d_2(f,g)=\\frac12\\int_{-1}^1|f(s)-g(s)|\\,ds.$$\nLet $A$ be the set of all continuous $f:[-1,1]\\to[-1,1]$. Which statements are true?\n(a) $A$ is bounded in both metrics.\n(b) $\\sup_{f,g\\in A}d_2(f,g)<\\sup_{F,G\\in A}d_1(F,G)$.\n(c) $A$ is closed in $(C[-1,1],d_1)$.\n(d) $A$ is closed in $(C[-1,1],d_2)$.",
+			"kind": "multi_choice",
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$A$ is bounded in both metrics."
+				},
+				{
+					"id": "b",
+					"text_md": "$\\sup_{f,g\\in A}d_2(f,g)<\\sup_{F,G\\in A}d_1(F,G)$."
+				},
+				{
+					"id": "c",
+					"text_md": "$A$ is closed in $(C[-1,1],d_1)$."
+				},
+				{
+					"id": "d",
+					"text_md": "$A$ is closed in $(C[-1,1],d_2)$."
+				}
+			],
+			"answer": {
+				"type": "multi_choice",
+				"value": [
+					"a",
+					"c",
+					"d"
+				]
+			}
+		},
+		{
+			"concept_md": "The Fractional Harmonic",
+			"explanation_md": "Write $\\{n/j\\}=n/j-\\lfloor n/j\\rfloor$. Averaging over $j$ gives $H_n$ minus the average of the integer parts. The divisor-sum estimate says that average is $\\log n+2\\gamma-1+o(1)$, while $H_n=\\log n+\\gamma+o(1)$. Hence the average of the fractional parts tends to $\\gamma-(2\\gamma-1)=1-\\gamma$.",
+			"source_md": "2025 written-test archive, Q28",
+			"id": "nbhm-2025-q28-harmonic-fractional-part",
+			"prompt_md": "Given $\\displaystyle \\lim_{n\\to\\infty}\\left(\\sum_{j=1}^n\\frac1j-\\log n\\right)=\\gamma$, evaluate\n$$\\lim_{n\\to\\infty}\\frac1n\\sum_{j=1}^n\\left\\{\\frac{n}{j}\\right\\},$$\nwhere $\\{x\\}$ denotes the fractional part of $x$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "1-γ",
+				"accept": [
+					"1-γ",
+					"1 - γ",
+					"1-gamma",
+					"1 - gamma",
+					"1-\\gamma",
+					"1 - \\gamma"
+				]
+			}
+		},
+		{
+			"concept_md": "The Almost-Everywhere Trap",
+			"explanation_md": "A function can be continuous a.e. but have a dense set of discontinuities, so it need not agree a.e. with a continuous function. Also, changing a continuous function on a dense null set can make it discontinuous everywhere; a.e. equality does not preserve pointwise continuity.",
+			"source_md": "2025 written-test archive, Q36",
+			"id": "nbhm-2025-q36-a-e-continuity-a",
+			"prompt_md": "Let $I=[0,1]$. Decide each assertion.\n(a) If $f:I\\to\\mathbb R$ is continuous almost everywhere, then there is a continuous $g:I\\to\\mathbb R$ with $f=g$ almost everywhere.\n(b) If $g:I\\to\\mathbb R$ is continuous and $f=g$ almost everywhere, then $f$ is continuous almost everywhere.\n\nAssertion (a): If $f:I\\to\\mathbb R$ is continuous a.e., then there is a continuous $g:I\\to\\mathbb R$ with $f=g$ a.e.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": false
+			}
+		},
+		{
+			"concept_md": "The Fixed-Point Return",
+			"explanation_md": "Each coordinate satisfies $x'=x^3/(1+y^2)$ or $y'=y^3/(1+x^2)$, so its derivative has the same sign as the coordinate. Thus each coordinate is monotone: a positive coordinate increases, a negative coordinate decreases, and a zero coordinate stays zero. If both coordinates returned to their limiting values at some $t>0$, both would be constant on $[0,t]$; by uniqueness for the smooth autonomous system, the solution would then be constant for all $t$, contradicting that it is non-constant. Hence the value is attained only at $t=0$, so $T$ has cardinality $1$.",
+			"source_md": "2025 written-test archive, Q26",
+			"id": "nbhm-2025-q26-ode-cardinality",
+			"prompt_md": "Let $(x(t),y(t))$ be a non-constant solution of\n$$x'=\\frac{x^3}{1+y^2},\\qquad y'=\\frac{y^3}{1+x^2},\\qquad t>0,$$\nand assume that the limits $x(0^+)=\\lim_{t\\to0^+}x(t)$ and $y(0^+)=\\lim_{t\\to0^+}y(t)$ exist. Let\n$$T=\\{t\\ge0:(x(t),y(t))=(x(0^+),y(0^+))\\}.$$\nWhat is the cardinality of $T$?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 1,
+				"accept": [
+					"1",
+					"one"
+				]
+			}
+		},
+		{
+			"concept_md": "The Seam at One",
+			"explanation_md": "Continuity at $1$ gives $a+b+c=2$. The first derivative is $3x^2-4x$ on the right and $2ax+b$ on the left, so $2a+b=-1$. The second derivative is $6x-4$ on the right and $2a$ on the left, so $2a=2$. Thus $a=1$, then $b=-3$, and $c=4$.",
+			"source_md": "2025 written-test archive, Q12",
+			"id": "nbhm-2025-q12-piecewise-twice-differentiable",
+			"prompt_md": "Find the triple $(a,b,c)$ for which\n$$f(x)=\\begin{cases}x^3-2x^2+3,&x\\ge1,\\\\ ax^2+bx+c,&x<1,\\end{cases}$$\nis twice differentiable on $\\mathbb R$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "(1,-3,4)",
+				"accept": [
+					"(1,-3,4)",
+					"1,-3,4",
+					"a=1,b=-3,c=4",
+					"a=1, b=-3, c=4"
+				]
+			}
+		},
+		{
+			"concept_md": "The Four-Step Recurrence",
+			"explanation_md": "The characteristic equation is $r^2-5r+4=(r-1)(r-4)=0$. Thus $a_n=A+B4^n$. The initial values give $A+B=2$ and $A+4B=5$, so $B=1$ and $A=1$. Hence $a_n=1+4^n$.",
+			"source_md": "2025 written-test archive, Q20",
+			"id": "nbhm-2025-q20-recurrence-closed-form",
+			"prompt_md": "Let $a_0=2$, $a_1=5$, and $a_{n+2}=5a_{n+1}-4a_n$ for all $n\\ge0$. Find a closed-form expression for $a_n$ in terms of $n$.",
+			"kind": "short_answer",
+			"answer": {
+				"type": "expression",
+				"value": "1+4^n",
+				"accept": [
+					"1+4^n",
+					"4^n+1",
+					"1 + 4^n",
+					"4^n + 1"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "completeness-gap",
+			"label_md": "Real analysis: limits, continuity, and series",
+			"why_md": "These questions test whether a limiting process stays inside the space, or whether a series or integral has a finite limit.",
+			"source_md": "Rudin, *Principles of Mathematical Analysis*, Ch. 3",
+			"guidance": {
+				"nudge_md": "Decide whether the question is about a Cauchy tail, a series, an integral, or a limit of functions.",
+				"structure_md": "A Cauchy sequence converges in a complete space. Series and integrals need their own convergence tests, and a pointwise limit may leave the class of functions.",
+				"example_md": "The decimal truncations are Cauchy in $\\mathbb Q$ but have no limit there; the harmonic series diverges in $\\mathbb R$."
+			},
+			"finish": {
+				"prompt_md": "In a complete metric space, every Cauchy sequence does what?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "Converges to a point of the space."
+					},
+					{
+						"id": "b",
+						"text_md": "Is eventually constant."
+					},
+					{
+						"id": "c",
+						"text_md": "Has finite range."
+					},
+					{
+						"id": "d",
+						"text_md": "Leaves the space."
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "a"
+				},
+				"explanation_md": "Completeness is defined by the convergence of every Cauchy sequence."
+			},
+			"question_ids": [
+				"nbhm-2025-q09-function-space-metrics",
+				"nbhm-2025-q28-harmonic-fractional-part",
+				"nbhm-2025-q36-a-e-continuity-a"
+			]
+		},
+		{
+			"id": "limits-under-integrals",
+			"label_md": "Calculus, sequences, and ODEs",
+			"why_md": "These questions turn on a local computation: a derivative at a seam, a recurrence root, or a solution curve.",
+			"source_md": "Stein & Shakarchi, *Real Analysis*, Ch. 2; Boyce & DiPrima, *Elementary Differential Equations*, Ch. 2",
+			"guidance": {
+				"nudge_md": "Track the local behaviour: match derivatives at a seam, solve the characteristic equation, or use uniqueness for the ODE.",
+				"structure_md": "Differentiability is a local matching condition; linear recurrences are solved by characteristic roots; ODE uniqueness is a local Lipschitz condition.",
+				"example_md": "The recurrence $a_{n+2}=5a_{n+1}-4a_n$ has characteristic roots $1$ and $4$."
+			},
+			"finish": {
+				"prompt_md": "What is $\\displaystyle \\lim_{n\\to\\infty}\\int_0^1 n x^n\\,dx$?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 1,
+					"accept": [
+						"1",
+						"one"
+					]
+				},
+				"explanation_md": "$\\int_0^1 n x^n\\,dx=n/(n+1)\\to1$."
+			},
+			"question_ids": [
+				"nbhm-2025-q26-ode-cardinality",
+				"nbhm-2025-q12-piecewise-twice-differentiable",
+				"nbhm-2025-q20-recurrence-closed-form"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "completeness-gap"
+	}
+}

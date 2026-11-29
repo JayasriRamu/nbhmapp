@@ -1,0 +1,380 @@
+{
+	"schema_version": 1,
+	"id": "nbhm-2024-q19-scaled-permutation-chain",
+	"meta": {
+		"exam": "NBHM",
+		"year": 2024,
+		"number": 19,
+		"topic": "combinatorics/permutations",
+		"source_type": "nbhm",
+		"is_real_past_paper": true,
+		"source_attribution": "Combined Master's & Doctoral Scholarship Written Test, 20 January 2024, Part M, Section 1. Official paper: [comb24.pdf](https://www.imsc.res.in/~nbhm/qp/comb24.pdf) · Official key: [comb24key.pdf](https://www.imsc.res.in/~nbhm/qp/comb24key.pdf).",
+		"difficulty": "stretch",
+		"paper_format": "short_answer",
+		"part": "Part M",
+		"section": "Section 1",
+		"official_answer_md": "34"
+	},
+	"card": {
+		"title": "The Scaled Permutation Chain",
+		"blurb_md": "Build the permutation from left to right, keeping only the used values and the last scaled bound.",
+		"icon": "8!"
+	},
+	"levels": [
+		{
+			"level": 0,
+			"kind": "choice_bridge",
+			"label": "The Door",
+			"graded": false,
+			"thread_md": "Fix the forced digit or block, then count the remaining choices.",
+			"prompt_md": "When does a constraint collapse a large counting problem into a small case split?",
+			"options": [
+				{
+					"id": "visual",
+					"label_md": "Show me the refresher",
+					"payload": {
+						"type": "visual",
+						"content_md": "Divisibility constraints often force the last digit. Consecutive-block constraints collapse each colour to one object. In both cases, the art is to choose the right forced feature first."
+					}
+				},
+				{
+					"id": "ready",
+					"label_md": "I’ve got this — go to the problem",
+					"payload": {
+						"type": "ready"
+					}
+				}
+			]
+		},
+		{
+			"level": 1,
+			"kind": "true_false",
+			"label": "The Spark",
+			"graded": true,
+			"thread_md": "Start with the limiting probability of a derangement.",
+			"prompt_md": "The probability that a uniformly random permutation of $n$ objects fixes no point tends to $1/e$.",
+			"clue_md": "Use inclusion–exclusion. The probability is the alternating sum $\\sum_{k=0}^n(-1)^k/k!$.",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — the derangement probability tends to $e^{-1}$.",
+					"refinement": null,
+					"guiding_question": "What is the first few-term approximation to $e^{-1}$?"
+				},
+				"incorrect": {
+					"error_class": "derangement-limit",
+					"validation": "You are comparing the derangement count with all permutations.",
+					"refinement": "Inclusion–exclusion gives the alternating exponential series.",
+					"guiding_question": "What is the probability that a random permutation fixes a specified point?"
+				}
+			},
+			"support_md": "The alternating sum tends to $e^{-1}$.",
+			"concept_md": "Derangements",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 2"
+		},
+		{
+			"level": 2,
+			"kind": "mcq",
+			"label": "The Concept",
+			"graded": true,
+			"thread_md": "Count a divisibility constraint with a forced last digit.",
+			"prompt_md": "How many $4$-digit numbers divisible by $5$ can be formed from the digits $2,3,5,7$, with repetition allowed?",
+			"clue_md": "A number divisible by $5$ must end in $5$. The first three digits can be any of the four digits.",
+			"answer": {
+				"type": "choice",
+				"value": "a"
+			},
+			"options": [
+				{
+					"id": "a",
+					"text_md": "$64$",
+					"feedback": {
+						"error_class": null,
+						"validation": "Yes — $4^3=64$.",
+						"refinement": null,
+						"guiding_question": "What changes if the number must be divisible by $15$?"
+					}
+				},
+				{
+					"id": "b",
+					"text_md": "$21$",
+					"feedback": {
+						"error_class": "divisibility-15",
+						"validation": "You are using the additional divisibility-by-$3$ condition.",
+						"refinement": "Divisibility by $5$ alone only forces the last digit.",
+						"guiding_question": "Which digit is forced by divisibility by $5$?"
+					}
+				},
+				{
+					"id": "c",
+					"text_md": "$256$",
+					"feedback": {
+						"error_class": "no-constraint",
+						"validation": "You are ignoring the divisibility condition.",
+						"refinement": "Only one of the four possible last digits is allowed.",
+						"guiding_question": "How many choices does the last digit have?"
+					}
+				},
+				{
+					"id": "d",
+					"text_md": "$16$",
+					"feedback": {
+						"error_class": "last-two-only",
+						"validation": "You are constraining fewer positions than the problem allows.",
+						"refinement": "The first three digits are still free.",
+						"guiding_question": "How many free digits remain after fixing the last one?"
+					}
+				}
+			],
+			"support_md": "$1$ choice for the last digit and $4^3$ choices for the first three.",
+			"concept_md": "Counting with a forced digit",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 1"
+		},
+		{
+			"level": 3,
+			"kind": "short_answer",
+			"label": "The Technique",
+			"graded": true,
+			"thread_md": "Choose occupied boxes instead of ordering balls.",
+			"prompt_md": "In how many ways can $3$ identical balls be placed in $5$ boxes so that each box contains at most one ball?",
+			"clue_md": "The balls are identical, so only the set of occupied boxes matters. Choose three boxes from five.",
+			"answer": {
+				"type": "number",
+				"value": 10,
+				"accept": [
+					"10",
+					"C(5,3)",
+					"binom(5,3)"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Yes — choose three of the five boxes.",
+					"refinement": null,
+					"guiding_question": "What if the balls were distinct?"
+				},
+				"incorrect": {
+					"error_class": "identical-balls",
+					"validation": "You are treating the identical balls as if their order mattered.",
+					"refinement": "Only the occupied set of boxes matters.",
+					"guiding_question": "How many ways are there to choose three boxes from five?"
+				}
+			},
+			"support_md": "$\\binom{5}{3}=10$.",
+			"concept_md": "Choosing positions",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 1"
+		},
+		{
+			"level": 4,
+			"label": "The Masterstroke",
+			"graded": true,
+			"masterstroke": true,
+			"thread_md": "Now the central problem. Read every hypothesis before computing.",
+			"prompt_md": "Find the number of permutations $a_1,a_2,\\dots,a_8$ of $1,2,\\dots,8$ satisfying\n$$a_1\\le2a_2\\le3a_3\\le\\cdots\\le8a_8.$$\nGive an explicit positive integer.",
+			"clue_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"support_md": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+			"reveal_md": "A left-to-right dynamic program over the set of used values and the current scaled bound counts the valid completions. At each position $i$, the next unused value $a_i$ must satisfy $i a_i\\ge(i-1)a_{i-1}$; the total number of full paths is $34$.",
+			"portfolio_prompt_md": "Which definition or theorem did you use first in this problem, and where would the argument stop working if that hypothesis were removed?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 34,
+				"accept": [
+					"34",
+					"thirty-four"
+				]
+			},
+			"feedback": {
+				"correct": {
+					"error_class": null,
+					"validation": "Your answer matches the official key.",
+					"refinement": null,
+					"guiding_question": "Which step in your solution was the decisive one?"
+				},
+				"incorrect": {
+					"error_class": "archive-answer-2024-19",
+					"validation": "Your answer does not match the official key yet.",
+					"refinement": "Work from the definitions in the statement, then test the simplest example that satisfies every hypothesis.",
+					"guiding_question": "Which hypothesis or definition have you not used?"
+				}
+			}
+		}
+	],
+	"related_questions": [
+		{
+			"concept_md": "The LUCK Shuffle",
+			"explanation_md": "There are $4!=24$ arrangements. The number of derangements is $!4=9$, so the probability is $9/24=3/8<1/2$. Fixing L leaves $3!=6$ arrangements, giving probability $6/24=1/4$.",
+			"source_md": "2024 written-test archive, Q21",
+			"id": "nbhm-2024-q21-luck-rearrangements-a",
+			"prompt_md": "The letters of the word LUCK are rearranged arbitrarily, and one rearrangement is chosen uniformly at random. Then:\n(a) The probability that none of L, U, C, K is in its original position is less than $1/2$.\n(b) The probability that L is in its original position is $1/4$.\n\nAssertion (a): The probability of a derangement is less than $1/2$.",
+			"kind": "true_false",
+			"answer": {
+				"type": "boolean",
+				"value": true
+			}
+		},
+		{
+			"concept_md": "Odd four-digit strings",
+			"explanation_md": "The last digit must be $3$ or $7$, giving $2$ choices. The first three digits are free, giving $4^3=64$ choices, so the total is $128$.",
+			"source_md": "Practice bank drill",
+			"id": "comb-bank-odd-four-digit",
+			"prompt_md": "How many $4$-digit numbers using only the digits $2,3,5,7$, with repetition allowed, are odd?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 128,
+				"accept": [
+					"128"
+				]
+			}
+		},
+		{
+			"concept_md": "Three balls in five boxes",
+			"explanation_md": "Choose $3$ of the $5$ boxes: $\\binom{5}{3}=10$.",
+			"source_md": "Practice bank drill",
+			"id": "comb-bank-five-boxes-three-balls",
+			"prompt_md": "In how many ways can $3$ identical balls be placed in $5$ boxes so that each box contains at most one ball?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 10,
+				"accept": [
+					"10",
+					"C(5,3)",
+					"binom(5,3)"
+				]
+			}
+		},
+		{
+			"concept_md": "Subsets of five points",
+			"explanation_md": "For each of the five elements there are two independent choices, so the total is $2^5=32$.",
+			"source_md": "Practice bank drill",
+			"id": "comb-bank-subsets-five",
+			"prompt_md": "How many subsets does a set with $5$ elements have?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 32,
+				"accept": [
+					"32",
+					"2^5"
+				]
+			}
+		},
+		{
+			"concept_md": "The Ten Boxes",
+			"explanation_md": "A placement is a weak composition $b_1+\\cdots+b_{10}=5$. Stars and bars gives\n$$\\binom{5+10-1}{10-1}=\\binom{14}{9}=2002.$$",
+			"source_md": "2024 written-test archive, Q2",
+			"id": "nbhm-2024-q02-balls-in-labelled-boxes",
+			"prompt_md": "In how many different ways can one put $5$ identical balls in $10$ non-identical boxes?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "number",
+				"value": 2002,
+				"accept": [
+					"2002",
+					"C(14,5)",
+					"binom(14,5)"
+				]
+			}
+		},
+		{
+			"concept_md": "The Cube Triangle",
+			"explanation_md": "There are $\\binom83=56$ triples of vertices. An equilateral triangle is formed by the three neighbours of a vertex; there are $8$ such triangles, one for each vertex. Hence the probability is $8/56=1/7$.",
+			"source_md": "2024 written-test archive, Q13",
+			"id": "nbhm-2024-q13-cube-equilateral-probability",
+			"prompt_md": "Three distinct points are chosen uniformly at random from the vertices of a cube in $\\mathbb R^3$. What is the probability that they form an equilateral triangle?",
+			"kind": "short_answer",
+			"answer": {
+				"type": "text",
+				"value": "1/7",
+				"accept": [
+					"1/7",
+					"8/56",
+					"one seventh"
+				]
+			}
+		}
+	],
+	"angles": [
+		{
+			"id": "constrained-counting",
+			"label_md": "Counting with constraints",
+			"why_md": "Most counting errors come from counting arrangements that the constraint already rules out. Fix the forced feature or the block structure first.",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 1",
+			"guidance": {
+				"nudge_md": "Ask which digit, box, or block is forced before counting the remaining choices.",
+				"structure_md": "A divisibility condition fixes the last digit; a capacity condition chooses occupied boxes; a consecutive-colour condition collapses each colour to one block.",
+				"example_md": "For a multiple of $5$, the last digit is $5$; for three balls in five boxes, choose the three occupied boxes."
+			},
+			"finish": {
+				"prompt_md": "How many $4$-digit multiples of $5$ use only the digits $2,3,5,7$, with repetition?",
+				"kind": "short_answer",
+				"answer": {
+					"type": "number",
+					"value": 64,
+					"accept": [
+						"64"
+					]
+				},
+				"explanation_md": "$1\\cdot4^3=64$."
+			},
+			"question_ids": [
+				"nbhm-2024-q21-luck-rearrangements-a",
+				"comb-bank-odd-four-digit",
+				"comb-bank-five-boxes-three-balls"
+			]
+		},
+		{
+			"id": "probability-limits",
+			"label_md": "Permutations, averages, and probability",
+			"why_md": "Inclusion–exclusion turns a fixed-point avoidance condition into an alternating sum. The limit is an exponential.",
+			"source_md": "Stanley, *Enumerative Combinatorics*, Vol. 1, Ch. 2",
+			"guidance": {
+				"nudge_md": "Count permutations that avoid a specified set of fixed points.",
+				"structure_md": "Use inclusion–exclusion over the events that a given point is fixed. The sum becomes $\\sum(-1)^k/k!$.",
+				"example_md": "For $n=3$, the derangement probability is $2/6=1/3$."
+			},
+			"finish": {
+				"prompt_md": "What is $\\displaystyle \\lim_{n\\to\\infty}p_n$ for the derangement probability?",
+				"kind": "mcq",
+				"options": [
+					{
+						"id": "a",
+						"text_md": "$0$"
+					},
+					{
+						"id": "b",
+						"text_md": "$1$"
+					},
+					{
+						"id": "c",
+						"text_md": "$e^{-1}$"
+					},
+					{
+						"id": "d",
+						"text_md": "$1/2$"
+					}
+				],
+				"answer": {
+					"type": "choice",
+					"value": "c"
+				},
+				"explanation_md": "The inclusion–exclusion sum tends to $e^{-1}$."
+			},
+			"question_ids": [
+				"comb-bank-subsets-five",
+				"nbhm-2024-q02-balls-in-labelled-boxes",
+				"nbhm-2024-q13-cube-equilateral-probability"
+			]
+		}
+	],
+	"next_stage": {
+		"angle_id": "constrained-counting"
+	}
+}
